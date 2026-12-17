@@ -716,11 +716,27 @@ export function buildIndex(f, llms, root = ROOT) {
 
 /* ---------------- rendered views of the two text files ---------------- */
 
-export function buildView(body, url, type) {
+export function buildView(body, url, type, canonicalUrl) {
   return `<!doctype html>
 <html lang="en" data-theme="synthetic-precision" data-mode="dark">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${url}</title>
+<meta name="description" content="Define your brand once in a form machines can read. Every interface your AI agents build stays on brand, with a record of the rule behind each choice.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Synthetic Precision">
+<meta property="og:title" content="Synthetic Precision: A design system for your agents">
+<meta property="og:description" content="Define your brand once in a form machines can read. Every interface your AI agents build stays on brand, with a record of the rule behind each choice.">
+<meta property="og:url" content="${canonicalUrl}">
+<meta property="og:image" content="https://syntheticprecision.design/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Synthetic Precision: A design system for your agents">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Synthetic Precision: A design system for your agents">
+<meta name="twitter:description" content="Define your brand once in a form machines can read. Every interface your AI agents build stays on brand, with a record of the rule behind each choice.">
+<meta name="twitter:image" content="https://syntheticprecision.design/og-image.png">
+<meta name="twitter:image:alt" content="Synthetic Precision: A design system for your agents">
 <link rel="icon" href="../assets/brand/synthetic-precision/mark-dark.svg">
 <link rel="stylesheet" href="../dist/synthetic-precision.css">
 <style>
@@ -751,8 +767,8 @@ export async function generate(root = ROOT) {
     "llms.txt": llms,
     "agents.md": agents,
     "index.html": buildIndex(f, llms, root),
-    "views/llms.html": buildView(llms, "syntheticprecision.design/llms.txt", "text/plain"),
-    "views/agents.html": buildView(agents, "syntheticprecision.design/agents", "text/markdown"),
+    "views/llms.html": buildView(llms, "syntheticprecision.design/llms.txt", "text/plain", f.origin + "/views/llms"),
+    "views/agents.html": buildView(agents, "syntheticprecision.design/agents", "text/markdown", f.origin + "/views/agents"),
   };
   return { facts: f, files };
 }

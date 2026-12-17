@@ -42,6 +42,7 @@ npm run assemble:site   # also assemble the deployable site into dist/site/
 | --- | --- |
 | `/` | `generated/index.html` |
 | `/human.html` | `static/human.html` |
+| `/og-image.png` | `static/og-image.png` |
 | `/llms.txt` | `generated/llms.txt` |
 | `/agents`, `/agents.md` | `generated/agents.md` |
 | `/views/llms.html`, `/views/agents.html` | `generated/views/` |
