@@ -1,0 +1,79 @@
+<div class="space-y-6">
+  <div>
+    <p class="ks-caption">First step, back disabled</p>
+    <div class="max-w-2xl space-y-4">
+      <ul class="steps w-full">
+        <li class="step step-primary" aria-current="step">Workspace</li>
+        <li class="step">Team</li>
+        <li class="step">Billing</li>
+        <li class="step">Confirm</li>
+      </ul>
+      <div class="card card-border bg-base-100">
+        <div class="card-body">
+          <h3 class="card-title">Workspace</h3>
+          <p>Step 1 of 4. Name the workspace your team will use for the launch.</p>
+          <label class="label" for="ks-wizard-frame-workspace">Workspace name</label>
+          <input class="input w-full max-w-sm" id="ks-wizard-frame-workspace" name="ks-wizard-frame-workspace" type="text" placeholder="Marketing launch">
+        </div>
+      </div>
+      <div class="flex justify-between">
+        <button type="button" class="btn btn-ghost" disabled>Back</button>
+        <button type="button" class="btn btn-primary">Continue</button>
+      </div>
+    </div>
+  </div>
+  <div>
+    <p class="ks-caption">Middle step</p>
+    <div class="max-w-2xl space-y-4">
+      <ul class="steps w-full">
+        <li class="step step-primary">Workspace</li>
+        <li class="step step-primary">Team</li>
+        <li class="step step-primary" aria-current="step">Billing</li>
+        <li class="step">Confirm</li>
+      </ul>
+      <div class="card card-border bg-base-100">
+        <div class="card-body">
+          <h3 class="card-title">Billing</h3>
+          <p>Step 3 of 4. Choose how often {{brand}} bills this workspace.</p>
+          <div class="flex flex-wrap gap-6">
+            <label class="label" for="ks-wizard-frame-monthly">
+              <input class="radio" type="radio" id="ks-wizard-frame-monthly" name="ks-wizard-frame-cycle" checked>
+              Monthly
+            </label>
+            <label class="label" for="ks-wizard-frame-annual">
+              <input class="radio" type="radio" id="ks-wizard-frame-annual" name="ks-wizard-frame-cycle">
+              Annual
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-between">
+        <button type="button" class="btn btn-ghost">Back</button>
+        <button type="button" class="btn btn-primary">Continue</button>
+      </div>
+    </div>
+  </div>
+  <div>
+    <p class="ks-caption">Final step, vertical steps beside the content</p>
+    <div class="grid max-w-2xl items-start gap-4 sm:grid-cols-3">
+      <ul class="steps steps-vertical">
+        <li class="step step-success">Workspace</li>
+        <li class="step step-success">Team</li>
+        <li class="step step-success">Billing</li>
+        <li class="step step-success" aria-current="step">Confirm</li>
+      </ul>
+      <div class="space-y-4 sm:col-span-2">
+        <div class="card card-border bg-base-100">
+          <div class="card-body">
+            <h3 class="card-title">Confirm</h3>
+            <p>Step 4 of 4. Marketing launch, 12 seats, billed monthly. Invitations go out when you finish.</p>
+          </div>
+        </div>
+        <div class="flex justify-between">
+          <button type="button" class="btn btn-ghost">Back</button>
+          <button type="button" class="btn btn-success">Create workspace</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

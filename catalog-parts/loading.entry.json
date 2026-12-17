@@ -1,0 +1,74 @@
+{
+  "id": "urn:synthetic-precision:component:Loading",
+  "name": "Loading",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:loading",
+  "supportStatus": "pass-through",
+  "description": "Animated busy indicator in spinner, dots, ring, ball, bars, and infinity shapes. Upstream daisyUI loading restyled entirely by theme variables.",
+  "classes": [
+    "l1",
+    "l2",
+    "l3",
+    "loading",
+    "loading-ball",
+    "loading-bars",
+    "loading-dots",
+    "loading-infinity",
+    "loading-lg",
+    "loading-md",
+    "loading-ring",
+    "loading-sm",
+    "loading-spinner",
+    "loading-xl",
+    "loading-xs",
+    "org",
+    "w3"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "span",
+      "classes": [
+        "loading",
+        "loading-spinner"
+      ],
+      "attrs": {
+        "aria-label": "Loading"
+      }
+    },
+    "slots": {}
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "status-announcement",
+        "description": "The indicator must sit inside or alongside a status region (role=status or aria-live=polite) with a text alternative naming what is loading."
+      },
+      {
+        "rule": "reduced-motion",
+        "description": "Long-running placement must respect prefers-reduced-motion at the page level; never rely on the animation alone to convey progress."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "css-only"
+  },
+  "tokenMapping": [
+    "d.primary",
+    "d.base-content"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/loading/dark.html"
+    ],
+    "light": [
+      "fixtures/loading/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/loading/",
+      "date": "2026-08-11"
+    }
+  ]
+}

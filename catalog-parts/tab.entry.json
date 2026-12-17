@@ -1,0 +1,107 @@
+{
+  "id": "urn:synthetic-precision:component:Tab",
+  "name": "Tab",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:tab",
+  "supportStatus": "pass-through",
+  "description": "Tabbed navigation surface. Honest boundary: in daisyUI v5 the active state is radio-input driven (input:checked and label:has(:checked)), not the WAI-ARIA tabs pattern.",
+  "classes": [
+    "l1",
+    "l2",
+    "l3",
+    "lg",
+    "md",
+    "sm",
+    "tab",
+    "tab-active",
+    "tab-content",
+    "tab-disabled",
+    "tabs",
+    "tabs-border",
+    "tabs-bottom",
+    "tabs-box",
+    "tabs-lg",
+    "tabs-lift",
+    "tabs-md",
+    "tabs-sm",
+    "tabs-top",
+    "tabs-xl",
+    "tabs-xs",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "div",
+      "classes": [
+        "tabs",
+        "tabs-box"
+      ],
+      "attrs": {
+        "role": "tablist"
+      },
+      "children": [
+        {
+          "slot": "tabs"
+        }
+      ]
+    },
+    "slots": {
+      "tabs": {
+        "description": "tab-classed radio inputs or labels, each optionally followed by a tab-content panel.",
+        "required": true,
+        "permittedChildren": [
+          "input",
+          "label",
+          "a",
+          "button",
+          "div"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "accessible-name",
+        "description": "Radio-input tabs render no text node; each input must carry aria-label with the tab name."
+      },
+      {
+        "rule": "pattern-honesty",
+        "description": "The radio mechanism is not the ARIA tabs pattern; consumers needing tablist semantics must wire roles and keyboard behavior themselves."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "native-html",
+    "wiring": "Active tab selection rides native radio inputs (checked state); daisyUI ships no JS. Panel switching beyond adjacent tab-content requires app wiring."
+  },
+  "tokenMapping": [
+    "d.base-100",
+    "d.base-300",
+    "d.base-content",
+    "s.ring"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/tab/dark.html"
+    ],
+    "light": [
+      "fixtures/tab/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/tab/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "WAI-ARIA Tabs Pattern",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "node_modules/daisyui/components/tab/object.js (radio-input selectors verified)",
+      "date": "2026-08-11"
+    }
+  ]
+}

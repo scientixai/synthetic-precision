@@ -1,0 +1,123 @@
+<div class="space-y-6">
+  <div class="space-y-2">
+    <p class="ks-caption">Focus driven, details driven, and popover driven</p>
+    <div class="flex flex-wrap items-center gap-3">
+      <div class="dropdown">
+        <button type="button" class="btn" aria-haspopup="true">Workspace</button>
+        <ul tabindex="-1" class="dropdown-content menu bg-base-100 rounded-box w-56 p-2 border border-base-300">
+          <li><a href="#">Launch plan</a></li>
+          <li><a href="#">Team calendar</a></li>
+          <li><a href="#">Billing</a></li>
+        </ul>
+      </div>
+      <details class="dropdown">
+        <summary class="btn btn-primary">Sort tasks</summary>
+        <ul class="dropdown-content menu bg-base-100 rounded-box w-56 p-2 border border-base-300">
+          <li><a href="#">Due date</a></li>
+          <li><a href="#">Owner</a></li>
+          <li><a href="#">Priority</a></li>
+        </ul>
+      </details>
+      <button type="button" class="btn btn-outline" popovertarget="ks-dropdown-popover">Share</button>
+      <ul class="dropdown menu bg-base-100 rounded-box w-56 p-2 border border-base-300" popover id="ks-dropdown-popover">
+        <li><a href="#">Copy invite link</a></li>
+        <li><a href="#">Email the team</a></li>
+        <li><a href="#">Export as PDF</a></li>
+      </ul>
+      <div class="dropdown dropdown-hover">
+        <button type="button" class="btn btn-ghost" aria-haspopup="true">Opens on hover</button>
+        <ul tabindex="-1" class="dropdown-content menu bg-base-100 rounded-box w-56 p-2 border border-base-300">
+          <li><a href="#">This week</a></li>
+          <li><a href="#">Next week</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="space-y-2">
+    <p class="ks-caption">Placement</p>
+    <div class="flex flex-wrap items-center justify-center gap-3 py-4">
+      <div class="dropdown dropdown-start">
+        <button type="button" class="btn btn-sm" aria-haspopup="true">Start</button>
+        <ul tabindex="-1" class="dropdown-content menu bg-base-100 rounded-box w-44 p-2 border border-base-300">
+          <li><a href="#">Rename</a></li>
+          <li><a href="#">Duplicate</a></li>
+        </ul>
+      </div>
+      <div class="dropdown dropdown-center">
+        <button type="button" class="btn btn-sm" aria-haspopup="true">Center</button>
+        <ul tabindex="-1" class="dropdown-content menu bg-base-100 rounded-box w-44 p-2 border border-base-300">
+          <li><a href="#">Rename</a></li>
+          <li><a href="#">Duplicate</a></li>
+        </ul>
+      </div>
+      <div class="dropdown dropdown-end">
+        <button type="button" class="btn btn-sm" aria-haspopup="true">End</button>
+        <ul tabindex="-1" class="dropdown-content menu bg-base-100 rounded-box w-44 p-2 border border-base-300">
+          <li><a href="#">Rename</a></li>
+          <li><a href="#">Duplicate</a></li>
+        </ul>
+      </div>
+      <div class="dropdown dropdown-top">
+        <button type="button" class="btn btn-sm" aria-haspopup="true">Top</button>
+        <ul tabindex="-1" class="dropdown-content menu bg-base-100 rounded-box w-44 p-2 border border-base-300">
+          <li><a href="#">Rename</a></li>
+          <li><a href="#">Duplicate</a></li>
+        </ul>
+      </div>
+      <div class="dropdown dropdown-bottom dropdown-end">
+        <button type="button" class="btn btn-sm" aria-haspopup="true">Bottom end</button>
+        <ul tabindex="-1" class="dropdown-content menu bg-base-100 rounded-box w-44 p-2 border border-base-300">
+          <li><a href="#">Rename</a></li>
+          <li><a href="#">Duplicate</a></li>
+        </ul>
+      </div>
+      <div class="dropdown dropdown-left">
+        <button type="button" class="btn btn-sm" aria-haspopup="true">Left</button>
+        <ul tabindex="-1" class="dropdown-content menu bg-base-100 rounded-box w-44 p-2 border border-base-300">
+          <li><a href="#">Rename</a></li>
+          <li><a href="#">Duplicate</a></li>
+        </ul>
+      </div>
+      <div class="dropdown dropdown-right">
+        <button type="button" class="btn btn-sm" aria-haspopup="true">Right</button>
+        <ul tabindex="-1" class="dropdown-content menu bg-base-100 rounded-box w-44 p-2 border border-base-300">
+          <li><a href="#">Rename</a></li>
+          <li><a href="#">Duplicate</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="space-y-2">
+    <p class="ks-caption">Forced open and forced closed</p>
+    <div class="flex flex-wrap items-start gap-6 pb-64">
+      <div class="dropdown dropdown-open">
+        <button type="button" class="btn btn-primary" aria-haspopup="true" aria-expanded="true">Account</button>
+        <ul tabindex="-1" class="dropdown-content menu bg-base-100 rounded-box mt-2 w-60 p-2 border border-base-300">
+          <li class="menu-title">Signed in to {{brand}}</li>
+          <li><a href="#">Profile</a></li>
+          <li><a href="#" class="menu-active" aria-current="page">Plan and billing</a></li>
+          <li><a href="#">Notification settings</a></li>
+          <li><a href="#">Sign out</a></li>
+        </ul>
+      </div>
+      <div class="dropdown dropdown-open">
+        <button type="button" class="btn" aria-haspopup="true" aria-expanded="true">Launch checklist</button>
+        <div tabindex="-1" class="dropdown-content card card-sm bg-base-100 mt-2 w-64 border border-base-300">
+          <div class="card-body">
+            <p class="font-semibold">Three items left</p>
+            <p class="text-base-content/70">Pricing page copy, the welcome email, and the status page are still open.</p>
+            <div class="card-actions justify-end">
+              <button type="button" class="btn btn-primary btn-sm">Open checklist</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dropdown dropdown-close">
+        <button type="button" class="btn btn-outline" aria-haspopup="true" aria-expanded="false">Held closed</button>
+        <ul tabindex="-1" class="dropdown-content menu bg-base-100 rounded-box w-44 p-2 border border-base-300">
+          <li><a href="#">Hidden item</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

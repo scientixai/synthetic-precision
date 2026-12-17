@@ -1,0 +1,79 @@
+<div class="space-y-6">
+  <div>
+    <p class="ks-caption">Base and colors, each paired with text</p>
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+      <span class="inline-flex items-center gap-2"><span class="status" aria-hidden="true"></span> Not started</span>
+      <span class="inline-flex items-center gap-2"><span class="status status-neutral" aria-hidden="true"></span> Archived</span>
+      <span class="inline-flex items-center gap-2"><span class="status status-primary" aria-hidden="true"></span> Selected</span>
+      <span class="inline-flex items-center gap-2"><span class="status status-secondary" aria-hidden="true"></span> In review</span>
+      <span class="inline-flex items-center gap-2"><span class="status status-accent" aria-hidden="true"></span> New</span>
+      <span class="inline-flex items-center gap-2"><span class="status status-info" aria-hidden="true"></span> Scheduled</span>
+      <span class="inline-flex items-center gap-2"><span class="status status-success" aria-hidden="true"></span> Online</span>
+      <span class="inline-flex items-center gap-2"><span class="status status-warning" aria-hidden="true"></span> Payment due</span>
+      <span class="inline-flex items-center gap-2"><span class="status status-error" aria-hidden="true"></span> Sync failed</span>
+    </div>
+  </div>
+
+  <div>
+    <p class="ks-caption">Sizes</p>
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+      <span class="inline-flex items-center gap-2"><span class="status status-xs status-success" aria-hidden="true"></span> Extra small</span>
+      <span class="inline-flex items-center gap-2"><span class="status status-sm status-success" aria-hidden="true"></span> Small</span>
+      <span class="inline-flex items-center gap-2"><span class="status status-md status-success" aria-hidden="true"></span> Medium</span>
+      <span class="inline-flex items-center gap-2"><span class="status status-lg status-success" aria-hidden="true"></span> Large</span>
+      <span class="inline-flex items-center gap-2"><span class="status status-xl status-success" aria-hidden="true"></span> Extra large</span>
+    </div>
+  </div>
+
+  <div>
+    <p class="ks-caption">Animated: ping and bounce</p>
+    <div class="flex flex-wrap items-center gap-x-8 gap-y-3">
+      <span class="inline-flex items-center gap-2">
+        <span class="inline-grid *:[grid-area:1/1]" aria-hidden="true">
+          <span class="status status-error animate-ping"></span>
+          <span class="status status-error"></span>
+        </span>
+        Billing service is down
+      </span>
+      <span class="inline-flex items-center gap-2">
+        <span class="inline-grid *:[grid-area:1/1]" aria-hidden="true">
+          <span class="status status-success animate-ping"></span>
+          <span class="status status-success"></span>
+        </span>
+        Live now
+      </span>
+      <span class="inline-flex items-center gap-2">
+        <span class="status status-info animate-bounce" aria-hidden="true"></span>
+        3 unread messages
+      </span>
+    </div>
+  </div>
+
+  <div>
+    <p class="ks-caption">In context</p>
+    <div class="flex flex-wrap items-start gap-6">
+      <ul class="bg-base-100 rounded-box border border-base-300 w-72 space-y-3 p-4">
+        <li class="flex items-center justify-between">
+          <span>Scheduling</span>
+          <span class="inline-flex items-center gap-2 text-sm"><span class="status status-success" aria-hidden="true"></span> Operational</span>
+        </li>
+        <li class="flex items-center justify-between">
+          <span>Billing</span>
+          <span class="inline-flex items-center gap-2 text-sm"><span class="status status-warning" aria-hidden="true"></span> Slow</span>
+        </li>
+        <li class="flex items-center justify-between">
+          <span>Notifications</span>
+          <span class="inline-flex items-center gap-2 text-sm"><span class="status status-error" aria-hidden="true"></span> Outage</span>
+        </li>
+      </ul>
+      <button type="button" class="btn">
+        <span class="status status-success" aria-hidden="true"></span>
+        {{brand}} status: all systems running
+      </button>
+      <span class="badge badge-soft badge-info">
+        <span class="status status-info status-sm" aria-hidden="true"></span>
+        Launch in progress
+      </span>
+    </div>
+  </div>
+</div>

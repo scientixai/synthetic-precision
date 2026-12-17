@@ -1,0 +1,79 @@
+{
+  "id": "urn:synthetic-precision:component:Textarea",
+  "name": "Textarea",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:textarea",
+  "supportStatus": "pass-through",
+  "description": "Multi-line text input. Upstream daisyUI textarea over the native element, restyled by theme variables.",
+  "classes": [
+    "floating-label",
+    "l1",
+    "l2",
+    "l3",
+    "lg",
+    "md",
+    "sm",
+    "textarea",
+    "textarea-accent",
+    "textarea-error",
+    "textarea-ghost",
+    "textarea-info",
+    "textarea-lg",
+    "textarea-md",
+    "textarea-neutral",
+    "textarea-primary",
+    "textarea-secondary",
+    "textarea-sm",
+    "textarea-success",
+    "textarea-warning",
+    "textarea-xl",
+    "textarea-xs",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "textarea",
+      "classes": [
+        "textarea"
+      ],
+      "children": []
+    },
+    "slots": {}
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "label-association",
+        "description": "Every textarea must have a programmatically associated label; placeholder text is not a label."
+      },
+      {
+        "rule": "focus-visible",
+        "description": "Keyboard focus must render the theme ring role, never be suppressed."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "native-html"
+  },
+  "tokenMapping": [
+    "d.base-100",
+    "d.base-content",
+    "s.ring",
+    "--radius-field"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/textarea/dark.html"
+    ],
+    "light": [
+      "fixtures/textarea/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/textarea/",
+      "date": "2026-08-11"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+/* Test corpus: a background shorthand on a select resets the inset arrow
+   image and position. Must be flagged by select-background-shorthand. */
+.form select.select {
+  border-color: var(--color-base-300);
+  background: var(--color-base-200);
+}

@@ -1,0 +1,53 @@
+<div class="space-y-6">
+  <div class="space-y-2">
+    <p class="ks-caption">Base and types</p>
+    <div class="flex flex-wrap items-end gap-3">
+      <div class="flex flex-col gap-1 text-sm"><label for="ks-input-name">Project name</label><input id="ks-input-name" name="ks-input-name" type="text" class="input" placeholder="Spring launch"></div>
+      <label class="flex flex-col gap-1 text-sm"><span>Work email</span><input class="input" type="email" placeholder="you@example.com"></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Password</span><input class="input" type="password" value="launchday"></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Seats</span><input class="input" type="number" min="1" max="50" value="12"></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Meeting time</span><input class="input" type="time" value="10:30"></label>
+    </div>
+  </div>
+  <div class="space-y-2">
+    <p class="ks-caption">With label, icon, and suffix inside</p>
+    <div class="flex flex-wrap items-center gap-3">
+      <label class="input"><svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span class="sr-only">Search invoices</span><input type="search" name="ks-input-search" placeholder="Search invoices"></label>
+      <label class="input"><span class="label">Site address</span><input type="text" name="ks-input-site" placeholder="launch.example.com"></label>
+      <label class="input"><input type="text" name="ks-input-coupon" placeholder="Promo code" aria-label="Promo code"><span class="badge badge-neutral badge-xs">Optional</span></label>
+      <label class="floating-label"><span>Billing email</span><input type="email" name="ks-input-floating" class="input" placeholder="Billing email"></label>
+    </div>
+  </div>
+  <div class="space-y-2">
+    <p class="ks-caption">Colors</p>
+    <div class="flex flex-wrap items-center gap-3">
+      <label class="flex flex-col gap-1 text-sm"><span>Primary</span><input class="input input-primary" type="text" placeholder="Primary"></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Secondary</span><input class="input input-secondary" type="text" placeholder="Secondary"></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Accent</span><input class="input input-accent" type="text" placeholder="Accent"></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Neutral</span><input class="input input-neutral" type="text" placeholder="Neutral"></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Info</span><input class="input input-info" type="text" placeholder="Info"></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Success</span><input class="input input-success" type="text" placeholder="Success"></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Warning</span><input class="input input-warning" type="text" placeholder="Warning"></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Error</span><input class="input input-error" type="text" placeholder="Error"></label>
+    </div>
+  </div>
+  <div class="space-y-2">
+    <p class="ks-caption">Sizes</p>
+    <div class="flex flex-wrap items-end gap-3">
+      <label class="flex flex-col gap-1 text-sm"><span>Extra small</span><input class="input input-xs" type="text" placeholder="Extra small"></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Small</span><input class="input input-sm" type="text" placeholder="Small"></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Medium</span><input class="input input-md" type="text" placeholder="Medium"></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Large</span><input class="input input-lg" type="text" placeholder="Large"></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Extra large</span><input class="input input-xl" type="text" placeholder="Extra large"></label>
+    </div>
+  </div>
+  <div class="space-y-2">
+    <p class="ks-caption">Ghost and states</p>
+    <div class="flex flex-wrap items-center gap-3">
+      <label class="flex flex-col gap-1 text-sm"><span>Ghost</span><input class="input input-ghost" type="text" placeholder="Add a note"></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Disabled</span><input class="input" type="text" value="Locked by admin" disabled></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Read only</span><input class="input" type="text" value="INV 2041" readonly></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Invalid: enter a work email</span><input class="input input-error" type="email" value="sam at example" aria-invalid="true"></label>
+    </div>
+  </div>
+</div>

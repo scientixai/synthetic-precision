@@ -1,0 +1,96 @@
+{
+  "id": "urn:synthetic-precision:component:Checkbox",
+  "name": "Checkbox",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:checkbox",
+  "supportStatus": "pass-through",
+  "description": "Native checkbox input restyled by theme variables.",
+  "classes": [
+    "checkbox",
+    "checkbox-accent",
+    "checkbox-error",
+    "checkbox-info",
+    "checkbox-lg",
+    "checkbox-md",
+    "checkbox-neutral",
+    "checkbox-primary",
+    "checkbox-secondary",
+    "checkbox-sm",
+    "checkbox-success",
+    "checkbox-warning",
+    "checkbox-xl",
+    "checkbox-xs",
+    "l1",
+    "l2",
+    "l3",
+    "lg",
+    "md",
+    "sm",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "label",
+      "children": [
+        {
+          "tag": "input",
+          "classes": [
+            "checkbox"
+          ],
+          "attrs": {
+            "type": "checkbox"
+          }
+        },
+        {
+          "slot": "label"
+        }
+      ]
+    },
+    "slots": {
+      "label": {
+        "description": "The visible label text associated with the input.",
+        "required": true,
+        "permittedChildren": [
+          "text",
+          "span"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "accessible-name",
+        "description": "The input must have a programmatic label via a wrapping label element or for/id pairing."
+      },
+      {
+        "rule": "focus-visible",
+        "description": "Keyboard focus must render the theme ring role, never be suppressed."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "native-html"
+  },
+  "tokenMapping": [
+    "d.base-content",
+    "d.primary",
+    "d.primary-content",
+    "s.ring"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/checkbox/dark.html"
+    ],
+    "light": [
+      "fixtures/checkbox/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/checkbox/",
+      "date": "2026-08-11"
+    }
+  ]
+}

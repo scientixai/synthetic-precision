@@ -1,0 +1,63 @@
+{
+  "name": "synthetic-precision",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Synthetic Precision: a machine-first brand-expression engine. Theme manifests, generated CSS, an exhaustive daisyUI catalog, and a composition-validation contract.",
+  "license": "Apache-2.0",
+  "homepage": "https://syntheticprecision.design",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/scientixai/synthetic-precision.git"
+  },
+  "bugs": {
+    "url": "https://github.com/scientixai/synthetic-precision/issues"
+  },
+  "scripts": {
+    "build": "tailwindcss -i ./app.css -o ./dist/synthetic-precision.css --minify",
+    "watch": "tailwindcss -i ./app.css -o ./dist/synthetic-precision.css --watch",
+    "mcp": "node mcp/server.mjs",
+    "assemble": "node scripts/assemble_catalog.mjs",
+    "validate": "node scripts/validate_catalog.mjs",
+    "test:theme-schema": "node scripts/test_theme_schema.mjs",
+    "compile:validators": "node scripts/compile_validators.mjs",
+    "test:composition-schema": "node scripts/test_composition_schema.mjs",
+    "test:catalog-schema": "node scripts/test_catalog_schema.mjs",
+    "generate": "node scripts/generate_theme.mjs",
+    "test:generator": "node scripts/test_generator.mjs",
+    "test:composition-core": "node scripts/test_composition_core.mjs",
+    "test:mcp": "node scripts/test_mcp_server.mjs",
+    "derive:classes": "node scripts/derive_classes.mjs",
+    "check:fixtures": "node scripts/check_fixtures.mjs",
+    "check:catalog-daisyui": "node scripts/check_catalog_daisyui.mjs",
+    "check:immutability": "node scripts/check_immutability.mjs",
+    "check:retired-identifiers": "node scripts/check_retired_identifiers.mjs",
+    "check:core-standalone": "node scripts/check_core_standalone.mjs",
+    "test:immutability": "node scripts/test_immutability.mjs",
+    "lint:compliance": "node scripts/lint_compliance.mjs",
+    "test:lint-compliance": "node scripts/test_lint_compliance.mjs",
+    "release:record": "node scripts/release_record.mjs",
+    "build:engine": "tailwindcss -i ./engine.css -o ./dist/synthetic-precision-engine.css --minify",
+    "check:kitchen-sink": "node scripts/check_kitchen_sink.mjs",
+    "test:brand-intake": "node scripts/test_brand_intake.mjs",
+    "test:init": "node scripts/test_init.mjs",
+    "test:kitchen-sink-scroll": "node scripts/test_kitchen_sink_scroll.mjs",
+    "generate:framework-fingerprints": "node scripts/generate_framework_fingerprints.mjs",
+    "derive:radius-roles": "node scripts/derive_radius_roles.mjs",
+    "docs:known-gaps": "node scripts/known_gaps_doc.mjs",
+    "test:record-schema": "node scripts/test_record_schema.mjs",
+    "build:site": "node scripts/build_site.mjs",
+    "assemble:site": "node scripts/build_site.mjs --out dist/site",
+    "test:site": "node scripts/test_site.mjs"
+  },
+  "bin": {
+    "synthetic-precision-mcp": "mcp/server.mjs",
+    "synthetic-precision": "bin/sp.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.3",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "daisyui": "5.7.16",
+    "tailwindcss": "4.3.3"
+  }
+}

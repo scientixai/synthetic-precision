@@ -1,0 +1,99 @@
+{
+  "id": "urn:synthetic-precision:component:Indicator",
+  "name": "Indicator",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:indicator",
+  "supportStatus": "pass-through",
+  "description": "Positions a status item on the corner or edge of another element. Upstream daisyUI indicator restyled entirely by theme variables.",
+  "classes": [
+    "indicator",
+    "indicator-bottom",
+    "indicator-center",
+    "indicator-end",
+    "indicator-item",
+    "indicator-middle",
+    "indicator-start",
+    "indicator-top",
+    "l1",
+    "l2",
+    "l3",
+    "lg",
+    "md",
+    "sm",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "div",
+      "classes": [
+        "indicator"
+      ],
+      "children": [
+        {
+          "tag": "span",
+          "classes": [
+            "indicator-item"
+          ],
+          "children": [
+            {
+              "slot": "status"
+            }
+          ]
+        },
+        {
+          "slot": "anchor"
+        }
+      ]
+    },
+    "slots": {
+      "status": {
+        "description": "The positioned item, typically a badge or status dot.",
+        "required": true,
+        "permittedChildren": [
+          "span",
+          "text"
+        ]
+      },
+      "anchor": {
+        "description": "The element the indicator decorates.",
+        "required": true,
+        "permittedChildren": [
+          "div",
+          "button",
+          "img",
+          "text"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "not-color-only",
+        "description": "A dot-only indicator must pair with text or an aria-label on the anchor; color alone never carries the status."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "css-only"
+  },
+  "tokenMapping": [
+    "d.secondary",
+    "d.secondary-content"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/indicator/dark.html"
+    ],
+    "light": [
+      "fixtures/indicator/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/indicator/",
+      "date": "2026-08-11"
+    }
+  ]
+}

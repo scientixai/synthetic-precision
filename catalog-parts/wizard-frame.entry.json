@@ -1,0 +1,208 @@
+{
+  "id": "urn:synthetic-precision:component:WizardFrame",
+  "name": "WizardFrame",
+  "version": 1,
+  "layer": "sp-overlay",
+  "source": [
+    "daisyui:steps",
+    "daisyui:button",
+    "daisyui:card"
+  ],
+  "supportStatus": "brand-governed",
+  "description": "Recipe: a steps indicator above a content region with previous and next actions, framing a multi-step flow.",
+  "classes": [
+    "btn",
+    "btn-accent",
+    "btn-active",
+    "btn-block",
+    "btn-circle",
+    "btn-dash",
+    "btn-disabled",
+    "btn-error",
+    "btn-ghost",
+    "btn-info",
+    "btn-lg",
+    "btn-link",
+    "btn-md",
+    "btn-neutral",
+    "btn-outline",
+    "btn-primary",
+    "btn-secondary",
+    "btn-sm",
+    "btn-soft",
+    "btn-square",
+    "btn-success",
+    "btn-warning",
+    "btn-wide",
+    "btn-xl",
+    "btn-xs",
+    "card",
+    "card-actions",
+    "card-body",
+    "card-border",
+    "card-dash",
+    "card-lg",
+    "card-md",
+    "card-side",
+    "card-sm",
+    "card-title",
+    "card-xl",
+    "card-xs",
+    "filter",
+    "image-full",
+    "l1",
+    "l2",
+    "l3",
+    "l4",
+    "lg",
+    "md",
+    "prose",
+    "sm",
+    "step",
+    "step-accent",
+    "step-error",
+    "step-icon",
+    "step-info",
+    "step-neutral",
+    "step-primary",
+    "step-secondary",
+    "step-success",
+    "step-warning",
+    "steps",
+    "steps-horizontal",
+    "steps-vertical",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "div",
+      "children": [
+        {
+          "tag": "ul",
+          "classes": [
+            "steps"
+          ],
+          "children": [
+            {
+              "slot": "steps"
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "classes": [
+            "card",
+            "card-border"
+          ],
+          "children": [
+            {
+              "tag": "div",
+              "classes": [
+                "card-body"
+              ],
+              "children": [
+                {
+                  "slot": "content"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "children": [
+            {
+              "slot": "previous-action"
+            },
+            {
+              "slot": "next-action"
+            }
+          ]
+        }
+      ]
+    },
+    "slots": {
+      "steps": {
+        "description": "One li.step per stage; completed and current steps carry a color class and the current one carries aria-current.",
+        "required": true,
+        "permittedChildren": [
+          "li"
+        ]
+      },
+      "content": {
+        "description": "The current step's content, headed by the step's name.",
+        "required": true,
+        "permittedChildren": [
+          "text",
+          "h2",
+          "p",
+          "div",
+          "form"
+        ]
+      },
+      "previous-action": {
+        "description": "Back button; omitted or disabled on the first step.",
+        "required": false,
+        "permittedChildren": [
+          "button"
+        ]
+      },
+      "next-action": {
+        "description": "Continue or finish button for the current step.",
+        "required": true,
+        "permittedChildren": [
+          "button"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "step-state-announcement",
+        "description": "The current step's li must carry aria-current=\"step\"; progress must be readable from the step text, never from color alone."
+      },
+      {
+        "rule": "focus-on-advance",
+        "description": "When the step changes, focus must move to the new step's heading so the change is announced."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "app-js",
+    "wiring": "Consumer owns step state: advancing and rewinding, updating step classes and aria-current, moving focus, and enabling or disabling the actions."
+  },
+  "tokenMapping": [
+    "s.accent",
+    "s.text-body",
+    "s.text-muted",
+    "s.surface",
+    "s.text-on-accent"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/wizard-frame/dark.html"
+    ],
+    "light": [
+      "fixtures/wizard-frame/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/steps/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "https://daisyui.com/components/button/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "https://daisyui.com/components/card/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "reviewer: Gate 1 recipe approval (Bo Lora)",
+      "date": "2026-08-11"
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "id": "urn:synthetic-precision:component:ReviewLayout",
+  "name": "ReviewLayout",
+  "version": 1,
+  "layer": "sp-overlay",
+  "source": [
+    "daisyui:card",
+    "daisyui:divider",
+    "daisyui:button",
+    "daisyui:badge"
+  ],
+  "supportStatus": "brand-governed",
+  "description": "Recipe: a two-region layout that places subject content beside a decision rail carrying state and actions; the subject is whatever the application puts in front of the reviewer.",
+  "classes": [
+    "badge",
+    "badge-accent",
+    "badge-dash",
+    "badge-error",
+    "badge-ghost",
+    "badge-info",
+    "badge-lg",
+    "badge-md",
+    "badge-neutral",
+    "badge-outline",
+    "badge-primary",
+    "badge-secondary",
+    "badge-sm",
+    "badge-soft",
+    "badge-success",
+    "badge-warning",
+    "badge-xl",
+    "badge-xs",
+    "btn",
+    "btn-accent",
+    "btn-active",
+    "btn-block",
+    "btn-circle",
+    "btn-dash",
+    "btn-disabled",
+    "btn-error",
+    "btn-ghost",
+    "btn-info",
+    "btn-lg",
+    "btn-link",
+    "btn-md",
+    "btn-neutral",
+    "btn-outline",
+    "btn-primary",
+    "btn-secondary",
+    "btn-sm",
+    "btn-soft",
+    "btn-square",
+    "btn-success",
+    "btn-warning",
+    "btn-wide",
+    "btn-xl",
+    "btn-xs",
+    "card",
+    "card-actions",
+    "card-body",
+    "card-border",
+    "card-dash",
+    "card-lg",
+    "card-md",
+    "card-side",
+    "card-sm",
+    "card-title",
+    "card-xl",
+    "card-xs",
+    "divider",
+    "divider-accent",
+    "divider-end",
+    "divider-error",
+    "divider-horizontal",
+    "divider-info",
+    "divider-neutral",
+    "divider-primary",
+    "divider-secondary",
+    "divider-start",
+    "divider-success",
+    "divider-vertical",
+    "divider-warning",
+    "filter",
+    "image-full",
+    "l1",
+    "l2",
+    "l3",
+    "l4",
+    "lg",
+    "md",
+    "prose",
+    "sm",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "div",
+      "children": [
+        {
+          "tag": "section",
+          "classes": [
+            "card",
+            "card-border"
+          ],
+          "children": [
+            {
+              "tag": "div",
+              "classes": [
+                "card-body"
+              ],
+              "children": [
+                {
+                  "slot": "subject"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "aside",
+          "classes": [
+            "card",
+            "card-border"
+          ],
+          "children": [
+            {
+              "tag": "div",
+              "classes": [
+                "card-body"
+              ],
+              "children": [
+                {
+                  "slot": "state"
+                },
+                {
+                  "tag": "div",
+                  "classes": [
+                    "card-actions"
+                  ],
+                  "children": [
+                    {
+                      "slot": "decisions"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "slots": {
+      "subject": {
+        "description": "The content under review, headed by a heading the section is labelled by.",
+        "required": true,
+        "permittedChildren": [
+          "text",
+          "h2",
+          "p",
+          "div",
+          "divider"
+        ]
+      },
+      "state": {
+        "description": "Current workflow state, typically a badge with readable text.",
+        "required": false,
+        "permittedChildren": [
+          "badge",
+          "text"
+        ]
+      },
+      "decisions": {
+        "description": "The decision actions, one primary and any secondary alternatives.",
+        "required": true,
+        "permittedChildren": [
+          "button"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "region-labelling",
+        "description": "The subject section must be labelled by its heading via aria-labelledby, and the decision rail must be an aside with an aria-label naming it."
+      },
+      {
+        "rule": "decision-names",
+        "description": "Decision buttons must name their outcome (\"Approve\", \"Request changes\"), never a bare icon or \"OK\"."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "native-html",
+    "wiring": "Consumer wires the decision buttons and keeps the state badge in sync with the outcome."
+  },
+  "tokenMapping": [
+    "s.surface",
+    "s.border",
+    "s.text-body",
+    "s.accent",
+    "d.warning"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/review-layout/dark.html"
+    ],
+    "light": [
+      "fixtures/review-layout/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/card/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "https://daisyui.com/components/divider/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "https://daisyui.com/components/button/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "https://daisyui.com/components/badge/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "reviewer: Gate 1 recipe approval (Bo Lora)",
+      "date": "2026-08-11"
+    }
+  ]
+}

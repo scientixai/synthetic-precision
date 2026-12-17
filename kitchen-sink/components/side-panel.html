@@ -1,0 +1,62 @@
+<div class="space-y-6">
+  <div>
+    <p class="ks-caption">Toggled panel with header, content, and footer</p>
+    <div class="ks-stage">
+      <div class="drawer">
+        <input id="ks-side-panel-toggle" type="checkbox" class="drawer-toggle" aria-label="Toggle workspace sections panel">
+        <div class="drawer-content space-y-4 p-6">
+          <label for="ks-side-panel-toggle" class="btn btn-primary btn-sm drawer-button">Open workspace sections</label>
+          <p class="text-base-content/70 max-w-md">Team calendar for the week of the launch. Open the panel to move between sections.</p>
+        </div>
+        <div class="drawer-side">
+          <label for="ks-side-panel-toggle" class="drawer-overlay" aria-label="Close panel"></label>
+          <aside class="bg-base-200 text-base-content flex min-h-full w-64 flex-col" aria-label="Workspace sections">
+            <div class="border-base-300 flex items-center justify-between border-b p-4">
+              <h3 class="font-semibold">Marketing launch</h3>
+              <label for="ks-side-panel-toggle" class="btn btn-ghost btn-sm btn-square" aria-label="Close panel">
+                <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6L6 18"></path>
+                </svg>
+              </label>
+            </div>
+            <ul class="menu w-full grow p-2">
+              <li><a href="#" class="menu-active" aria-current="page">Calendar</a></li>
+              <li><a href="#">Tasks <span class="badge badge-sm">5</span></a></li>
+              <li><a href="#">Files</a></li>
+              <li class="menu-disabled"><a href="#" aria-disabled="true" tabindex="-1">Reports</a></li>
+            </ul>
+            <p class="border-base-300 text-base-content/70 border-t p-4 text-sm">Team plan, 12 seats. Renews on the first of the month.</p>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <p class="ks-caption">Always open, at the end edge</p>
+    <div class="ks-stage">
+      <div class="drawer drawer-end drawer-open">
+        <input id="ks-side-panel-details-toggle" type="checkbox" class="drawer-toggle" aria-label="Toggle invoice details panel">
+        <div class="drawer-content space-y-2 p-6">
+          <h3 class="text-lg font-semibold">Invoice 2041</h3>
+          <p class="text-base-content/70 max-w-md">Twelve seats on the Team plan for the current billing period.</p>
+        </div>
+        <div class="drawer-side">
+          <label for="ks-side-panel-details-toggle" class="drawer-overlay" aria-label="Close panel"></label>
+          <aside class="bg-base-200 text-base-content flex min-h-full w-64 flex-col" aria-label="Invoice details">
+            <div class="border-base-300 border-b p-4">
+              <h3 class="font-semibold">Details</h3>
+            </div>
+            <div class="grow space-y-3 p-4 text-sm">
+              <p><span class="text-base-content/70 block">Status</span><span class="badge badge-success badge-sm">Paid</span></p>
+              <p><span class="text-base-content/70 block">Billing contact</span>Finance team</p>
+              <p><span class="text-base-content/70 block">Issued</span>2026-11-01</p>
+            </div>
+            <div class="border-base-300 border-t p-4">
+              <button type="button" class="btn btn-outline btn-sm btn-block">Download receipt</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

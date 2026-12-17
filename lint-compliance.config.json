@@ -1,0 +1,5 @@
+{
+  "$comment": "Which theme law lint:compliance applies. theme is the default; folders maps a repo-relative folder prefix to a theme id, and the longest matching prefix wins. Any served theme id works (list_themes). The committed default is the built-in default theme.",
+  "theme": "default",
+  "folders": {}
+}

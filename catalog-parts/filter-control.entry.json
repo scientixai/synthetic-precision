@@ -1,0 +1,132 @@
+{
+  "id": "urn:synthetic-precision:component:FilterControl",
+  "name": "FilterControl",
+  "version": 1,
+  "layer": "sp-overlay",
+  "source": [
+    "daisyui:filter",
+    "daisyui:select",
+    "daisyui:label"
+  ],
+  "supportStatus": "brand-governed",
+  "description": "Recipe: a labeled filtering control, either a filter radio group or a select, bound to a visible label.",
+  "classes": [
+    "filter",
+    "filter-reset",
+    "floating-label",
+    "input",
+    "l1",
+    "l2",
+    "l3",
+    "label",
+    "lg",
+    "md",
+    "select",
+    "select-accent",
+    "select-error",
+    "select-ghost",
+    "select-info",
+    "select-lg",
+    "select-md",
+    "select-neutral",
+    "select-primary",
+    "select-secondary",
+    "select-sm",
+    "select-success",
+    "select-warning",
+    "select-xl",
+    "select-xs",
+    "sm",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "div",
+      "children": [
+        {
+          "tag": "span",
+          "classes": [
+            "label"
+          ],
+          "children": [
+            {
+              "slot": "label-text"
+            }
+          ]
+        },
+        {
+          "slot": "control"
+        }
+      ]
+    },
+    "slots": {
+      "label-text": {
+        "description": "The visible label naming what is being filtered; carries an id the control references.",
+        "required": true,
+        "permittedChildren": [
+          "text"
+        ]
+      },
+      "control": {
+        "description": "Exactly one filtering control: a filter form of radio inputs or a single select.",
+        "required": true,
+        "permittedChildren": [
+          "form",
+          "select"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "group-labelling",
+        "description": "A filter radio group must reference the label via aria-labelledby; a select must be bound with for/id."
+      },
+      {
+        "rule": "shared-name",
+        "description": "Radio inputs in a filter group must share one name attribute and each must carry an accessible name."
+      },
+      {
+        "rule": "reset-affordance",
+        "description": "When a filter-reset input is present it must have an accessible name such as \"All\" or \"Clear filter\"."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "native-html",
+    "wiring": "Consumer assigns matching name attributes on the radio group, or for/id on the select, and handles the change events."
+  },
+  "tokenMapping": [
+    "s.text-body",
+    "s.text-muted",
+    "s.border",
+    "s.accent"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/filter-control/dark.html"
+    ],
+    "light": [
+      "fixtures/filter-control/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/filter/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "https://daisyui.com/components/select/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "https://daisyui.com/components/label/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "reviewer: Gate 1 recipe approval (Bo Lora)",
+      "date": "2026-08-11"
+    }
+  ]
+}

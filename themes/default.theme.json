@@ -1,0 +1,301 @@
+{
+  "themeVersion": 1,
+  "name": "default",
+  "daisyuiVersion": "5.7.16",
+  "raw": {
+    "brand-primary-on-light": "#422ad5",
+    "brand-primary-on-dark": "#605dff"
+  },
+  "modes": {
+    "light": {
+      "color-scheme": "light",
+      "semantic": {
+        "background": "#ffffff",
+        "surface": "#ffffff",
+        "surface-raised": "#ffffff",
+        "surface-muted": "#ebebeb",
+        "surface-secondary": "#f8f8f8",
+        "surface-bright": "#ffffff",
+        "surface-container-lowest": "#ffffff",
+        "surface-container-low": "#f8f8f8",
+        "surface-container": "#f2f2f2",
+        "surface-container-high": "#ebebeb",
+        "surface-container-highest": "#e3e3e3",
+        "on-surface": "#18181b",
+        "text-primary": "#18181b",
+        "text-strong": "#07070a",
+        "text-body": "#3e3f44",
+        "on-surface-variant": "#3e3f44",
+        "text-muted": "#626368",
+        "text-faint": "rgba(24 24 27 / 0.45)",
+        "outline": "#7a7a7a",
+        "outline-variant": "#cacaca",
+        "border": "#d1d1d1",
+        "border-subtle": "rgba(24 24 27 / 0.14)",
+        "border-faint": "rgba(24 24 27 / 0.07)",
+        "accent": "{raw.brand-primary-on-light}",
+        "primary": "{raw.brand-primary-on-light}",
+        "border-accent": "{raw.brand-primary-on-light}",
+        "ring": "{raw.brand-primary-on-light}",
+        "accent-foreground": "#e0e7ff",
+        "text-on-accent": "#e0e7ff",
+        "primary-foreground": "#e0e7ff",
+        "text-accent": "{raw.brand-primary-on-light}",
+        "accent-ink": "{raw.brand-primary-on-light}",
+        "text-secondary": "#e11189",
+        "secondary-ink": "#e11189",
+        "error": "#ff667f",
+        "on-error": "#4d0218",
+        "success": "#00d093",
+        "warning": "#f6b900"
+      },
+      "daisyui": {
+        "base-100": "#ffffff",
+        "base-200": "#f8f8f8",
+        "base-300": "#eeeeee",
+        "base-content": "#18181b",
+        "primary": "{raw.brand-primary-on-light}",
+        "primary-content": "#e0e7ff",
+        "secondary": "#f43098",
+        "secondary-content": "#290818",
+        "accent": "#00d0bb",
+        "accent-content": "#084d49",
+        "neutral": "#09090b",
+        "neutral-content": "#e4e4e7",
+        "info": "#00b9fa",
+        "info-content": "#042e49",
+        "success": "#00d093",
+        "success-content": "#004c39",
+        "warning": "#f6b900",
+        "warning-content": "#793205",
+        "error": "#ff667f",
+        "error-content": "#4d0218"
+      }
+    },
+    "dark": {
+      "color-scheme": "dark",
+      "semantic": {
+        "background": "#1d232a",
+        "surface": "#1d232a",
+        "surface-raised": "#272d34",
+        "surface-muted": "#2b3239",
+        "surface-secondary": "#22282f",
+        "surface-bright": "#3b4149",
+        "surface-container-lowest": "#161c23",
+        "surface-container-low": "#22282f",
+        "surface-container": "#272d34",
+        "surface-container-high": "#2b3239",
+        "surface-container-highest": "#323840",
+        "on-surface": "#f3f8ff",
+        "text-primary": "#f3f8ff",
+        "text-strong": "#fbfbff",
+        "text-body": "#c6c7cd",
+        "on-surface-variant": "#c6c7cd",
+        "text-muted": "#9d9ea3",
+        "text-faint": "rgba(243 248 255 / 0.5)",
+        "outline": "#8f97a0",
+        "outline-variant": "#454c54",
+        "border": "#40474e",
+        "border-subtle": "rgba(243 248 255 / 0.1)",
+        "border-faint": "rgba(243 248 255 / 0.06)",
+        "accent": "{raw.brand-primary-on-dark}",
+        "primary": "{raw.brand-primary-on-dark}",
+        "border-accent": "{raw.brand-primary-on-dark}",
+        "ring": "{raw.brand-primary-on-dark}",
+        "accent-foreground": "#ffffff",
+        "text-on-accent": "#ffffff",
+        "primary-foreground": "#ffffff",
+        "text-accent": "#737bff",
+        "accent-ink": "#737bff",
+        "text-secondary": "#f8359b",
+        "secondary-ink": "#f8359b",
+        "error": "#ff667f",
+        "on-error": "#4d0218",
+        "success": "#00d093",
+        "warning": "#f6b900"
+      },
+      "daisyui": {
+        "base-100": "#1d232a",
+        "base-200": "#191e24",
+        "base-300": "#15191e",
+        "base-content": "#f3f8ff",
+        "primary": "{raw.brand-primary-on-dark}",
+        "primary-content": "#ffffff",
+        "secondary": "#f43098",
+        "secondary-content": "#290818",
+        "accent": "#00d0bb",
+        "accent-content": "#084d49",
+        "neutral": "#09090b",
+        "neutral-content": "#e4e4e7",
+        "info": "#00b9fa",
+        "info-content": "#042e49",
+        "success": "#00d093",
+        "success-content": "#004c39",
+        "warning": "#f6b900",
+        "warning-content": "#793205",
+        "error": "#ff667f",
+        "error-content": "#4d0218"
+      }
+    }
+  },
+  "typography": {
+    "sans": "system-ui",
+    "roles": {
+      "display-lg": {
+        "size": "48px",
+        "mobileSize": "32px",
+        "weight": 700,
+        "lineHeight": 1.1,
+        "tracking": "-0.02em"
+      },
+      "headline-lg": {
+        "size": "32px",
+        "mobileSize": "24px",
+        "weight": 600,
+        "lineHeight": 1.2,
+        "tracking": "-0.01em"
+      },
+      "headline-md": {
+        "size": "24px",
+        "weight": 600,
+        "lineHeight": 1.2
+      },
+      "body-lg": {
+        "size": "18px",
+        "weight": 400,
+        "lineHeight": 1.6
+      },
+      "body-md": {
+        "size": "16px",
+        "weight": 400,
+        "lineHeight": 1.6
+      },
+      "label-md": {
+        "size": "14px",
+        "weight": 500,
+        "lineHeight": 1.2
+      },
+      "label-sm": {
+        "size": "12px",
+        "weight": 600,
+        "lineHeight": 1.2
+      }
+    }
+  },
+  "spacing": {
+    "basePx": 4,
+    "containerPx": 1152,
+    "containerWidePx": 1280,
+    "measurePx": 672,
+    "gutterPx": 16,
+    "sectionPx": 64,
+    "density": "default"
+  },
+  "radius": {
+    "selector": "0.5rem",
+    "field": "0.25rem",
+    "box": "0.5rem",
+    "full": "allowed"
+  },
+  "elevation": {
+    "model": "shadow",
+    "borderWidthPx": 1,
+    "depth": 1,
+    "noise": 0
+  },
+  "motion": {
+    "profile": "standard",
+    "durationMs": 200,
+    "scaleOnPress": false
+  },
+  "motifs": {},
+  "assets": {
+    "logos": "assets/logos/"
+  },
+  "radiusRoles": {
+    "box": {
+      "token": "--radius-box"
+    },
+    "field": {
+      "token": "--radius-field"
+    },
+    "selector": {
+      "token": "--radius-selector"
+    }
+  },
+  "provenance": {
+    "source": "daisyui@5.7.16 theme/light.css and theme/dark.css",
+    "schemes": [
+      "light",
+      "dark"
+    ],
+    "adjustments": [
+      {
+        "mode": "light",
+        "role": "d.secondary-content",
+        "original": "#f9e4f0",
+        "value": "#290818",
+        "reason": "#f9e4f0 on #f43098 measures 3.04:1; text on a fill needs 4.5:1.",
+        "pair": "d.secondary-content on d.secondary",
+        "ratioBefore": 3.04,
+        "ratioAfter": 5.01,
+        "required": 4.5
+      },
+      {
+        "mode": "light",
+        "role": "s.text-secondary",
+        "original": "#f43098",
+        "value": "#e11189",
+        "reason": "#f43098 as text measures 3.67:1 on the light page tone; text needs 4.5:1. This ink tone carries the brand hue for text and links.",
+        "pair": "s.text-secondary on s.background",
+        "ratioBefore": 3.67,
+        "ratioAfter": 4.52,
+        "required": 4.5
+      },
+      {
+        "mode": "dark",
+        "role": "d.primary-content",
+        "original": "#edf1fe",
+        "value": "#ffffff",
+        "reason": "#edf1fe on #605dff measures 4.13:1; text on a fill needs 4.5:1.",
+        "pair": "d.primary-content on d.primary",
+        "ratioBefore": 4.13,
+        "ratioAfter": 4.66,
+        "required": 4.5
+      },
+      {
+        "mode": "dark",
+        "role": "d.secondary-content",
+        "original": "#f9e4f0",
+        "value": "#290818",
+        "reason": "#f9e4f0 on #f43098 measures 3.04:1; text on a fill needs 4.5:1.",
+        "pair": "d.secondary-content on d.secondary",
+        "ratioBefore": 3.04,
+        "ratioAfter": 5.01,
+        "required": 4.5
+      },
+      {
+        "mode": "dark",
+        "role": "s.text-accent",
+        "original": "#605dff",
+        "value": "#737bff",
+        "reason": "#605dff as text measures 3.4:1 on the dark page tone; text needs 4.5:1. This ink tone carries the brand hue for text and links.",
+        "pair": "s.text-accent on s.background",
+        "ratioBefore": 3.4,
+        "ratioAfter": 4.53,
+        "required": 4.5
+      },
+      {
+        "mode": "dark",
+        "role": "s.text-secondary",
+        "original": "#f43098",
+        "value": "#f8359b",
+        "reason": "#f43098 as text measures 4.32:1 on the dark page tone; text needs 4.5:1. This ink tone carries the brand hue for text and links.",
+        "pair": "s.text-secondary on s.background",
+        "ratioBefore": 4.32,
+        "ratioAfter": 4.5,
+        "required": 4.5
+      }
+    ]
+  }
+}

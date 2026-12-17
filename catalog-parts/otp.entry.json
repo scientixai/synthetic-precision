@@ -1,0 +1,98 @@
+{
+  "id": "urn:synthetic-precision:component:Otp",
+  "name": "Otp",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:otp",
+  "supportStatus": "pass-through",
+  "description": "One-time-passcode field: a single native input rendered as segmented character cells.",
+  "classes": [
+    "l1",
+    "l2",
+    "l3",
+    "lg",
+    "md",
+    "otp",
+    "otp-accent",
+    "otp-error",
+    "otp-info",
+    "otp-joined",
+    "otp-lg",
+    "otp-md",
+    "otp-neutral",
+    "otp-primary",
+    "otp-secondary",
+    "otp-sm",
+    "otp-success",
+    "otp-warning",
+    "otp-xl",
+    "otp-xs",
+    "sm",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "div",
+      "classes": [
+        "otp"
+      ],
+      "children": [
+        {
+          "tag": "input",
+          "attrs": {
+            "type": "text",
+            "inputmode": "numeric",
+            "maxlength": "6",
+            "autocomplete": "one-time-code"
+          }
+        },
+        {
+          "slot": "cells"
+        }
+      ]
+    },
+    "slots": {
+      "cells": {
+        "description": "One empty span per code character; the span count sets the visible cell count and width.",
+        "required": true,
+        "permittedChildren": [
+          "span"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "single-field",
+        "description": "The code is one native input with an accessible label; never split it into per-character inputs."
+      },
+      {
+        "rule": "autocomplete",
+        "description": "Use autocomplete one-time-code and a numeric inputmode so platforms can assist entry."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "native-html"
+  },
+  "tokenMapping": [
+    "d.base-content",
+    "d.primary",
+    "--radius-field"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/otp/dark.html"
+    ],
+    "light": [
+      "fixtures/otp/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/otp/",
+      "date": "2026-08-11"
+    }
+  ]
+}

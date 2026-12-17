@@ -1,0 +1,18 @@
+[
+  {
+    "tag": "v2.0.0",
+    "commitSha": "0000000000000000000000000000000000000000",
+    "workflowRunId": "1",
+    "workflowRunUrl": "https://github.com/example/synthetic-precision/actions/runs/1",
+    "catalogDigest": "sha256:466e63312a216a3445268b33d75842450d4d3ad80f6c8e7f6fa9762e9e5f333d",
+    "catalogVersion": 2,
+    "themeManifestDigests": {
+      "default": "sha256:31d380d5d870d50eb20f745d2130d934ebd56c641ca84ec027c97d977514627f"
+    },
+    "themeVersions": {
+      "default": 1
+    },
+    "generatorVersion": "0.1.0",
+    "date": "2026-08-11"
+  }
+]

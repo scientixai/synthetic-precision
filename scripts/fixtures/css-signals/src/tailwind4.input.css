@@ -1,0 +1,6 @@
+@import "tailwindcss" source(none);
+@source inline("bg-teal-600 text-teal-700 bg-slate-900 text-slate-50 border-slate-200 bg-rose-500 text-white rounded-lg shadow-md font-sans bg-brand text-brand-ink p-4 dark:bg-slate-900");
+@theme {
+  --color-brand: #5b2a86;
+  --color-brand-ink: #2b1440;
+}

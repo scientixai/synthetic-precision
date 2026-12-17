@@ -1,0 +1,31 @@
+<!-- Derived from catalog.json canonical examples (recipes, task 5.1). -->
+<!doctype html>
+<html lang="en" data-theme="default" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<title>FilterControl (dark)</title>
+<link rel="stylesheet" href="../../dist/synthetic-precision.css">
+</head>
+<body style="background: var(--background); color: var(--text-primary); padding: 24px;">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 480px;">
+  <div>
+    <span class="label" id="visit-window-label">Visit window</span>
+    <form class="filter" aria-labelledby="visit-window-label">
+      <input class="btn filter-reset" type="radio" name="visit-window" aria-label="All">
+      <input class="btn" type="radio" name="visit-window" aria-label="Baseline">
+      <input class="btn" type="radio" name="visit-window" aria-label="Week 4" checked>
+      <input class="btn" type="radio" name="visit-window" aria-label="Week 12">
+    </form>
+  </div>
+  <div>
+    <label class="label" for="site-filter">Site</label>
+    <select class="select" id="site-filter">
+      <option>All sites</option>
+      <option selected>AUS-014</option>
+      <option>AUS-021</option>
+      <option>DAL-007</option>
+    </select>
+  </div>
+</div>
+</body>
+</html>

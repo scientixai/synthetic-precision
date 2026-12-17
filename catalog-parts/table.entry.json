@@ -1,0 +1,105 @@
+{
+  "id": "urn:synthetic-precision:component:Table",
+  "name": "Table",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:table",
+  "supportStatus": "pass-through",
+  "description": "Data table styling over native table semantics; zebra, pinning, and density are theme-restyled variants.",
+  "classes": [
+    "l1",
+    "l2",
+    "l3",
+    "lg",
+    "md",
+    "row-hover",
+    "sm",
+    "table",
+    "table-lg",
+    "table-md",
+    "table-pin-cols",
+    "table-pin-rows",
+    "table-sm",
+    "table-xl",
+    "table-xs",
+    "table-zebra",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "table",
+      "classes": [
+        "table"
+      ],
+      "children": [
+        {
+          "tag": "thead",
+          "children": [
+            {
+              "slot": "header"
+            }
+          ]
+        },
+        {
+          "tag": "tbody",
+          "children": [
+            {
+              "slot": "rows"
+            }
+          ]
+        }
+      ]
+    },
+    "slots": {
+      "header": {
+        "description": "One tr of th column headers.",
+        "required": true,
+        "permittedChildren": [
+          "tr"
+        ]
+      },
+      "rows": {
+        "description": "Data rows.",
+        "required": true,
+        "permittedChildren": [
+          "tr"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "header-association",
+        "description": "Column headers must be th elements (scope where ambiguous) so cells stay programmatically associated."
+      },
+      {
+        "rule": "not-for-layout",
+        "description": "The table element is reserved for tabular data, never for layout."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "native-html"
+  },
+  "tokenMapping": [
+    "d.base-100",
+    "d.base-200",
+    "d.base-content",
+    "s.border-subtle"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/table/dark.html"
+    ],
+    "light": [
+      "fixtures/table/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/table/",
+      "date": "2026-08-11"
+    }
+  ]
+}

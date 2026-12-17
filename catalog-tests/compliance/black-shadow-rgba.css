@@ -1,0 +1,5 @@
+/* Req 8.3: black drop shadow, rgba() form. Must be flagged when passed
+   explicitly to lint:compliance. */
+.card {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}

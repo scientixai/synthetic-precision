@@ -1,0 +1,78 @@
+{
+  "id": "urn:synthetic-precision:component:Hovergallery",
+  "name": "Hovergallery",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:hovergallery",
+  "supportStatus": "brand-governed",
+  "description": "Image stack revealing alternate frames on pointer hover. Governed: valid for certain brands only, and every use requires a non-hover, pointer-independent interaction path to the same frames (Gate 1 table).",
+  "classes": [
+    "hover-gallery",
+    "l1",
+    "l2",
+    "l3",
+    "lg",
+    "md",
+    "sm",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "figure",
+      "classes": [
+        "hover-gallery"
+      ],
+      "children": [
+        {
+          "slot": "frames"
+        }
+      ]
+    },
+    "slots": {
+      "frames": {
+        "description": "Two to ten images; the first is the resting frame and each additional frame is revealed by hovering its column strip.",
+        "required": true,
+        "permittedChildren": [
+          "img"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "pointer-independent-path",
+        "description": "Hover is the only trigger the CSS provides; consumers must supply a keyboard and touch reachable path to every frame, such as an adjacent carousel or thumbnail list."
+      },
+      {
+        "rule": "alt-per-frame",
+        "description": "Every frame needs its own meaningful alt text; frames are real content, never decoration."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "css-only"
+  },
+  "tokenMapping": [
+    "s.surface",
+    "s.border-subtle"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/hovergallery/dark.html"
+    ],
+    "light": [
+      "fixtures/hovergallery/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/hover-gallery/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "reviewer: Gate 1 brand-governed table (Bo Lora)",
+      "date": "2026-08-11"
+    }
+  ]
+}

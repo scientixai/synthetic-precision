@@ -1,0 +1,39 @@
+<div class="space-y-6">
+  <div class="space-y-2">
+    <p class="ks-caption">Base and steps</p>
+    <div class="flex flex-wrap items-start gap-6">
+      <div class="flex flex-col gap-1 text-sm"><label for="ks-range-seats">Seats on the team plan</label><input id="ks-range-seats" name="ks-range-seats" type="range" min="0" max="100" value="40" class="range w-56" aria-valuetext="40 seats"></div>
+      <div class="w-56 text-sm"><label for="ks-range-step">Meeting length</label><input id="ks-range-step" name="ks-range-step" type="range" min="15" max="75" value="45" step="15" class="range range-primary w-full" aria-valuetext="45 minutes"><div class="mt-1 flex justify-between px-2 text-xs" aria-hidden="true"><span>15</span><span>30</span><span>45</span><span>60</span><span>75</span></div></div>
+    </div>
+  </div>
+  <div class="space-y-2">
+    <p class="ks-caption">Colors</p>
+    <div class="flex flex-wrap items-center gap-3">
+      <label class="flex flex-col gap-1 text-sm"><span>Primary</span><input type="range" min="0" max="100" value="20" class="range range-primary w-56"></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Secondary</span><input type="range" min="0" max="100" value="30" class="range range-secondary w-56"></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Accent</span><input type="range" min="0" max="100" value="40" class="range range-accent w-56"></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Neutral</span><input type="range" min="0" max="100" value="50" class="range range-neutral w-56"></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Info</span><input type="range" min="0" max="100" value="60" class="range range-info w-56"></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Success</span><input type="range" min="0" max="100" value="70" class="range range-success w-56"></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Warning</span><input type="range" min="0" max="100" value="80" class="range range-warning w-56"></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Error</span><input type="range" min="0" max="100" value="90" class="range range-error w-56"></label>
+    </div>
+  </div>
+  <div class="space-y-2">
+    <p class="ks-caption">Sizes</p>
+    <div class="flex flex-wrap items-end gap-3">
+      <label class="flex flex-col gap-1 text-sm"><span>Extra small</span><input type="range" min="0" max="100" value="50" class="range range-xs w-56"></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Small</span><input type="range" min="0" max="100" value="50" class="range range-sm w-56"></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Medium</span><input type="range" min="0" max="100" value="50" class="range range-md w-56"></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Large</span><input type="range" min="0" max="100" value="50" class="range range-lg w-56"></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Extra large</span><input type="range" min="0" max="100" value="50" class="range range-xl w-56"></label>
+    </div>
+  </div>
+  <div class="space-y-2">
+    <p class="ks-caption">States and vertical</p>
+    <div class="flex flex-wrap items-start gap-6">
+      <label class="flex flex-col gap-1 text-sm"><span>Disabled</span><input type="range" min="0" max="100" value="30" class="range w-56" disabled></label>
+      <div class="flex h-32 flex-col items-center gap-1 text-sm"><label for="ks-range-volume">Reminder volume</label><input id="ks-range-volume" name="ks-range-volume" type="range" min="0" max="100" value="65" class="range range-accent range-vertical" aria-valuetext="65 percent"></div>
+    </div>
+  </div>
+</div>

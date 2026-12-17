@@ -1,0 +1,147 @@
+{
+  "$schema": "https://syntheticprecision.design/schemas/record.schema.json",
+  "recordVersion": 1,
+  "interface": {
+    "id": "sign-in",
+    "title": "Sign-in page",
+    "files": [
+      "src/pages/sign-in.html",
+      "src/styles/sign-in.css"
+    ]
+  },
+  "theme": {
+    "id": "synthetic-precision",
+    "themeVersion": 1,
+    "modes": [
+      "dark",
+      "light"
+    ]
+  },
+  "versions": {
+    "package": "1.0.0",
+    "engine": "2.0.0",
+    "catalog": 2,
+    "daisyui": "5.7.16"
+  },
+  "recordedBy": {
+    "kind": "agent",
+    "name": "Example agent"
+  },
+  "choices": [
+    {
+      "id": "primary-action",
+      "target": {
+        "file": "src/pages/sign-in.html",
+        "selector": "form button[type=submit]",
+        "description": "The sign-in form's submit button"
+      },
+      "choice": "btn btn-primary, the only primary button on the page; the help link is btn btn-ghost",
+      "rules": [
+        {
+          "id": "one-primary-action",
+          "statement": "Each page has exactly one primary action. Section actions are secondary and repeated card actions are link-style.",
+          "origin": "brand-owner",
+          "source": "sp/AGENTS.md"
+        }
+      ],
+      "reason": "Signing in is the one action the page exists for, so it is the only primary button."
+    },
+    {
+      "id": "control-height",
+      "target": {
+        "file": "src/pages/sign-in.html",
+        "selector": "form .input, form .btn",
+        "description": "The email and password fields and the buttons beside them"
+      },
+      "choice": "Default input and button sizes, with no size modifier",
+      "rules": [
+        {
+          "id": "control-height",
+          "statement": "A standard button and a standard input field share one height: 34px on desktop and 44px on mobile.",
+          "origin": "engine",
+          "level": "law",
+          "source": "check_compliance"
+        }
+      ],
+      "reason": "Leaving the default sizes keeps the fields and the buttons the same height at both breakpoints."
+    },
+    {
+      "id": "highlight-card",
+      "target": {
+        "file": "src/pages/sign-in.html",
+        "selector": ".card.border-l-4",
+        "description": "The card that explains account access"
+      },
+      "choice": "Accent left edge only, without sp-hud corner brackets",
+      "rules": [
+        {
+          "id": "highlight-card-no-corner-brackets",
+          "statement": "A highlighted card, one with an accent edge such as a colored left border, never also gets corner bracket marks.",
+          "origin": "theme",
+          "level": "law",
+          "source": "get_theme_laws"
+        }
+      ],
+      "reason": "The accent edge already marks the card, so corner brackets would compete with it.",
+      "alternatives": [
+        "Corner brackets with no accent edge"
+      ]
+    },
+    {
+      "id": "card-radius",
+      "target": {
+        "file": "src/styles/sign-in.css",
+        "selector": ".card",
+        "description": "Cards on the page"
+      },
+      "choice": "border-radius: var(--radius-box)",
+      "rules": [
+        {
+          "id": "theme-radius-role",
+          "statement": "A radius uses the token of the element's role.",
+          "origin": "theme",
+          "level": "law",
+          "source": "get_theme_laws"
+        }
+      ],
+      "reason": "A card has the box role, so it uses the box radius token."
+    }
+  ],
+  "checks": [
+    {
+      "tool": "check_compliance",
+      "result": "pass",
+      "findings": []
+    },
+    {
+      "tool": "inspect_page",
+      "mode": "dark",
+      "result": "pass",
+      "findings": [
+        {
+          "rule": "theme-radius-token",
+          "level": "derived",
+          "severity": "warning",
+          "message": "Example of a derived warning that was fixed.",
+          "status": "fixed"
+        }
+      ]
+    },
+    {
+      "tool": "inspect_page",
+      "mode": "light",
+      "result": "pass",
+      "findings": []
+    }
+  ],
+  "notChecked": [
+    {
+      "id": "static-source-only",
+      "what": "The rendered page",
+      "why": "check_compliance reads source text only, so the rendered page was also looked at in both modes."
+    }
+  ],
+  "approval": {
+    "approvedBy": "someone"
+  }
+}

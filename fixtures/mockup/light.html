@@ -1,0 +1,22 @@
+<!-- Derived from catalog.json canonical examples (fan-out, task 5.1, batch C). -->
+<!doctype html>
+<html lang="en" data-theme="default" data-mode="light">
+<head>
+<meta charset="utf-8">
+<title>Mockup (light)</title>
+<link rel="stylesheet" href="../../dist/synthetic-precision.css">
+</head>
+<body style="background: var(--background); color: var(--text-primary); padding: 24px;">
+<div class="mockup-browser" style="border: 1px solid var(--border); background: var(--surface);">
+  <div class="mockup-browser-toolbar">
+    <div class="input">portal.example.com/studies/study-204</div>
+  </div>
+  <div style="padding: 16px;">Enrollment dashboard for protocol SXP-204: 87 of 120 participants randomized across 14 sites.</div>
+</div>
+<div class="mockup-code" style="margin-top: 24px;">
+  <pre data-prefix="$"><code>sxctl enrollment --study SXP-204 --format table</code></pre>
+  <pre data-prefix=">"><code>site 1041  randomized 9  screen failures 2</code></pre>
+  <pre data-prefix=">"><code>site 1042  randomized 6  screen failures 4</code></pre>
+</div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<div class="space-y-6">
+  <div>
+    <p class="ks-caption">Awaiting a decision</p>
+    <div class="grid items-start gap-4 lg:grid-cols-3">
+      <section class="card card-border bg-base-100 lg:col-span-2" aria-labelledby="ks-review-layout-pending-heading">
+        <div class="card-body">
+          <h3 class="card-title" id="ks-review-layout-pending-heading">Pricing page, version 3</h3>
+          <p>The Team plan moves to seat-based billing, and the annual discount is shown beside each monthly price.</p>
+          <div class="divider"></div>
+          <p class="text-base-content/70 text-sm">Submitted by the marketing lead on 2026-11-18. Two earlier versions were returned with comments.</p>
+        </div>
+      </section>
+      <aside class="card card-border bg-base-100" aria-label="Decision on the pricing page">
+        <div class="card-body">
+          <span class="badge badge-warning">Awaiting sign-off</span>
+          <p class="text-sm">Your decision is recorded with your name and the time.</p>
+          <div class="card-actions">
+            <button type="button" class="btn btn-primary">Approve</button>
+            <button type="button" class="btn btn-outline">Request changes</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <div>
+    <p class="ks-caption">Approved</p>
+    <div class="grid items-start gap-4 lg:grid-cols-3">
+      <section class="card card-border bg-base-100 lg:col-span-2" aria-labelledby="ks-review-layout-approved-heading">
+        <div class="card-body">
+          <h3 class="card-title" id="ks-review-layout-approved-heading">Launch announcement email</h3>
+          <p>Subject line, preview text, and the three feature summaries are final. The send is scheduled for launch morning.</p>
+        </div>
+      </section>
+      <aside class="card card-border bg-base-100" aria-label="Decision on the announcement email">
+        <div class="card-body">
+          <span class="badge badge-success">Approved</span>
+          <p class="text-sm">Signed off by the product owner on 2026-11-19.</p>
+          <div class="card-actions">
+            <button type="button" class="btn btn-ghost btn-sm">Reopen review</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <div>
+    <p class="ks-caption">Changes requested, with a reject option</p>
+    <div class="grid items-start gap-4 lg:grid-cols-3">
+      <section class="card card-border bg-base-100 lg:col-span-2" aria-labelledby="ks-review-layout-changes-heading">
+        <div class="card-body">
+          <h3 class="card-title" id="ks-review-layout-changes-heading">Refund request, invoice 2041</h3>
+          <p>The customer asks for a refund of 4 unused seats for the current billing period.</p>
+          <div class="divider divider-start">Reviewer comment</div>
+          <p>Seat usage for the period is missing. Attach the usage report before this goes back for a decision.</p>
+        </div>
+      </section>
+      <aside class="card card-border bg-base-200" aria-label="Decision on the refund request">
+        <div class="card-body">
+          <span class="badge badge-error badge-soft">Changes requested</span>
+          <p class="text-sm">Waiting on the requester. Decisions unlock when a new version arrives.</p>
+          <div class="card-actions">
+            <button type="button" class="btn btn-primary" disabled>Approve refund</button>
+            <button type="button" class="btn btn-error btn-outline">Reject refund</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>

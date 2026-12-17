@@ -1,0 +1,121 @@
+<div class="space-y-6">
+  <div class="space-y-2">
+    <p class="ks-caption">Open, centered</p>
+    <div class="ks-stage">
+      <div class="ks-modal-static" role="dialog" aria-labelledby="ks-modal-open-title">
+        <div class="modal-box">
+          <h3 id="ks-modal-open-title" class="text-lg font-semibold">Publish the spring launch page?</h3>
+          <p class="py-4 text-base-content/70">The page goes live for everyone on the waitlist and the announcement email is queued for 9:00 tomorrow.</p>
+          <div class="modal-action">
+            <button type="button" class="btn btn-ghost">Keep as draft</button>
+            <button type="button" class="btn btn-primary">Publish now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="grid gap-4 md:grid-cols-2">
+    <div class="space-y-2">
+      <p class="ks-caption">Checkbox driven, closes on the backdrop</p>
+      <div class="ks-stage">
+        <div class="p-4">
+          <label for="ks-modal-toggle-invite" class="btn btn-primary">Invite a teammate</label>
+        </div>
+        <input type="checkbox" id="ks-modal-toggle-invite" class="modal-toggle" aria-label="Show the invite dialog">
+        <div class="modal" role="dialog" aria-labelledby="ks-modal-invite-title">
+          <div class="modal-box">
+            <h3 id="ks-modal-invite-title" class="text-lg font-semibold">Invite a teammate to {{brand}}</h3>
+            <p class="py-4 text-base-content/70">They get an email with a link that stays valid for seven days.</p>
+            <label class="floating-label">
+              <span>Work email</span>
+              <input type="email" class="input w-full" name="ks-modal-invite-email" placeholder="Work email">
+            </label>
+            <div class="modal-action">
+              <label for="ks-modal-toggle-invite" class="btn btn-ghost">Cancel</label>
+              <label for="ks-modal-toggle-invite" class="btn btn-primary">Send invite</label>
+            </div>
+          </div>
+          <label class="modal-backdrop" for="ks-modal-toggle-invite">Close the invite dialog</label>
+        </div>
+      </div>
+    </div>
+    <div class="space-y-2">
+      <p class="ks-caption">Checkbox driven, with a corner close button</p>
+      <div class="ks-stage">
+        <div class="p-4">
+          <label for="ks-modal-toggle-plan" class="btn">Compare plans</label>
+        </div>
+        <input type="checkbox" id="ks-modal-toggle-plan" class="modal-toggle" aria-label="Show the plan comparison dialog">
+        <div class="modal" role="dialog" aria-labelledby="ks-modal-plan-title">
+          <div class="modal-box w-11/12 max-w-3xl">
+            <label for="ks-modal-toggle-plan" class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2" aria-label="Close the plan comparison dialog">
+              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </label>
+            <h3 id="ks-modal-plan-title" class="text-lg font-semibold">Team and Business plans</h3>
+            <p class="py-4 text-base-content/70">Team covers up to 20 seats with shared calendars. Business adds single sign-on, audit history, and invoice billing.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="grid gap-4 md:grid-cols-2">
+    <div class="space-y-2">
+      <p class="ks-caption">Open at the top</p>
+      <div class="ks-stage">
+        <div class="ks-modal-static modal-top" role="dialog" aria-labelledby="ks-modal-top-title">
+          <div class="modal-box">
+            <h3 id="ks-modal-top-title" class="text-lg font-semibold">Your trial ends in three days</h3>
+            <p class="py-2 text-base-content/70">Add a payment method to keep your projects and schedules.</p>
+            <div class="modal-action">
+              <button type="button" class="btn btn-sm">Remind me later</button>
+              <button type="button" class="btn btn-sm btn-primary">Add payment method</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="space-y-2">
+      <p class="ks-caption">Open at the bottom</p>
+      <div class="ks-stage">
+        <div class="ks-modal-static modal-bottom" role="dialog" aria-labelledby="ks-modal-bottom-title">
+          <div class="modal-box">
+            <h3 id="ks-modal-bottom-title" class="text-lg font-semibold">Reschedule the kickoff meeting</h3>
+            <p class="py-2 text-base-content/70">Six attendees are notified when you save the new time.</p>
+            <div class="modal-action">
+              <button type="button" class="btn btn-sm btn-ghost">Cancel</button>
+              <button type="button" class="btn btn-sm btn-primary">Pick a new time</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="space-y-2">
+      <p class="ks-caption">Open at the start edge</p>
+      <div class="ks-stage">
+        <div class="ks-modal-static modal-start" role="dialog" aria-labelledby="ks-modal-start-title">
+          <div class="modal-box">
+            <h3 id="ks-modal-start-title" class="text-lg font-semibold">Filters</h3>
+            <p class="py-2 text-base-content/70">Show tasks by owner, due date, or status.</p>
+            <div class="modal-action">
+              <button type="button" class="btn btn-sm btn-primary">Apply filters</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="space-y-2">
+      <p class="ks-caption">Open at the end edge</p>
+      <div class="ks-stage">
+        <div class="ks-modal-static modal-end" role="dialog" aria-labelledby="ks-modal-end-title">
+          <div class="modal-box">
+            <h3 id="ks-modal-end-title" class="text-lg font-semibold">Invoice details</h3>
+            <p class="py-2 text-base-content/70">Twelve seats on the annual Team plan, due on the first of the month.</p>
+            <div class="modal-action">
+              <button type="button" class="btn btn-sm btn-primary">Download receipt</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

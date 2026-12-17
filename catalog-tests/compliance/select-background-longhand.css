@@ -1,0 +1,9 @@
+/* Test corpus: the longhand keeps the inset arrow. Must NOT be flagged by
+   select-background-shorthand. The .selected and --background lines are
+   near misses that must stay quiet too. */
+.form select.select {
+  background-color: var(--color-base-200);
+  padding-inline-end: 1.75rem;
+}
+.selected { background: var(--color-base-300); }
+.panel { --background: var(--color-base-100); }

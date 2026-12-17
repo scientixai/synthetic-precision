@@ -1,0 +1,87 @@
+{
+  "id": "urn:synthetic-precision:component:Avatar",
+  "name": "Avatar",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:avatar",
+  "supportStatus": "pass-through",
+  "description": "Person or entity thumbnail with placeholder, grouping, and presence variants.",
+  "classes": [
+    "avatar",
+    "avatar-group",
+    "avatar-offline",
+    "avatar-online",
+    "avatar-placeholder",
+    "l1",
+    "l2",
+    "l3",
+    "lg",
+    "md",
+    "sm",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "div",
+      "classes": [
+        "avatar"
+      ],
+      "children": [
+        {
+          "tag": "div",
+          "children": [
+            {
+              "slot": "media"
+            }
+          ]
+        }
+      ]
+    },
+    "slots": {
+      "media": {
+        "description": "The image, or placeholder initials when no image exists.",
+        "required": true,
+        "permittedChildren": [
+          "img",
+          "span",
+          "text"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "img-alt",
+        "description": "Avatar images need alt text naming the person, or empty alt when the name appears adjacent."
+      },
+      {
+        "rule": "presence-in-text",
+        "description": "avatar-online and avatar-offline indicators are color-only; presence must also be available as text for assistive technology."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "css-only"
+  },
+  "tokenMapping": [
+    "d.base-100",
+    "d.neutral",
+    "d.neutral-content",
+    "d.success"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/avatar/dark.html"
+    ],
+    "light": [
+      "fixtures/avatar/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/avatar/",
+      "date": "2026-08-11"
+    }
+  ]
+}

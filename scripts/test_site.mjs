@@ -1,0 +1,138 @@
+#!/usr/bin/env node
+/* Site suite: the generated pages of syntheticprecision.design are up to
+   date with the repository, every served schema sits at its $id, get_setup
+   agrees with the pages, every tool the pages name exists, every local link
+   resolves to a file the site serves, and the pages keep the content and
+   design rules. Node builtins only; needs no build and no network.
+   Run: npm run test:site (npm run build:site rewrites site/generated/). */
+
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { dirname, join, posix, relative, sep } from "node:path";
+import { fileURLToPath } from "node:url";
+import { generate, staleFiles, schemaSources, ksPath, PRIVATE_PATTERNS, GENERATED_DIR } from "./build_site.mjs";
+import { SHIPPED_THEMES } from "../lib/init.mjs";
+
+const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
+let passed = 0, failed = 0;
+const check = (label, ok, detail) => {
+  if (ok) { passed++; console.log("PASS  " + label); }
+  else { failed++; console.log("FAIL  " + label + (detail ? "  " + detail : "")); }
+};
+const read = (rel) => readFileSync(join(ROOT, rel), "utf8");
+const listFiles = (rel) => { const out = []; const walk = (d) => { for (const e of readdirSync(d)) { const p = join(d, e); if (statSync(p).isDirectory()) walk(p); else out.push(relative(ROOT, p).split(sep).join("/")); } }; walk(join(ROOT, rel)); return out; };
+
+const { facts: f, files } = await generate();
+const ORIGIN = f.origin;
+
+/* ---------- generated output is current ---------- */
+const stale = staleFiles(files);
+check("site/generated/ matches the generator output (run npm run build:site)", stale.length === 0, stale.join(", "));
+
+/* ---------- schemas ---------- */
+const schemas = schemaSources();
+check("five schemas are served: theme, catalog, composition, brand-brief, record",
+  JSON.stringify(schemas.map((s) => s.file).sort()) === JSON.stringify(["brand-brief.schema.json", "catalog.schema.json", "composition.schema.json", "record.schema.json", "theme.schema.json"]), schemas.map((s) => s.src).join(", "));
+for (const s of schemas) check("schema " + s.src + " $id equals the URL it is served at (/schemas/" + s.file + ")", s.id === ORIGIN + "/schemas/" + s.file, s.id);
+check("no two schemas share a served file name", new Set(schemas.map((s) => s.file)).size === schemas.length);
+
+/* ---------- get_setup agrees with the pages ---------- */
+const setup = f.setup ?? {};
+check("get_setup install is the documented command (" + f.install + ")", String(setup.install).startsWith(f.install), String(setup.install));
+check("get_setup lists the shipped themes default and synthetic-precision", JSON.stringify(setup.themes?.builtIn) === JSON.stringify(SHIPPED_THEMES) && JSON.stringify([...SHIPPED_THEMES].sort()) === JSON.stringify(["default", "synthetic-precision"]));
+check("get_setup says fonts are copied only with --theme synthetic-precision", /only with --theme synthetic-precision/.test(String(setup.fonts)) && String(setup.fonts).includes(f.initPlan.fontDir));
+check("get_setup names the record location " + f.record.path, String(setup.record).includes(f.record.path));
+check("the record location is sp/records/<id>.record.json", f.record.path === "sp/records/<id>.record.json", f.record.path);
+
+/* ---------- the pages describe the record ---------- */
+for (const rel of ["llms.txt", "agents.md", "index.html"]) {
+  const t = files[rel].replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+  check(rel + " describes one JSON record per interface at " + f.record.path, t.includes(f.record.path) && /one JSON record per interface/.test(t));
+}
+check("llms.txt lists the record schema and the record doc", files["llms.txt"].includes(ORIGIN + "/schemas/record.schema.json") && files["llms.txt"].includes(ORIGIN + "/docs/record.md"));
+
+/* ---------- tools the pages name exist ---------- */
+const TOOLISH = /\b(?:get|list|validate|check|inspect|derive|build|extract|import)_[a-z_]+\b/g;
+const named = new Set();
+for (const rel of ["llms.txt", "agents.md", "index.html"]) for (const m of files[rel].matchAll(TOOLISH)) named.add(m[0]);
+for (const label of ["build_with_it", "check_example", "check_plan", "check_source", "check_output"]) named.delete(label); /* section labels on the agents page, not tools */
+const missingTools = [...named].filter((n) => !f.tools.includes(n));
+check("every MCP tool the pages name exists on the server (" + named.size + " named)", missingTools.length === 0, missingTools.join(", "));
+
+/* ---------- themes ---------- */
+const human = read("site/static/human.html");
+const stockIds = f.stock.map((s) => s.id);
+check("stock examples are cupcake/synthwave, retro/dracula, nord/night, caramellatte/coffee",
+  JSON.stringify(stockIds) === JSON.stringify(["cupcake", "synthwave", "retro", "dracula", "nord", "night", "caramellatte", "coffee"])
+  && f.stock.every((s) => f.stock.find((p) => p.id === s.pair)?.pair === s.id && f.stock.find((p) => p.id === s.pair).sourceMode !== s.sourceMode));
+const humanThemes = [...human.matchAll(/data-ks-theme="([^"]+)"/g)].map((m) => m[1]);
+check("the human page's theme buttons are the built-in themes then the stock examples", JSON.stringify(humanThemes) === JSON.stringify([...f.sinkOrder, ...stockIds]), humanThemes.join(", "));
+
+/* ---------- served paths and local links ---------- */
+const served = new Set(Object.keys(files));
+served.add("agents");
+for (const e of readdirSync(join(ROOT, "site/static"))) if (e !== "_headers") served.add(e);
+for (const s of schemas) served.add("schemas/" + s.file);
+for (const d of f.docs) { served.add(d.path); check("served doc source exists: " + d.src, existsSync(join(ROOT, d.src))); }
+served.add("catalog.json");
+for (const id of f.builtInOrder) served.add("themes/" + id + ".theme.json");
+for (const p of [...listFiles(f.site.brandAssets), ...listFiles(f.site.fonts)]) served.add(p);
+served.add("dist/synthetic-precision.css"); served.add("dist/synthetic-precision-engine.css");
+for (const id of [...f.sinkOrder, ...stockIds]) served.add(ksPath(id));
+
+const pages = { ...Object.fromEntries(Object.entries(files).filter(([r]) => r.endsWith(".html"))), "human.html": human };
+const broken = [];
+for (const [rel, html] of Object.entries(pages)) {
+  for (const m of html.replace(/<pre[^>]*>[\s\S]*?<\/pre>/g, "").matchAll(/(?:href|src)="([^"#?:]+)(?:[?#][^"]*)?"/g)) {
+    const target = posix.normalize(posix.join(posix.dirname(rel), m[1]));
+    if (!served.has(target)) broken.push(rel + " -> " + m[1]);
+  }
+}
+check("every local link on the HTML pages resolves to a served file", broken.length === 0, broken.join("; "));
+const abs = [];
+for (const rel of ["llms.txt", "agents.md", "index.html"]) {
+  for (const m of files[rel].matchAll(/https:\/\/syntheticprecision\.design\/([^\s)"<]*)/g)) {
+    const p = m[1].replace(/[.,;:]+$/, "");
+    if (p && !served.has(p)) abs.push(rel + " -> /" + p);
+  }
+}
+check("every syntheticprecision.design URL on the pages is served", abs.length === 0, abs.join("; "));
+
+/* ---------- content rules ---------- */
+const visible = (t) => t.replace(/<style>[\s\S]*?<\/style>/g, "").replace(/<script>[\s\S]*?<\/script>/g, "");
+const texts = { ...files, "human.html": human };
+const rule = (label, test) => {
+  const hits = Object.entries(texts).filter(([, t]) => test(visible(t))).map(([r]) => r);
+  check(label, hits.length === 0, hits.join(", "));
+};
+rule("no em or en dashes", (t) => /[\u2013\u2014]/.test(t));
+rule("no emoji", (t) => /\p{Extended_Pictographic}/u.test(t));
+const held = ["proven" + "ance", "substr" + "ate", "connec" + "ts", "connec" + "ted"];
+rule("no word held back from public copy", (t) => held.some((w) => new RegExp("\\b" + w + "\\b", "i").test(t)));
+rule("no preview, planned or not built tags: written as launch day", (t) => /\bpreview\b|\[planned\]|not built/i.test(t));
+rule("no private theme or client name", (t) => PRIVATE_PATTERNS.some((re) => re.test(t)) || /scientixai(?!\/synthetic-precision\b)/i.test(t) || /scientix\.ai(?! Inc\.)/i.test(t));
+rule("no paid daisyUI product (Blueprint MCP, dashboard or chart skills, editor plugins)", (t) => /blueprint\s*mcp|\bplugins?\b|dashboard|chart skill|\bcodex\b|grok build|claude code/i.test(t));
+const allowedDaisy = new Set([...f.site.frameworkGuides.map((g) => g[2]), ...f.site.daisyuiResources.map((r) => r.url)]);
+check("daisyUI links are only its llms.txt, its agent skill and its framework guides", f.site.daisyuiResources.length === 2 && f.site.daisyuiResources.some((r) => r.url === "https://daisyui.com/llms.txt") && f.site.daisyuiResources.some((r) => r.url === "https://daisyui.com/docs/skill/"));
+rule("every daisyui.com URL on the pages is an allowed resource", (t) => [...t.matchAll(/https?:\/\/(?:www\.)?daisyui\.com[^\s)"'<]*/g)].some((m) => !allowedDaisy.has(m[0])));
+rule("the only email address is " + f.site.contact, (t) => [...t.matchAll(/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z]+)+/g)].some((m) => m[0] !== f.site.contact));
+check("contact and publisher appear on the agents page and the human page", ["index.html", "human.html"].every((r) => texts[r].includes(f.site.contact) && texts[r].includes("Scientix.ai Inc.")));
+check("the brand-intake skill is featured on the agents page", /id="brand_skill"/.test(files["index.html"]) && files["index.html"].includes("skill: brand-intake"));
+check("the brand-intake skill is featured on the human page", /id="brand-skill"/.test(human) && human.includes("brand-intake skill"));
+check("llms.txt and agents.md carry the brand-intake section", ["llms.txt", "agents.md"].every((r) => files[r].includes("## Brand skill: brand-intake")));
+
+/* ---------- design rules ---------- */
+check("buttons and inputs share one height: 34px desktop, 44px below 640px (human page)", /--sp-control-h:\s*34px/.test(human) && /max-width:\s*639px\)\s*\{\s*:root\s*\{\s*--sp-control-h:\s*44px/.test(human) && /\.hp-url\s*\{[^}]*height:\s*var\(--sp-control-h\)/.test(human));
+check("buttons share one height: 34px desktop, 44px below 640px (agents page)", /--sp-control-h:\s*34px/.test(files["index.html"]) && /--sp-control-h:\s*44px/.test(files["index.html"]));
+const primaries = (html) => (visible(html).match(/class="[^"]*\b(?:btn-primary|mv-btn-primary)\b[^"]*"/g) ?? []).length;
+check("one primary action on the human page", primaries(human) === 1, String(primaries(human)));
+check("one primary action on the agents page", primaries(files["index.html"]) === 1, String(primaries(files["index.html"])));
+rule("no corner bracket marks on the pages, so no highlighted card carries them", (t) => /class="[^"]*(?:bracket|corner)/i.test(t));
+check("the highlighted card's accent side has square corners", /\.hp-action\s*\{\s*border-top-left-radius:\s*0;\s*border-bottom-left-radius:\s*0;\s*\}/.test(human));
+
+/* ---------- boundaries ---------- */
+const siteSources = [read("scripts/build_site.mjs"), read("site/site.json"), read("site/templates/agents-page.html"), human];
+check("the site build reads nothing under spec/", siteSources.every((t) => !/["'\s(]spec\//.test(t)));
+check("site/generated/ is the generator's only output folder", GENERATED_DIR === "site/generated");
+
+console.log("\n" + passed + " passed, " + failed + " failed");
+process.exit(failed ? 1 : 0);

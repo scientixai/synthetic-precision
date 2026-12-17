@@ -1,0 +1,117 @@
+{
+  "id": "urn:synthetic-precision:component:Megamenu",
+  "name": "Megamenu",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:megamenu",
+  "supportStatus": "pass-through",
+  "description": "Horizontal navigation bar whose items open wide anchored panels through the native popover API.",
+  "classes": [
+    "l1",
+    "l2",
+    "l3",
+    "lg",
+    "md",
+    "megamenu",
+    "megamenu-active",
+    "megamenu-full",
+    "megamenu-lg",
+    "megamenu-md",
+    "megamenu-sm",
+    "megamenu-vertical",
+    "megamenu-wide",
+    "megamenu-xl",
+    "megamenu-xs",
+    "sm",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "nav",
+      "classes": [
+        "megamenu"
+      ],
+      "children": [
+        {
+          "tag": "button",
+          "attrs": {
+            "type": "button",
+            "popovertarget": "megamenu-panel-1"
+          },
+          "children": [
+            {
+              "slot": "trigger-label"
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "popover": "",
+            "id": "megamenu-panel-1"
+          },
+          "children": [
+            {
+              "slot": "panel"
+            }
+          ]
+        }
+      ]
+    },
+    "slots": {
+      "trigger-label": {
+        "description": "Visible label of a top-level menu item.",
+        "required": true,
+        "permittedChildren": [
+          "text",
+          "span",
+          "svg"
+        ]
+      },
+      "panel": {
+        "description": "The anchored panel content, typically one or more menu lists.",
+        "required": true,
+        "permittedChildren": [
+          "ul",
+          "div",
+          "text"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "accessible-name",
+        "description": "Every trigger must have a visible or aria-provided name; the nav landmark needs an aria-label when more than one navigation region exists."
+      },
+      {
+        "rule": "keyboard-reachable",
+        "description": "Panels open and close through the native popover API and must remain fully operable by keyboard."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "native-html",
+    "wiring": "Triggers carry popovertarget pointing at their panel id; panels are popover elements anchored by the component CSS. No custom JS required."
+  },
+  "tokenMapping": [
+    "d.base-100",
+    "d.base-content",
+    "--radius-field"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/megamenu/dark.html"
+    ],
+    "light": [
+      "fixtures/megamenu/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/megamenu/",
+      "date": "2026-08-11"
+    }
+  ]
+}

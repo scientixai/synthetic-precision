@@ -1,0 +1,115 @@
+<div class="space-y-6">
+  <div class="space-y-2">
+    <p class="ks-caption">Base, with an active and a disabled tab</p>
+    <div role="tablist" class="tabs">
+      <a href="#" role="tab" class="tab">Overview</a>
+      <a href="#" role="tab" class="tab tab-active" aria-selected="true">Schedule</a>
+      <a href="#" role="tab" class="tab">Billing</a>
+      <a role="tab" class="tab tab-disabled" aria-disabled="true">Reports</a>
+    </div>
+  </div>
+  <div class="space-y-2">
+    <p class="ks-caption">Border, lift, and box styles</p>
+    <div role="tablist" class="tabs tabs-border">
+      <a href="#" role="tab" class="tab">Overview</a>
+      <a href="#" role="tab" class="tab tab-active" aria-selected="true">Schedule</a>
+      <a href="#" role="tab" class="tab">Billing</a>
+    </div>
+    <div role="tablist" class="tabs tabs-lift">
+      <a href="#" role="tab" class="tab">Overview</a>
+      <a href="#" role="tab" class="tab tab-active" aria-selected="true">Schedule</a>
+      <a href="#" role="tab" class="tab">Billing</a>
+    </div>
+    <div role="tablist" class="tabs tabs-box">
+      <a href="#" role="tab" class="tab">Overview</a>
+      <a href="#" role="tab" class="tab tab-active" aria-selected="true">Schedule</a>
+      <a href="#" role="tab" class="tab">Billing</a>
+    </div>
+  </div>
+  <div class="space-y-2">
+    <p class="ks-caption">Sizes</p>
+    <div role="tablist" class="tabs tabs-border tabs-xs">
+      <a href="#" role="tab" class="tab">Extra small</a>
+      <a href="#" role="tab" class="tab tab-active" aria-selected="true">Active</a>
+      <a href="#" role="tab" class="tab">Tab</a>
+    </div>
+    <div role="tablist" class="tabs tabs-border tabs-sm">
+      <a href="#" role="tab" class="tab">Small</a>
+      <a href="#" role="tab" class="tab tab-active" aria-selected="true">Active</a>
+      <a href="#" role="tab" class="tab">Tab</a>
+    </div>
+    <div role="tablist" class="tabs tabs-border tabs-md">
+      <a href="#" role="tab" class="tab">Medium</a>
+      <a href="#" role="tab" class="tab tab-active" aria-selected="true">Active</a>
+      <a href="#" role="tab" class="tab">Tab</a>
+    </div>
+    <div role="tablist" class="tabs tabs-border tabs-lg">
+      <a href="#" role="tab" class="tab">Large</a>
+      <a href="#" role="tab" class="tab tab-active" aria-selected="true">Active</a>
+      <a href="#" role="tab" class="tab">Tab</a>
+    </div>
+    <div role="tablist" class="tabs tabs-border tabs-xl">
+      <a href="#" role="tab" class="tab">Extra large</a>
+      <a href="#" role="tab" class="tab tab-active" aria-selected="true">Active</a>
+      <a href="#" role="tab" class="tab">Tab</a>
+    </div>
+  </div>
+  <div class="grid gap-6 md:grid-cols-2">
+    <div class="space-y-2">
+      <p class="ks-caption">Radio inputs with content, border style</p>
+      <div class="tabs tabs-border">
+        <input type="radio" name="ks-tab-border" class="tab" aria-label="Plan" checked>
+        <div class="tab-content border-base-300 bg-base-100 p-4">Team plan, 12 seats, billed yearly.</div>
+        <input type="radio" name="ks-tab-border" class="tab" aria-label="Invoices">
+        <div class="tab-content border-base-300 bg-base-100 p-4">Three invoices paid this quarter, none outstanding.</div>
+        <input type="radio" name="ks-tab-border" class="tab" aria-label="Archive" disabled>
+        <div class="tab-content border-base-300 bg-base-100 p-4">Archived invoices appear here.</div>
+      </div>
+    </div>
+    <div class="space-y-2">
+      <p class="ks-caption">Radio inputs with content, box style</p>
+      <div class="tabs tabs-box">
+        <input type="radio" name="ks-tab-box" class="tab" aria-label="Today" checked>
+        <div class="tab-content bg-base-100 border-base-300 p-4">Launch review at 10:00 and a pricing sync at 14:30.</div>
+        <input type="radio" name="ks-tab-box" class="tab" aria-label="This week">
+        <div class="tab-content bg-base-100 border-base-300 p-4">Eight meetings, two of them with the whole team.</div>
+        <input type="radio" name="ks-tab-box" class="tab" aria-label="This month">
+        <div class="tab-content bg-base-100 border-base-300 p-4">Launch day is the 18th, with a retrospective on the 25th.</div>
+      </div>
+    </div>
+    <div class="space-y-2">
+      <p class="ks-caption">Lift style with icons in labels</p>
+      <div class="tabs tabs-lift">
+        <label class="tab">
+          <input type="radio" name="ks-tab-lift" checked>
+          <svg class="me-2 size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+          Tasks
+        </label>
+        <div class="tab-content bg-base-100 border-base-300 p-4">Five tasks are due before the launch.</div>
+        <label class="tab">
+          <input type="radio" name="ks-tab-lift">
+          <svg class="me-2 size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16v13H4zM4 11h16M8 4v4M16 4v4"/></svg>
+          Calendar
+        </label>
+        <div class="tab-content bg-base-100 border-base-300 p-4">The team calendar shows two open afternoons this week.</div>
+        <label class="tab">
+          <input type="radio" name="ks-tab-lift">
+          <svg class="me-2 size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>
+          Billing
+        </label>
+        <div class="tab-content bg-base-100 border-base-300 p-4">Your next invoice is issued on the first of the month.</div>
+      </div>
+    </div>
+    <div class="space-y-2">
+      <p class="ks-caption">Lift style with tabs at the bottom</p>
+      <div class="tabs tabs-lift tabs-bottom">
+        <input type="radio" name="ks-tab-bottom" class="tab" aria-label="Members">
+        <div class="tab-content bg-base-100 border-base-300 p-4">Twelve members across marketing, sales, and support.</div>
+        <input type="radio" name="ks-tab-bottom" class="tab" aria-label="Roles" checked>
+        <div class="tab-content bg-base-100 border-base-300 p-4">Three admins, seven editors, and two viewers.</div>
+        <input type="radio" name="ks-tab-bottom" class="tab" aria-label="Invites">
+        <div class="tab-content bg-base-100 border-base-300 p-4">Two invitations are waiting to be accepted.</div>
+      </div>
+    </div>
+  </div>
+</div>

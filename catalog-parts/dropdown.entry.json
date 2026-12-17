@@ -1,0 +1,128 @@
+{
+  "id": "urn:synthetic-precision:component:Dropdown",
+  "name": "Dropdown",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:dropdown",
+  "supportStatus": "pass-through",
+  "description": "Anchored floating content opened from a trigger. CSS focus-within drives the default open state; details/summary and popover variants use native disclosure.",
+  "classes": [
+    "dropdown",
+    "dropdown-bottom",
+    "dropdown-center",
+    "dropdown-close",
+    "dropdown-content",
+    "dropdown-end",
+    "dropdown-hover",
+    "dropdown-left",
+    "dropdown-open",
+    "dropdown-right",
+    "dropdown-start",
+    "dropdown-top",
+    "l1",
+    "l2",
+    "l3",
+    "lg",
+    "md",
+    "sm",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "div",
+      "classes": [
+        "dropdown"
+      ],
+      "children": [
+        {
+          "tag": "button",
+          "classes": [
+            "btn"
+          ],
+          "attrs": {
+            "type": "button"
+          },
+          "children": [
+            {
+              "slot": "trigger"
+            }
+          ]
+        },
+        {
+          "tag": "ul",
+          "classes": [
+            "dropdown-content",
+            "menu"
+          ],
+          "attrs": {
+            "tabindex": "-1"
+          },
+          "children": [
+            {
+              "slot": "items"
+            }
+          ]
+        }
+      ]
+    },
+    "slots": {
+      "trigger": {
+        "description": "Visible trigger label; text or an icon plus text.",
+        "required": true,
+        "permittedChildren": [
+          "text",
+          "span",
+          "svg"
+        ]
+      },
+      "items": {
+        "description": "The floating content, typically menu list items.",
+        "required": true,
+        "permittedChildren": [
+          "li",
+          "text"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "trigger-semantics",
+        "description": "The trigger must be a real button or summary element with aria-expanded reflecting the open state; never a bare div."
+      },
+      {
+        "rule": "keyboard-dismiss",
+        "description": "The open dropdown must close on Escape and support arrow-key movement through items when it acts as a menu."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "app-js",
+    "wiring": "CSS focus-within opens and closes the default variant, and details/popover variants are native; the consumer wires aria-expanded, Escape handling, and menu arrow-key navigation."
+  },
+  "tokenMapping": [
+    "d.base-100",
+    "d.base-content",
+    "s.surface-raised",
+    "--radius-box"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/dropdown/dark.html"
+    ],
+    "light": [
+      "fixtures/dropdown/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/dropdown/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "WAI-ARIA Menu Button Pattern",
+      "date": "2026-08-11"
+    }
+  ]
+}

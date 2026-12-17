@@ -1,0 +1,217 @@
+{
+  "$comment": "Site data with no other repository source. Everything else on the generated pages is read from the repository: versions, themes, catalog counts, schemas, init output, MCP tools and check output, and the record specification. scripts/build_site.mjs reads this file; scripts/test_site.mjs checks it against the repository.",
+  "origin": "https://syntheticprecision.design",
+  "publisher": "Scientix.ai Inc.",
+  "contact": "hello@syntheticprecision.design",
+  "builtInThemes": {
+    "synthetic-precision": {
+      "summary": "the product's own brand theme, light and dark modes",
+      "index": "product brand theme"
+    },
+    "default": {
+      "summary": "daisyUI's stock light and dark themes, for anyone with no brand yet",
+      "index": "daisyUI stock light and dark; for a human with no brand yet"
+    }
+  },
+  "stockExamples": [
+    {
+      "id": "cupcake",
+      "pair": "synthwave",
+      "sourceMode": "light"
+    },
+    {
+      "id": "synthwave",
+      "pair": "cupcake",
+      "sourceMode": "dark"
+    },
+    {
+      "id": "retro",
+      "pair": "dracula",
+      "sourceMode": "light"
+    },
+    {
+      "id": "dracula",
+      "pair": "retro",
+      "sourceMode": "dark"
+    },
+    {
+      "id": "nord",
+      "pair": "night",
+      "sourceMode": "light"
+    },
+    {
+      "id": "night",
+      "pair": "nord",
+      "sourceMode": "dark"
+    },
+    {
+      "id": "caramellatte",
+      "pair": "coffee",
+      "sourceMode": "light"
+    },
+    {
+      "id": "coffee",
+      "pair": "caramellatte",
+      "sourceMode": "dark"
+    }
+  ],
+  "frameworkGuides": [
+    [
+      "Angular",
+      "angular",
+      "https://daisyui.com/angular-tailwind-css/"
+    ],
+    [
+      "Astro",
+      "astro",
+      "https://daisyui.com/astro-ui-library/"
+    ],
+    [
+      "Django",
+      "django",
+      "https://daisyui.com/django-tailwind-css/"
+    ],
+    [
+      "HTMX",
+      "htmx",
+      "https://daisyui.com/htmx-tailwind-css/"
+    ],
+    [
+      "Laravel",
+      "laravel",
+      "https://daisyui.com/laravel-ui-library/"
+    ],
+    [
+      "Next.js",
+      "nextjs",
+      "https://daisyui.com/nextjs-tailwind-css/"
+    ],
+    [
+      "Nuxt",
+      "nuxt",
+      "https://daisyui.com/nuxt-component-library/"
+    ],
+    [
+      "Rails",
+      "rails",
+      "https://daisyui.com/rails-component-library/"
+    ],
+    [
+      "React",
+      "react",
+      "https://daisyui.com/react-component-library/"
+    ],
+    [
+      "Svelte",
+      "svelte",
+      "https://daisyui.com/svelte-ui-library/"
+    ],
+    [
+      "Vue",
+      "vue",
+      "https://daisyui.com/vue-ui-library/"
+    ]
+  ],
+  "daisyuiResources": [
+    {
+      "key": "llms_txt",
+      "label": "llms.txt",
+      "url": "https://daisyui.com/llms.txt",
+      "what": "daisyUI component library as llms.txt"
+    },
+    {
+      "key": "agent_skill",
+      "label": "UI design agent skill",
+      "url": "https://daisyui.com/docs/skill/",
+      "what": "UI design agent skill"
+    }
+  ],
+  "schemas": {
+    "brand-brief.schema.json": "the brand brief",
+    "theme.schema.json": "the theme manifest",
+    "catalog.schema.json": "the component catalog",
+    "composition.schema.json": "the CompositionPlan",
+    "record.schema.json": "the per-interface record"
+  },
+  "docs": [
+    {
+      "src": "docs/engine-contract.md",
+      "path": "docs/engine-contract.md",
+      "label": "engine-contract.md",
+      "desc": "the engine and the consumer contract",
+      "short": "engine, consumer contract"
+    },
+    {
+      "src": "docs/platform-agnostic-operation.md",
+      "path": "docs/platform-agnostic-operation.md",
+      "label": "platform-agnostic-operation.md",
+      "desc": "composing with an AI client, authoring and releasing a theme",
+      "short": "composing with an AI client"
+    },
+    {
+      "src": "docs/brand-intake.md",
+      "path": "docs/brand-intake.md",
+      "label": "brand-intake.md",
+      "desc": "from a brand source to a theme",
+      "short": "brand source to theme"
+    },
+    {
+      "src": "docs/catalog-contract.md",
+      "path": "docs/catalog-contract.md",
+      "label": "catalog-contract.md",
+      "desc": "the catalog contract",
+      "short": "catalog contract"
+    },
+    {
+      "src": "docs/default-theme.md",
+      "path": "docs/default-theme.md",
+      "label": "default-theme.md",
+      "desc": "the default theme",
+      "short": "default theme"
+    },
+    {
+      "src": "docs/synthetic-precision-theme.md",
+      "path": "docs/synthetic-precision-theme.md",
+      "label": "synthetic-precision-theme.md",
+      "desc": "the Synthetic Precision brand theme",
+      "short": "synthetic-precision theme"
+    },
+    {
+      "src": "docs/record.md",
+      "path": "docs/record.md",
+      "label": "record.md",
+      "desc": "the per-interface record",
+      "short": "per-interface record"
+    },
+    {
+      "src": "docs/daisyui-themes.md",
+      "path": "docs/daisyui-themes.md",
+      "label": "daisyui-themes.md",
+      "desc": "using any daisyUI theme with Synthetic Precision",
+      "short": "any daisyUI theme"
+    },
+    {
+      "src": "docs/motion.md",
+      "path": "docs/motion.md",
+      "label": "motion.md",
+      "desc": "motion tokens, motion rules, and reduced motion",
+      "short": "motion and reduced motion"
+    },
+    {
+      "src": "docs/known-gaps.md",
+      "path": "docs/known-gaps.md",
+      "label": "known-gaps.md",
+      "desc": "what the checker does not check",
+      "short": "what the checker does not check"
+    },
+    {
+      "src": "mcp/README.md",
+      "path": "docs/mcp.md",
+      "label": "mcp/README.md",
+      "desc": "the MCP server and its tools",
+      "short": "MCP server and tools"
+    }
+  ],
+  "brandAssets": "assets/brand/synthetic-precision/",
+  "fonts": "assets/fonts/synthetic-precision/"
+}

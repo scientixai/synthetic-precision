@@ -1,0 +1,87 @@
+<div class="space-y-6">
+  <div>
+    <p class="ks-caption">Filter group with a reset</p>
+    <div class="space-y-2">
+      <span class="label" id="ks-filter-control-status-label">Task status</span>
+      <form class="filter" aria-labelledby="ks-filter-control-status-label">
+        <input class="btn filter-reset" type="radio" name="ks-filter-control-status" aria-label="All">
+        <input class="btn" type="radio" name="ks-filter-control-status" aria-label="Open">
+        <input class="btn" type="radio" name="ks-filter-control-status" aria-label="In review" checked>
+        <input class="btn" type="radio" name="ks-filter-control-status" aria-label="Done">
+      </form>
+    </div>
+  </div>
+  <div>
+    <p class="ks-caption">Filter group, nothing selected</p>
+    <div class="space-y-2">
+      <span class="label" id="ks-filter-control-plan-label">Plan</span>
+      <form class="filter" aria-labelledby="ks-filter-control-plan-label">
+        <input class="btn btn-sm filter-reset" type="radio" name="ks-filter-control-plan" aria-label="Clear filter">
+        <input class="btn btn-sm" type="radio" name="ks-filter-control-plan" aria-label="Starter">
+        <input class="btn btn-sm" type="radio" name="ks-filter-control-plan" aria-label="Team">
+        <input class="btn btn-sm" type="radio" name="ks-filter-control-plan" aria-label="Business">
+      </form>
+    </div>
+  </div>
+  <div>
+    <p class="ks-caption">Select</p>
+    <div class="flex flex-wrap items-end gap-6">
+      <div class="space-y-2">
+        <label class="label block" for="ks-filter-control-owner">Owner</label>
+        <select class="select" id="ks-filter-control-owner" name="ks-filter-control-owner">
+          <option>All owners</option>
+          <option selected>Marketing team</option>
+          <option>Design team</option>
+          <option>Finance team</option>
+        </select>
+      </div>
+      <div class="space-y-2">
+        <label class="label block" for="ks-filter-control-period">Billing period</label>
+        <select class="select select-sm" id="ks-filter-control-period" name="ks-filter-control-period">
+          <option selected>This month</option>
+          <option>Last month</option>
+          <option>This quarter</option>
+        </select>
+      </div>
+      <div class="space-y-2">
+        <label class="label block" for="ks-filter-control-room">Meeting room</label>
+        <select class="select" id="ks-filter-control-room" name="ks-filter-control-room" disabled>
+          <option>No rooms available</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <div>
+    <p class="ks-caption">Label inside the select</p>
+    <label class="select" for="ks-filter-control-sort">
+      <span class="label">Sort by</span>
+      <select name="ks-filter-control-sort" id="ks-filter-control-sort">
+        <option selected>Due date</option>
+        <option>Owner</option>
+        <option>Last updated</option>
+      </select>
+    </label>
+  </div>
+  <div>
+    <p class="ks-caption">Controls together in a toolbar</p>
+    <div class="bg-base-200 rounded-box flex flex-wrap items-end gap-6 p-4">
+      <div class="space-y-2">
+        <span class="label" id="ks-filter-control-view-label">Calendar view</span>
+        <form class="filter" aria-labelledby="ks-filter-control-view-label">
+          <input class="btn btn-sm filter-reset" type="radio" name="ks-filter-control-view" aria-label="All">
+          <input class="btn btn-sm" type="radio" name="ks-filter-control-view" aria-label="Day">
+          <input class="btn btn-sm" type="radio" name="ks-filter-control-view" aria-label="Week" checked>
+          <input class="btn btn-sm" type="radio" name="ks-filter-control-view" aria-label="Month">
+        </form>
+      </div>
+      <div class="space-y-2">
+        <label class="label block" for="ks-filter-control-team">Team</label>
+        <select class="select select-sm" id="ks-filter-control-team" name="ks-filter-control-team">
+          <option selected>Everyone</option>
+          <option>Marketing</option>
+          <option>Design</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>

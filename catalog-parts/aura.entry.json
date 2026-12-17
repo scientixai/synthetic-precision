@@ -1,0 +1,102 @@
+{
+  "id": "urn:synthetic-precision:component:Aura",
+  "name": "Aura",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:aura",
+  "supportStatus": "brand-governed",
+  "description": "Glow treatment layered behind a wrapped component. Governed dimensions: a visual treatment valid for a customer theme when performance and motion rules hold (Gate 1 table).",
+  "classes": [
+    "alert",
+    "aura",
+    "aura-dual",
+    "aura-glow",
+    "aura-gold",
+    "aura-holo",
+    "aura-lg",
+    "aura-md",
+    "aura-rainbow",
+    "aura-silver",
+    "aura-sm",
+    "aura-xl",
+    "aura-xs",
+    "badge",
+    "btn",
+    "card",
+    "checkbox",
+    "input",
+    "l1",
+    "l2",
+    "l3",
+    "lg",
+    "md",
+    "select",
+    "sm",
+    "toggle",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "div",
+      "classes": [
+        "aura"
+      ],
+      "children": [
+        {
+          "slot": "content"
+        }
+      ]
+    },
+    "slots": {
+      "content": {
+        "description": "The component receiving the glow; must remain fully readable with the effect removed.",
+        "required": true,
+        "permittedChildren": [
+          "btn",
+          "card",
+          "badge",
+          "input",
+          "div"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "reduced-motion",
+        "description": "Animated aura variants must be disabled under prefers-reduced-motion."
+      },
+      {
+        "rule": "decorative-only",
+        "description": "The glow is decorative; it must never carry meaning or reduce the contrast of the wrapped content."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "css-only"
+  },
+  "tokenMapping": [
+    "d.primary",
+    "d.accent",
+    "d.base-100"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/aura/dark.html"
+    ],
+    "light": [
+      "fixtures/aura/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/aura/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "reviewer: Gate 1 brand-governed table (Bo Lora)",
+      "date": "2026-08-11"
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+<div class="space-y-6">
+  <div class="space-y-2">
+    <p class="ks-caption">Base with the active indicator. On small screens the bar collapses behind the Menu button.</p>
+    <button type="button" class="btn sm:hidden" popovertarget="ks-megamenu-main">Menu</button>
+    <nav class="megamenu max-sm:megamenu-vertical border border-base-300 p-2" id="ks-megamenu-main" popover aria-label="Product navigation, base megamenu">
+      <span class="megamenu-active"></span>
+      <button type="button" popovertarget="ks-megamenu-main-product">Product</button>
+      <div popover id="ks-megamenu-main-product">
+        <ul class="menu w-56">
+          <li class="menu-title">Plan the work</li>
+          <li><a href="#">Project boards</a></li>
+          <li><a href="#">Shared calendar</a></li>
+          <li><a href="#">Launch checklists</a></li>
+        </ul>
+      </div>
+      <button type="button" popovertarget="ks-megamenu-main-pricing">Pricing</button>
+      <div popover id="ks-megamenu-main-pricing">
+        <ul class="menu w-56">
+          <li><a href="#">Team plan</a></li>
+          <li><a href="#">Business plan</a></li>
+          <li><a href="#">Compare every feature</a></li>
+        </ul>
+      </div>
+      <button type="button" popovertarget="ks-megamenu-main-company">Company</button>
+      <div popover id="ks-megamenu-main-company">
+        <div class="w-64 p-4">
+          <p class="font-semibold">About {{brand}}</p>
+          <p class="text-sm text-base-content/70">A panel can hold any content, not only a menu list.</p>
+          <a href="#" class="btn btn-primary btn-sm mt-3">Read our story</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <div class="space-y-2">
+    <p class="ks-caption">Wide panels with horizontal menus</p>
+    <nav class="megamenu megamenu-wide [anchor-scope:--megamenu] border border-base-300 p-2" aria-label="Product navigation, wide megamenu">
+      <span class="megamenu-active"></span>
+      <button type="button" popovertarget="ks-megamenu-wide-teams">Teams</button>
+      <div popover id="ks-megamenu-wide-teams">
+        <ul class="menu menu-horizontal">
+          <li><a href="#">Marketing</a></li>
+          <li><a href="#">Sales</a></li>
+          <li><a href="#">Support</a></li>
+          <li><a href="#">Finance</a></li>
+        </ul>
+      </div>
+      <button type="button" popovertarget="ks-megamenu-wide-resources">Resources</button>
+      <div popover id="ks-megamenu-wide-resources">
+        <ul class="menu menu-horizontal">
+          <li><a href="#">Help center</a></li>
+          <li><a href="#">Release notes</a></li>
+          <li><a href="#">Status page</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="space-y-2">
+    <p class="ks-caption">Full width panels, inside a navbar</p>
+    <div class="navbar bg-base-200 rounded-box">
+      <div class="navbar-start">
+        <a href="#" class="btn btn-ghost text-lg">{{brand}}</a>
+      </div>
+      <div class="navbar-center">
+        <nav class="megamenu megamenu-full [anchor-scope:--megamenu]" aria-label="Product navigation, full width megamenu">
+          <span class="megamenu-active"></span>
+          <button type="button" popovertarget="ks-megamenu-full-solutions">Solutions</button>
+          <div popover id="ks-megamenu-full-solutions">
+            <ul class="menu md:menu-horizontal w-full">
+              <li>
+                <a href="#">Scheduling</a>
+                <ul>
+                  <li><a href="#">Team calendar</a></li>
+                  <li><a href="#">Meeting rooms</a></li>
+                  <li><a href="#">Time off</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#">Billing</a>
+                <ul>
+                  <li><a href="#">Invoices</a></li>
+                  <li><a href="#">Subscriptions</a></li>
+                  <li><a href="#">Payment methods</a></li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <button type="button" popovertarget="ks-megamenu-full-support">Support</button>
+          <div popover id="ks-megamenu-full-support">
+            <ul class="menu md:menu-horizontal w-full">
+              <li><a href="#">Contact support</a></li>
+              <li><a href="#">Getting started guide</a></li>
+              <li><a href="#">Book a walkthrough</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="navbar-end">
+        <a href="#" class="btn btn-primary btn-sm">Sign in</a>
+      </div>
+    </div>
+  </div>
+  <div class="space-y-2">
+    <p class="ks-caption">Sizes, extra small to extra large (medium is the base above)</p>
+    <div class="flex flex-col items-start gap-3">
+      <nav class="megamenu megamenu-xs border border-base-300 p-1" aria-label="Extra small megamenu">
+        <span class="megamenu-active"></span>
+        <button type="button" popovertarget="ks-megamenu-xs-tasks">Tasks</button>
+        <div popover id="ks-megamenu-xs-tasks"><ul class="menu menu-xs w-44"><li><a href="#">Assigned to me</a></li><li><a href="#">Due this week</a></li></ul></div>
+        <button type="button" popovertarget="ks-megamenu-xs-reports">Reports</button>
+        <div popover id="ks-megamenu-xs-reports"><ul class="menu menu-xs w-44"><li><a href="#">Launch progress</a></li><li><a href="#">Monthly revenue</a></li></ul></div>
+      </nav>
+      <nav class="megamenu megamenu-sm border border-base-300 p-1" aria-label="Small megamenu">
+        <span class="megamenu-active"></span>
+        <button type="button" popovertarget="ks-megamenu-sm-tasks">Tasks</button>
+        <div popover id="ks-megamenu-sm-tasks"><ul class="menu menu-sm w-48"><li><a href="#">Assigned to me</a></li><li><a href="#">Due this week</a></li></ul></div>
+        <button type="button" popovertarget="ks-megamenu-sm-reports">Reports</button>
+        <div popover id="ks-megamenu-sm-reports"><ul class="menu menu-sm w-48"><li><a href="#">Launch progress</a></li><li><a href="#">Monthly revenue</a></li></ul></div>
+      </nav>
+      <nav class="megamenu megamenu-lg border border-base-300 p-2" aria-label="Large megamenu">
+        <span class="megamenu-active"></span>
+        <button type="button" popovertarget="ks-megamenu-lg-tasks">Tasks</button>
+        <div popover id="ks-megamenu-lg-tasks"><ul class="menu menu-lg w-60"><li><a href="#">Assigned to me</a></li><li><a href="#">Due this week</a></li></ul></div>
+        <button type="button" popovertarget="ks-megamenu-lg-reports">Reports</button>
+        <div popover id="ks-megamenu-lg-reports"><ul class="menu menu-lg w-60"><li><a href="#">Launch progress</a></li><li><a href="#">Monthly revenue</a></li></ul></div>
+      </nav>
+      <nav class="megamenu megamenu-xl border border-base-300 p-2" aria-label="Extra large megamenu">
+        <span class="megamenu-active"></span>
+        <button type="button" popovertarget="ks-megamenu-xl-tasks">Tasks</button>
+        <div popover id="ks-megamenu-xl-tasks"><ul class="menu menu-xl w-72"><li><a href="#">Assigned to me</a></li><li><a href="#">Due this week</a></li></ul></div>
+        <button type="button" popovertarget="ks-megamenu-xl-reports">Reports</button>
+        <div popover id="ks-megamenu-xl-reports"><ul class="menu menu-xl w-72"><li><a href="#">Launch progress</a></li><li><a href="#">Monthly revenue</a></li></ul></div>
+      </nav>
+    </div>
+  </div>
+</div>

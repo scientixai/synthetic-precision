@@ -1,0 +1,10 @@
+/* ============================================================
+   Synthetic Precision neutral token entry point (imports only).
+   Semantic theme CSS is GENERATED (tokens/colors.gen.css via
+   npm run generate). Each theme's own companion tokens and font
+   faces (tokens/<theme id>.css) are imported by the generated
+   app.gen.css, never from here.
+   ============================================================ */
+
+@import "./tokens/typography.css";
+@import "./tokens/spacing.css";

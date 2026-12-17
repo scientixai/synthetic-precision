@@ -1,0 +1,119 @@
+{
+  "id": "urn:synthetic-precision:component:Alert",
+  "name": "Alert",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:alert",
+  "supportStatus": "pass-through",
+  "description": "Inline status message for info, success, warning, and error states. Restyled entirely by theme variables.",
+  "classes": [
+    "alert",
+    "alert-dash",
+    "alert-error",
+    "alert-horizontal",
+    "alert-info",
+    "alert-outline",
+    "alert-soft",
+    "alert-success",
+    "alert-vertical",
+    "alert-warning",
+    "l1",
+    "l2",
+    "l3",
+    "lg",
+    "md",
+    "sm",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "div",
+      "classes": [
+        "alert"
+      ],
+      "attrs": {
+        "role": "alert"
+      },
+      "children": [
+        {
+          "slot": "icon"
+        },
+        {
+          "slot": "content"
+        },
+        {
+          "slot": "actions"
+        }
+      ]
+    },
+    "slots": {
+      "icon": {
+        "description": "Optional severity icon; decorative, hidden from assistive technology.",
+        "required": false,
+        "permittedChildren": [
+          "svg"
+        ]
+      },
+      "content": {
+        "description": "The message text; severity must be readable from the words, not the color.",
+        "required": true,
+        "permittedChildren": [
+          "text",
+          "span",
+          "div",
+          "h3"
+        ]
+      },
+      "actions": {
+        "description": "Optional follow-up actions such as dismiss or view details.",
+        "required": false,
+        "permittedChildren": [
+          "button",
+          "a"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "role": "alert",
+    "obligations": [
+      {
+        "rule": "role-choice",
+        "description": "Use role=alert only for time-sensitive interruptions; use role=status for routine confirmations."
+      },
+      {
+        "rule": "not-color-only",
+        "description": "Severity must be conveyed by text or icon plus text, never by the alert color alone."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "css-only"
+  },
+  "tokenMapping": [
+    "d.base-100",
+    "d.base-content",
+    "d.info",
+    "d.success",
+    "d.warning",
+    "d.error"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/alert/dark.html"
+    ],
+    "light": [
+      "fixtures/alert/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/alert/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "WAI-ARIA Alert Pattern",
+      "date": "2026-08-11"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "id": "urn:synthetic-precision:component:Fileinput",
+  "name": "Fileinput",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:fileinput",
+  "supportStatus": "pass-through",
+  "description": "Styled native file picker. Upstream daisyUI file input restyled entirely by theme variables.",
+  "classes": [
+    "file-input",
+    "file-input-accent",
+    "file-input-error",
+    "file-input-ghost",
+    "file-input-info",
+    "file-input-lg",
+    "file-input-md",
+    "file-input-neutral",
+    "file-input-primary",
+    "file-input-secondary",
+    "file-input-sm",
+    "file-input-success",
+    "file-input-warning",
+    "file-input-xl",
+    "file-input-xs",
+    "l1",
+    "l2",
+    "l3",
+    "lg",
+    "md",
+    "sm",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "input",
+      "classes": [
+        "file-input"
+      ],
+      "attrs": {
+        "type": "file"
+      }
+    },
+    "slots": {}
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "labeled-control",
+        "description": "Every file input must be associated with a visible label or fieldset-label naming what is being uploaded."
+      },
+      {
+        "rule": "focus-visible",
+        "description": "Keyboard focus must render the theme ring role, never be suppressed."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "native-html"
+  },
+  "tokenMapping": [
+    "d.base-100",
+    "d.base-content",
+    "s.ring",
+    "--radius-field"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/fileinput/dark.html"
+    ],
+    "light": [
+      "fixtures/fileinput/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/file-input/",
+      "date": "2026-08-11"
+    }
+  ]
+}

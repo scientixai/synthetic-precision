@@ -1,0 +1,137 @@
+/* ============================================================
+   Synthetic Precision brand theme · hand-authored companion tokens
+   Theme truth is themes/synthetic-precision.theme.json. Colors, radii and
+   borders for daisyUI and the semantic roles are GENERATED
+   (tokens/colors.gen.css, daisyui/synthetic-precision.gen.css). This file
+   carries only what the ThemeManifest schema cannot express yet:
+
+     1. Per-role font families. The schema has one `sans` family, so the
+        display, headline and wordmark faces live here (open item R-009).
+     2. Brand-only tokens with no schema slot: the primary hover color and
+        the HUD bracket color. These are brand tokens, not daisyUI roles:
+        daisyUI derives its own button hover, so `--sp-primary-hover` is
+        used only where a component opts in.
+     3. Spacing steps, the two named radii (mark 4px, specimen 12px) and
+        the motion curves.
+
+   Values here repeat the manifest's `raw` entries (d-primary-hover,
+   l-primary-hover, d-bracket, l-bracket). Change the manifest first.
+
+   Fonts are self-hosted TrueType files, unmodified, from
+   assets/fonts/synthetic-precision/ with each family's OFL.txt. No external
+   font or CDN call is permitted. The files are not subset because
+   Sansation declares a Reserved Font Name.
+   ============================================================ */
+
+@font-face { font-family: 'Sansation'; font-style: normal; font-weight: 400; font-display: swap; src: url('../assets/fonts/synthetic-precision/sansation/Sansation-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Sansation'; font-style: normal; font-weight: 700; font-display: swap; src: url('../assets/fonts/synthetic-precision/sansation/Sansation-Bold.ttf') format('truetype'); }
+@font-face { font-family: 'Michroma'; font-style: normal; font-weight: 400; font-display: swap; src: url('../assets/fonts/synthetic-precision/michroma/Michroma-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Titillium Web'; font-style: normal; font-weight: 400; font-display: swap; src: url('../assets/fonts/synthetic-precision/titilliumweb/TitilliumWeb-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Titillium Web'; font-style: normal; font-weight: 600; font-display: swap; src: url('../assets/fonts/synthetic-precision/titilliumweb/TitilliumWeb-SemiBold.ttf') format('truetype'); }
+@font-face { font-family: 'Titillium Web'; font-style: normal; font-weight: 700; font-display: swap; src: url('../assets/fonts/synthetic-precision/titilliumweb/TitilliumWeb-Bold.ttf') format('truetype'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 100 800; font-display: swap; src: url('../assets/fonts/synthetic-precision/jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf') format('truetype'); }
+
+[data-theme="synthetic-precision"] {
+  /* ---- Families ---- */
+  --font-sans: 'Titillium Web', system-ui, -apple-system, sans-serif;
+  --font-display: 'Sansation', system-ui, sans-serif;
+  --font-headline: 'Sansation', system-ui, sans-serif;
+  --font-wordmark: 'Michroma', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* ---- Type roles (mirror themes/synthetic-precision.theme.json) ---- */
+  --display-lg: 34px;       --display-lg-mobile: 24px;
+  --display-lg-leading: 40px;  --display-lg-weight: 700;  --display-lg-tracking: -0.5px;
+  --headline-md: 22px;      --headline-md-leading: 28px;  --headline-md-weight: 700;
+  --headline-sm: 15px;      --headline-sm-leading: 20px;  --headline-sm-weight: 700;  --headline-sm-tracking: 1.5px;
+  --wordmark-sm: 15px;      --wordmark-sm-leading: 16px;  --wordmark-sm-weight: 400;  --wordmark-sm-tracking: 1.5px;
+  --body-md: 15px;          --body-md-leading: 24px;      --body-md-weight: 400;
+  --body-sm: 13px;          --body-sm-leading: 19px;      --body-sm-weight: 400;
+  --mono-label: 11px;       --mono-label-leading: 16px;   --mono-label-weight: 500;     --mono-label-tracking: 1px;
+  --mono-code: 12px;        --mono-code-leading: 18px;    --mono-code-weight: 400;
+
+  /* ---- Radii: modules, buttons, fields are square; two named exceptions ---- */
+  --radius-none: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --sp-radius-mark: 4px;        /* the logo mark frame */
+  --sp-radius-specimen: 12px;   /* specimen sheet frames */
+
+  /* ---- Spacing steps (the manifest carries gutter 20 and section 24) ---- */
+  --sp-gutter-xs: 4px;
+  --sp-gutter-sm: 8px;
+  --sp-gutter-md: 16px;
+  --sp-gutter-lg: 20px;
+  --sp-gutter-xl: 32px;
+  --sp-section: 24px;
+  --sp-page-margin: 32px;
+
+  /* ---- Motion ---- */
+  --sp-state-change-duration: 150ms;
+  --sp-state-change-ease: ease-out;
+  --sp-surface-enter-duration: 220ms;
+  --sp-surface-enter-ease: cubic-bezier(0.2, 0, 0, 1);
+  --sp-surface-exit-duration: 140ms;
+  --sp-surface-exit-ease: cubic-bezier(0.3, 0, 1, 1);
+  /* Reveal: a section or element appears once, with a short rise. */
+  --sp-reveal-duration: 480ms;
+  --sp-reveal-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --sp-reveal-distance: 12px;
+  /* Draw: an SVG line or diagram path draws itself in. */
+  --sp-draw-duration: 1000ms;
+  --sp-draw-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Stagger: the delay between items in a revealed group. Cap the
+     number of steps so the whole group finishes within about 600ms. */
+  --sp-stagger-step: 60ms;
+
+  /* ---- Brand-only color tokens, per mode (bound below) ---- */
+  --_sp-d-primary-hover: #0891b2;
+  --_sp-l-primary-hover: #155e75;
+  --_sp-d-bracket: rgba(241 245 249 / 0.70);
+  --_sp-l-bracket: rgba(11 22 34 / 0.55);
+}
+
+/* Mode bindings, same resolution order as the generated bindings:
+   nearest data-mode ancestor, else :root (= system preference). */
+@media (prefers-color-scheme: dark) {
+  :root, [data-mode="system"] {
+    --sp-primary-hover: var(--_sp-d-primary-hover);
+    --sp-bracket: var(--_sp-d-bracket);
+  }
+}
+@media (prefers-color-scheme: light) {
+  :root, [data-mode="system"] {
+    --sp-primary-hover: var(--_sp-l-primary-hover);
+    --sp-bracket: var(--_sp-l-bracket);
+  }
+}
+[data-mode="dark"] {
+  --sp-primary-hover: var(--_sp-d-primary-hover);
+  --sp-bracket: var(--_sp-d-bracket);
+}
+[data-mode="light"] {
+  --sp-primary-hover: var(--_sp-l-primary-hover);
+  --sp-bracket: var(--_sp-l-bracket);
+}
+
+/* HUD corner brackets: the 8px, 1px corner marks on cards and modules.
+   Same recipe as the manifest motif `hudBrackets`. */
+.sp-hud { position: relative; }
+.sp-hud::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--sp-bracket), var(--sp-bracket)) top left / 8px 1px no-repeat,
+    linear-gradient(var(--sp-bracket), var(--sp-bracket)) top left / 1px 8px no-repeat,
+    linear-gradient(var(--sp-bracket), var(--sp-bracket)) top right / 8px 1px no-repeat,
+    linear-gradient(var(--sp-bracket), var(--sp-bracket)) top right / 1px 8px no-repeat,
+    linear-gradient(var(--sp-bracket), var(--sp-bracket)) bottom left / 8px 1px no-repeat,
+    linear-gradient(var(--sp-bracket), var(--sp-bracket)) bottom left / 1px 8px no-repeat,
+    linear-gradient(var(--sp-bracket), var(--sp-bracket)) bottom right / 8px 1px no-repeat,
+    linear-gradient(var(--sp-bracket), var(--sp-bracket)) bottom right / 1px 8px no-repeat;
+}

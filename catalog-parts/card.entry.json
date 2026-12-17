@@ -1,0 +1,147 @@
+{
+  "id": "urn:synthetic-precision:component:Card",
+  "name": "Card",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:card",
+  "supportStatus": "pass-through",
+  "description": "Content container with optional media, title, body, and action row.",
+  "classes": [
+    "card",
+    "card-actions",
+    "card-body",
+    "card-border",
+    "card-dash",
+    "card-lg",
+    "card-md",
+    "card-side",
+    "card-sm",
+    "card-title",
+    "card-xl",
+    "card-xs",
+    "image-full",
+    "l1",
+    "l2",
+    "l3",
+    "l4",
+    "lg",
+    "md",
+    "sm",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "div",
+      "classes": [
+        "card"
+      ],
+      "children": [
+        {
+          "slot": "media"
+        },
+        {
+          "tag": "div",
+          "classes": [
+            "card-body"
+          ],
+          "children": [
+            {
+              "tag": "h2",
+              "classes": [
+                "card-title"
+              ],
+              "children": [
+                {
+                  "slot": "title"
+                }
+              ]
+            },
+            {
+              "slot": "content"
+            },
+            {
+              "tag": "div",
+              "classes": [
+                "card-actions"
+              ],
+              "children": [
+                {
+                  "slot": "actions"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "slots": {
+      "media": {
+        "description": "Optional figure or image above the body.",
+        "required": false,
+        "permittedChildren": [
+          "figure",
+          "img"
+        ]
+      },
+      "title": {
+        "description": "The card heading text.",
+        "required": false,
+        "permittedChildren": [
+          "text",
+          "span"
+        ]
+      },
+      "content": {
+        "description": "The card body content.",
+        "required": true,
+        "permittedChildren": [
+          "text",
+          "p",
+          "div"
+        ]
+      },
+      "actions": {
+        "description": "Optional actions, usually buttons or links.",
+        "required": false,
+        "permittedChildren": [
+          "button",
+          "a"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "heading-level",
+        "description": "card-title must use a heading level consistent with the page outline; the class carries no semantics."
+      },
+      {
+        "rule": "focus-target",
+        "description": "For actionable cards, the action element receives focus, never the whole card container."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "css-only"
+  },
+  "tokenMapping": [
+    "d.base-100",
+    "d.base-content",
+    "--radius-box"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/card/dark.html"
+    ],
+    "light": [
+      "fixtures/card/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/card/",
+      "date": "2026-08-11"
+    }
+  ]
+}

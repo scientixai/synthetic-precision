@@ -1,0 +1,106 @@
+{
+  "principles": {
+    "note": "Principles (why) inform the engine grammar and theme laws (the non-negotiable rules), which are realized in tokens, components, and copy (how). When a decision has no law, reason from the principle. See principles.md.",
+    "items": [
+      { "name": "Provenance is visible, not decorative", "oneLine": "Evidence is content; every value can reach where it came from, given real estate rather than hidden.", "realizedIn": "provenance chips, standing context regions, confidence shown with its basis" },
+      { "name": "Precision over decoration", "oneLine": "Nothing on screen that carries no information; depth comes from the theme's declared elevation model, never flourish.", "realizedIn": "token-only styling, theme-declared radius and elevation" },
+      { "name": "Calm under regulation", "oneLine": "In a domain where mistakes are liabilities, lower anxiety by being exact, not cheerful; clinical and unhurried.", "realizedIn": "the clinical voice, blameless errors, no hype" },
+      { "name": "Deference to the data", "oneLine": "The system is the frame, the data is the subject; chrome stays quiet so content is what changes.", "realizedIn": "stable shells, quiet chrome, ephemeral surfaces" },
+      { "name": "One system, two modes", "oneLine": "Every surface works in dark and light; the theme is constant, the mode is variable.", "realizedIn": "the dual-mode obligation, the semantic-token color model, per-mode validation" },
+      { "name": "Governed by construction", "oneLine": "Compliance is served and checkable, so builders (human or machine) are correct by construction, not by memory.", "realizedIn": "the protocol adapter, validate_composition, validate_theme, check_compliance" }
+    ]
+  },
+  "engine": {
+    "note": "The theme-agnostic grammar. Nothing here names a customer: these rules hold for every theme. Theme-scoped law lives under themes.<id> and is served by get_theme_laws.",
+    "styling": {
+      "rule": "Semantic-token-only styling: anything mode-dependent references a semantic theme role (a token), never a raw color literal from a theme's palette.",
+      "why": "Raw palette values are mode-specific by nature; hard-coding them breaks the other mode and bypasses the contrast guarantees the engine enforces per role."
+    },
+    "consumerContract": {
+      "attributes": "Markup carries two attributes: data-theme=\"<theme-id>\" and data-mode=\"dark\"|\"light\"|\"system\".",
+      "examples": [
+        "<html data-theme=\"default\" data-mode=\"dark\">",
+        "<html data-theme=\"default\" data-mode=\"light\">",
+        "<html data-theme=\"default\" data-mode=\"system\">"
+      ],
+      "omittedMode": "Omitted data-mode means system.",
+      "subtreeOverride": "Nesting data-mode on a subtree flips that subtree only; the nearest self-or-ancestor data-theme and data-mode win, and an outer theme never leaks into a nested theme's subtree.",
+      "naming": "Theme identifiers never equal or encode light/dark/system (no flattened theme-mode identifiers, anywhere in the public contract)."
+    },
+    "modes": {
+      "values": ["dark", "light", "system"],
+      "dualMode": "Every theme ships both visual modes; nothing ships single-mode.",
+      "system": "system is a preference, not a third visual mode: it resolves to light or dark via prefers-color-scheme. Testing and machine composition must render and validate BOTH resolved outcomes."
+    },
+    "contrast": {
+      "thresholds": { "text": 4.5, "ui": 3 },
+      "rule": "Every role pairing in the normative contrast matrix (themes/contrast-matrix.json) meets WCAG 1.4.3 in both modes: 4.5:1 for text pairs, 3:1 for UI-boundary pairs.",
+      "enforcement": "Machine-checked at generation time (a failing manifest refuses generation) and on demand via validate_theme."
+    },
+    "focus": {
+      "rule": "Keyboard focus must be visible: focus-visible renders the theme's ring role and is never suppressed."
+    },
+    "reducedMotion": {
+      "rule": "prefers-reduced-motion is honored regardless of the theme's motion profile: entrance and hover motion is disabled, and no content may depend on a motion effect to be readable."
+    },
+    "accessibility": {
+      "rule": "Accessibility obligations are engine law, carried per catalog entry (a11y.obligations): accessible names, label bindings, error associations, keyboard reachability. No theme can alter them.",
+      "externalCalls": "No external font, CSS, script, or CDN calls of any kind; self-host or inline every asset. Reference artifacts must render fully offline."
+    },
+    "composition": {
+      "workflow": "discover engine (get_engine_contract) -> choose theme/mode (get_theme_laws, get_theme) -> inspect catalog/recipes (list_catalog) -> submit and validate (validate_composition) -> render.",
+      "constraints": [
+        "A plan declares the exact expected versions (engine, catalog, theme, daisyui) it was composed against; a mismatch with the serving contract is a structural finding.",
+        "Every component used in the tree must be declared in the plan's components list at the served version.",
+        "Class props must stay inside the entry's derived class inventory.",
+        "Slots are structural: fills are keyed by the entry's slot names, text fills only where the slot permits text, and required slots must be filled.",
+        "Every instance of a restricted component carries its own restrictedRationale.",
+        "Recipes are sp-overlay catalog entries; a plan may only choose recipes from that layer."
+      ]
+    }
+  },
+  "themes": {},
+  "engineCompliance": {
+    "note": "Engine lint rules, evaluated unconditionally by check_compliance for every theme.",
+    "rules": [
+      { "id": "no-external-font", "severity": "error", "kind": "regex", "pattern": "fonts\\.googleapis\\.com|fonts\\.gstatic\\.com", "flags": "gi", "message": "External font service reference.", "fix": "Self-host the theme's typeface locally; the engine forbids external font calls." },
+      { "id": "no-cdn", "severity": "error", "kind": "regex", "pattern": "cdn\\.jsdelivr\\.net|unpkg\\.com|cdnjs\\.cloudflare\\.com|@import\\s+url\\(\\s*['\"]?https?:", "flags": "gi", "message": "External CDN / remote @import reference.", "fix": "Vendor or inline the asset; the engine forbids external calls." },
+      { "id": "select-background-shorthand", "severity": "warn", "kind": "source-regex", "pattern": "(?:(?:^|[\\s,{}>+~(])(?:select|\\.select(?:-[\\w-]+)?)(?![\\w-])[^{};]*\\{[^{}]*?|<select\\b[^>]*?\\bstyle\\s*=\\s*[\"'][^\"']*?)(?<![\\w-])background\\s*:", "flags": "gi", "message": "Background shorthand on a select.", "fix": "Use background-color (a longhand) on select and .select. The shorthand resets background-image, background-position, and background-size, which erases the inset select arrow." },
+      {
+        "id": "control-height",
+        "level": "law",
+        "severity": "error",
+        "kind": "control-height",
+        "message": "Standard button and standard input heights disagree or miss the engine height.",
+        "fix": "Let the engine size standard buttons and inputs: leave --size-field to the engine (3.4px on desktop, 4.4px on mobile) and remove fixed heights on standard .btn, .input, and .select. A standard button and a standard input are both 34px on desktop and 44px on mobile (viewports under 640px). Use a size variant such as btn-sm only where a smaller control is intended, and pair it with the matching input size.",
+        "basis": "Engine law, Bo Lora, 2026-12-15: a standard button and a standard input field always share the same height, 34px on desktop and 44px on mobile. engine-base.css overrides daisyUI --size-field (stock 0.25rem, 40px)."
+      }
+    ]
+  },
+  "setup": {
+    "install": "npx synthetic-precision init, run in the project root. It detects the project's framework and names the daisyUI install guide for it, writes sp/synthetic-precision.css (the SP stylesheet) and sp/AGENTS.md (the agent guide) plus sp/init.json, and registers this MCP server in .mcp.json when the project has none. It installs and fetches nothing, never overwrites a file you changed unless --force is given, and is safe to run twice; --dry-run reports the plan and writes nothing.",
+    "themes": {
+      "builtIn": [
+        "default",
+        "synthetic-precision"
+      ],
+      "flag": "--theme default | synthetic-precision. Omitted means default.",
+      "other": "Any other brand comes from brand intake: get_brand_intake_guide, then derive_theme, then build_brand_kit."
+    },
+    "fonts": "init copies fonts only with --theme synthetic-precision: the Synthetic Precision font files and each family's OFL.txt go into sp/fonts/, and the stylesheet's @font-face rules point there. With the default theme no font is copied, the @font-face rules are dropped, and the platform system font stack is used. Never add an external font or CDN link.",
+    "entry": "In the CSS entry, load Tailwind CSS and daisyUI with daisyUI's own themes off, then import the SP stylesheet once: @import \"tailwindcss\"; @plugin \"daisyui\" { themes: false; } @import \"./sp/synthetic-precision.css\"; (path relative to the CSS entry).",
+    "record": "One JSON record per interface at sp/records/<id>.record.json, where <id> is the record's interface.id. It follows record.schema.json (https://syntheticprecision.design/schemas/record.schema.json) and names the rule behind each choice the interface makes. A record approves nothing; the brand manager approves the result.",
+    "consumerContract": {
+      "markup": [
+        "<html data-theme=\"default\" data-mode=\"dark\">",
+        "<html data-theme=\"default\" data-mode=\"light\">",
+        "<html data-theme=\"default\" data-mode=\"system\">"
+      ],
+      "modeDefault": "Omitted data-mode means system: the page follows the OS color-scheme preference, so validate both resolved outcomes.",
+      "subtreeOverride": "Nest data-mode to flip a subtree only, e.g. <section data-mode=\"light\">...</section>; a header can be pinned dark inside a light page with data-mode=\"dark\" on it.",
+      "naming": "data-theme takes a theme id (e.g. default or synthetic-precision), never light/dark/system and never a flattened theme-mode identifier."
+    },
+    "usage": "Author with daisyUI classes (class=\"btn btn-primary\", class=\"card\"...). The selected theme supplies all color/radius/border through its generated variables. Reference semantic tokens for anything custom. Always verify a design in BOTH modes before shipping.",
+    "buildFromSource": "Only for work inside a checkout of this repository: npm install (dev-only toolchain: tailwindcss, @tailwindcss/cli, daisyui, ajv), npm run build -> dist/synthetic-precision.css, and npm run generate to rebuild every generated theme artifact from themes/*.theme.json. There is no runtime dependency; this MCP server runs with a bare node."
+  }
+}

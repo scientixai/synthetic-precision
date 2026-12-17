@@ -1,0 +1,130 @@
+{
+  "id": "urn:synthetic-precision:component:StatusWithLabel",
+  "name": "StatusWithLabel",
+  "version": 1,
+  "layer": "sp-overlay",
+  "source": [
+    "daisyui:status",
+    "daisyui:badge"
+  ],
+  "supportStatus": "brand-governed",
+  "description": "Recipe: a status dot paired with a text label so state is always readable, with an optional badge form for denser surfaces.",
+  "classes": [
+    "badge",
+    "badge-accent",
+    "badge-dash",
+    "badge-error",
+    "badge-ghost",
+    "badge-info",
+    "badge-lg",
+    "badge-md",
+    "badge-neutral",
+    "badge-outline",
+    "badge-primary",
+    "badge-secondary",
+    "badge-sm",
+    "badge-soft",
+    "badge-success",
+    "badge-warning",
+    "badge-xl",
+    "badge-xs",
+    "l1",
+    "l2",
+    "l3",
+    "lg",
+    "md",
+    "sm",
+    "status",
+    "status-accent",
+    "status-error",
+    "status-info",
+    "status-lg",
+    "status-md",
+    "status-neutral",
+    "status-primary",
+    "status-secondary",
+    "status-sm",
+    "status-success",
+    "status-warning",
+    "status-xl",
+    "status-xs",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "div",
+      "children": [
+        {
+          "tag": "span",
+          "classes": [
+            "status"
+          ],
+          "attrs": {
+            "aria-hidden": "true"
+          }
+        },
+        {
+          "tag": "span",
+          "children": [
+            {
+              "slot": "label"
+            }
+          ]
+        }
+      ]
+    },
+    "slots": {
+      "label": {
+        "description": "The state's text label; it carries the full meaning of the indicator.",
+        "required": true,
+        "permittedChildren": [
+          "text"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "decorative-dot",
+        "description": "The status dot is decorative and must carry aria-hidden=\"true\"; the adjacent text label is the accessible state."
+      },
+      {
+        "rule": "no-color-only-state",
+        "description": "State must never be conveyed by dot color alone; the label text must name the state."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "css-only"
+  },
+  "tokenMapping": [
+    "s.text-body",
+    "d.success",
+    "d.warning",
+    "d.error",
+    "d.info"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/status-with-label/dark.html"
+    ],
+    "light": [
+      "fixtures/status-with-label/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/status/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "https://daisyui.com/components/badge/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "reviewer: Gate 1 recipe approval (Bo Lora)",
+      "date": "2026-08-11"
+    }
+  ]
+}

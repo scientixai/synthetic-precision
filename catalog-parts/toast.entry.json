@@ -1,0 +1,82 @@
+{
+  "id": "urn:synthetic-precision:component:Toast",
+  "name": "Toast",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:toast",
+  "supportStatus": "pass-through",
+  "description": "CSS-only positioning wrapper that pins stacked notices, typically alerts, to a screen corner. It renders nothing itself.",
+  "classes": [
+    "l1",
+    "l2",
+    "l3",
+    "lg",
+    "md",
+    "sm",
+    "toast",
+    "toast-bottom",
+    "toast-center",
+    "toast-end",
+    "toast-middle",
+    "toast-start",
+    "toast-top",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "div",
+      "classes": [
+        "toast"
+      ],
+      "children": [
+        {
+          "slot": "notices"
+        }
+      ]
+    },
+    "slots": {
+      "notices": {
+        "description": "The stacked notice elements, normally alert-classed divs.",
+        "required": true,
+        "permittedChildren": [
+          "div",
+          "alert"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "announcement",
+        "description": "Dynamically inserted notices must land in an aria-live region (polite for status, assertive only for urgent errors)."
+      },
+      {
+        "rule": "dismissal",
+        "description": "Auto-dismissing notices must persist long enough to read, and interactive notices must be keyboard-dismissible."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "app-js",
+    "wiring": "The toast class is a CSS-only positioning wrapper; the consumer wires notice creation, timing, dismissal, and aria-live announcement."
+  },
+  "tokenMapping": [
+    "d.base-100",
+    "d.base-content"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/toast/dark.html"
+    ],
+    "light": [
+      "fixtures/toast/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/toast/",
+      "date": "2026-08-11"
+    }
+  ]
+}

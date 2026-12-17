@@ -1,0 +1,101 @@
+{
+  "$comment": "The one source list of what check_compliance and get_theme_laws cannot check. Each response's notChecked list is built from these entries. docs/known-gaps.md has a section generated from this file: npm run docs:known-gaps (and -- --check for drift). appliesWhen: always | derived-law | authored-law | no-typeface | no-mode-provenance | no-contrast-provenance | daisyui-provenance | no-theme-law | dynamic.",
+  "gaps": [
+    {
+      "id": "static-source-only",
+      "appliesWhen": "always",
+      "what": "The rendered page",
+      "why": "check_compliance reads source text only. It cannot see the cascade, computed styles, classes added at runtime, or which theme and mode a page actually applies."
+    },
+    {
+      "id": "size-fixed",
+      "appliesWhen": "always",
+      "what": "--size-selector and --size-field",
+      "why": "The generator writes 0.25rem for every theme. A theme cannot set another value, so a theme's own size is neither carried nor checked."
+    },
+    {
+      "id": "single-scheme-derived-mode",
+      "appliesWhen": "no-mode-provenance",
+      "what": "Whether each mode was designed",
+      "why": "The theme does not record which modes came from its source. A theme imported from one color scheme gets its other mode derived by the engine, which nobody designed, and the checker cannot tell the two apart."
+    },
+    {
+      "id": "hairline-border-contrast",
+      "appliesWhen": "always",
+      "what": "Border against the page",
+      "why": "The contrast matrix does not gate hairline borders. They are decoration, and a control must not rely on its border alone."
+    },
+    {
+      "id": "alpha-text-contrast",
+      "appliesWhen": "always",
+      "what": "Alpha tints such as text-faint",
+      "why": "Alpha tints are exempt from the contrast matrix, because their contrast depends on what is behind them."
+    },
+    {
+      "id": "wide-gamut-clamp",
+      "appliesWhen": "daisyui-provenance",
+      "what": "Colors outside sRGB",
+      "why": "Imported OKLCH values outside sRGB are clamped to hex, keeping lightness and hue. Contrast is measured on the clamped value, not on the wide-gamut original."
+    },
+    {
+      "id": "contrast-provenance-missing",
+      "appliesWhen": "no-contrast-provenance",
+      "what": "Which values replaced a source value",
+      "why": "The theme records no contrast adjustments, so the law cannot say which of its colors were moved to meet the matrix or what they replaced."
+    },
+    {
+      "id": "typeface-not-declared",
+      "appliesWhen": "no-typeface",
+      "what": "Typefaces",
+      "why": "The theme names no typeface (system UI stack only), so no typeface is enforced."
+    },
+    {
+      "id": "voice-not-declared",
+      "appliesWhen": "derived-law",
+      "what": "Copy and voice",
+      "why": "The theme declares no voice or copy rules. Writing law is authored per customer theme."
+    },
+    {
+      "id": "logo-imagery-not-declared",
+      "appliesWhen": "derived-law",
+      "what": "Logo placement and imagery",
+      "why": "Derived law has no logo or imagery rules. They need an authored entry."
+    },
+    {
+      "id": "authored-law-only",
+      "appliesWhen": "authored-law",
+      "what": "Derived rules for a theme with authored law",
+      "why": "A theme with authored law is checked against that law as written. Derived rules (role-bound radii, the typeface set, raw palette hex from its data) do not run for it."
+    },
+    {
+      "id": "theme-law-missing",
+      "appliesWhen": "no-theme-law",
+      "what": "Theme law",
+      "why": "No served theme has this id, so only engine law was checked."
+    },
+    {
+      "id": "control-height-rendered",
+      "appliesWhen": "always",
+      "what": "Rendered heights of standard buttons and inputs",
+      "why": "check_compliance reads source text only. It flags explicit heights and --size-field overrides that miss 34px on desktop or 44px on mobile, or that make a button and an input differ, but heights that come from classes, padding, or the cascade are only visible when rendered."
+    },
+    {
+      "id": "highlight-card-brackets-cascade",
+      "appliesWhen": "always",
+      "what": "Accent edges that reach a bracketed card through another class or the cascade",
+      "why": "The highlighted-card rule is checked on one element or one selector at a time. An accent edge given by a parent, a sibling rule, or a class the checker cannot tie to the card is only visible when rendered."
+    },
+    {
+      "id": "rule-off",
+      "appliesWhen": "dynamic",
+      "what": "A rule at level off",
+      "why": "The theme turned this rule off, or did not turn on a rule that is off unless a theme enables it, so it did not run."
+    },
+    {
+      "id": "radius-role-unmapped",
+      "appliesWhen": "dynamic",
+      "what": "Radius role of an element the checker cannot map",
+      "why": "The element's classes match no daisyUI component and no role the theme maps to classes, so the checker cannot tell whether the radius token fits its role."
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "id": "urn:synthetic-precision:component:Dock",
+  "name": "Dock",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:dock",
+  "supportStatus": "brand-governed",
+  "description": "Bottom navigation dock. Governed dimensions: platform fit, selected state, labels, and mobile behavior (Gate 1 table).",
+  "classes": [
+    "dock",
+    "dock-active",
+    "dock-label",
+    "dock-lg",
+    "dock-md",
+    "dock-sm",
+    "dock-xl",
+    "dock-xs",
+    "l1",
+    "l2",
+    "l3",
+    "lg",
+    "md",
+    "sm",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "div",
+      "classes": [
+        "dock"
+      ],
+      "children": [
+        {
+          "slot": "items"
+        }
+      ]
+    },
+    "slots": {
+      "items": {
+        "description": "Navigation items; each a button or link with an icon and a dock-label.",
+        "required": true,
+        "permittedChildren": [
+          "button",
+          "a"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "accessible-name",
+        "description": "Every item needs a visible dock-label or an aria-label; icon-only items are not acceptable."
+      },
+      {
+        "rule": "current-item",
+        "description": "The active item carries aria-current, never dock-active styling alone."
+      },
+      {
+        "rule": "nav-landmark",
+        "description": "When used as primary navigation, wrap the dock in a nav element with an accessible name."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "app-js",
+    "wiring": "Consumer wires selection state (dock-active plus aria-current) and the navigation each item performs."
+  },
+  "tokenMapping": [
+    "d.base-100",
+    "d.base-content",
+    "s.ring"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/dock/dark.html"
+    ],
+    "light": [
+      "fixtures/dock/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/dock/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "reviewer: Gate 1 brand-governed table (Bo Lora)",
+      "date": "2026-08-11"
+    }
+  ]
+}

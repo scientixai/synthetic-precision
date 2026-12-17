@@ -1,0 +1,148 @@
+{
+  "id": "urn:synthetic-precision:component:MetadataPair",
+  "name": "MetadataPair",
+  "version": 1,
+  "layer": "sp-overlay",
+  "source": [
+    "daisyui:list",
+    "daisyui:kbd",
+    "daisyui:badge"
+  ],
+  "supportStatus": "brand-governed",
+  "description": "Recipe: a label and value pair for technical readouts, stacked in a list row, with kbd and badge permitted as value content.",
+  "classes": [
+    "badge",
+    "badge-accent",
+    "badge-dash",
+    "badge-error",
+    "badge-ghost",
+    "badge-info",
+    "badge-lg",
+    "badge-md",
+    "badge-neutral",
+    "badge-outline",
+    "badge-primary",
+    "badge-secondary",
+    "badge-sm",
+    "badge-soft",
+    "badge-success",
+    "badge-warning",
+    "badge-xl",
+    "badge-xs",
+    "kbd",
+    "kbd-lg",
+    "kbd-md",
+    "kbd-sm",
+    "kbd-xl",
+    "kbd-xs",
+    "l1",
+    "l2",
+    "l3",
+    "lg",
+    "list",
+    "list-col-grow",
+    "list-col-wrap",
+    "list-row",
+    "md",
+    "sm",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "div",
+      "classes": [
+        "list"
+      ],
+      "children": [
+        {
+          "tag": "dl",
+          "classes": [
+            "list-row"
+          ],
+          "children": [
+            {
+              "tag": "dt",
+              "children": [
+                {
+                  "slot": "label"
+                }
+              ]
+            },
+            {
+              "tag": "dd",
+              "children": [
+                {
+                  "slot": "value"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "slots": {
+      "label": {
+        "description": "The readout's label text, rendered muted.",
+        "required": true,
+        "permittedChildren": [
+          "text"
+        ]
+      },
+      "value": {
+        "description": "The readout's value: plain text, a badge, or a kbd token.",
+        "required": true,
+        "permittedChildren": [
+          "text",
+          "badge",
+          "kbd"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "pair-semantics",
+        "description": "Each pair uses dt for the label and dd for the value inside a dl so assistive technology announces them as a term and its definition."
+      },
+      {
+        "rule": "no-color-only-values",
+        "description": "When the value is a badge, its meaning must be carried by the badge text, never by badge color alone."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "css-only"
+  },
+  "tokenMapping": [
+    "s.text-muted",
+    "s.text-body",
+    "s.border-subtle"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/metadata-pair/dark.html"
+    ],
+    "light": [
+      "fixtures/metadata-pair/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/list/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "https://daisyui.com/components/kbd/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "https://daisyui.com/components/badge/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "reviewer: Gate 1 recipe approval (Bo Lora)",
+      "date": "2026-08-11"
+    }
+  ]
+}

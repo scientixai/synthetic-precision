@@ -1,0 +1,153 @@
+{
+  "id": "urn:synthetic-precision:component:Chat",
+  "name": "Chat",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:chat",
+  "supportStatus": "pass-through",
+  "description": "Conversation bubbles with sender alignment, header, footer, and avatar slots.",
+  "classes": [
+    "chat",
+    "chat-bubble",
+    "chat-bubble-accent",
+    "chat-bubble-error",
+    "chat-bubble-info",
+    "chat-bubble-neutral",
+    "chat-bubble-primary",
+    "chat-bubble-secondary",
+    "chat-bubble-success",
+    "chat-bubble-warning",
+    "chat-end",
+    "chat-footer",
+    "chat-header",
+    "chat-image",
+    "chat-start",
+    "l1",
+    "l2",
+    "l3",
+    "lg",
+    "md",
+    "org",
+    "sm",
+    "w3",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "div",
+      "classes": [
+        "chat",
+        "chat-start"
+      ],
+      "children": [
+        {
+          "slot": "avatar"
+        },
+        {
+          "tag": "div",
+          "classes": [
+            "chat-header"
+          ],
+          "children": [
+            {
+              "slot": "header"
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "classes": [
+            "chat-bubble"
+          ],
+          "children": [
+            {
+              "slot": "message"
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "classes": [
+            "chat-footer"
+          ],
+          "children": [
+            {
+              "slot": "footer"
+            }
+          ]
+        }
+      ]
+    },
+    "slots": {
+      "avatar": {
+        "description": "Optional sender avatar inside a chat-image wrapper.",
+        "required": false,
+        "permittedChildren": [
+          "avatar",
+          "img"
+        ]
+      },
+      "header": {
+        "description": "Sender name and optionally a timestamp.",
+        "required": false,
+        "permittedChildren": [
+          "text",
+          "time",
+          "span"
+        ]
+      },
+      "message": {
+        "description": "The message text.",
+        "required": true,
+        "permittedChildren": [
+          "text",
+          "span"
+        ]
+      },
+      "footer": {
+        "description": "Optional delivery or read status.",
+        "required": false,
+        "permittedChildren": [
+          "text",
+          "time",
+          "span"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "speaker-attribution",
+        "description": "Each message must identify its sender in text; bubble side and color alone never carry attribution."
+      },
+      {
+        "rule": "reading-order",
+        "description": "DOM order must match conversation order so assistive technology reads the thread correctly."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "css-only"
+  },
+  "tokenMapping": [
+    "d.base-300",
+    "d.base-content",
+    "d.primary",
+    "d.primary-content"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/chat/dark.html"
+    ],
+    "light": [
+      "fixtures/chat/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/chat/",
+      "date": "2026-08-11"
+    }
+  ]
+}

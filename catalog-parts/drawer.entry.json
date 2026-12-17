@@ -1,0 +1,139 @@
+{
+  "id": "urn:synthetic-precision:component:Drawer",
+  "name": "Drawer",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:drawer",
+  "supportStatus": "pass-through",
+  "description": "Side panel layout with a page-content region. Open state is a hidden checkbox (drawer-toggle); CSS handles visibility and the overlay.",
+  "classes": [
+    "drawer",
+    "drawer-button",
+    "drawer-content",
+    "drawer-end",
+    "drawer-open",
+    "drawer-overlay",
+    "drawer-side",
+    "drawer-toggle",
+    "l1",
+    "l2",
+    "l3",
+    "lg",
+    "md",
+    "sm",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "div",
+      "classes": [
+        "drawer"
+      ],
+      "children": [
+        {
+          "tag": "input",
+          "classes": [
+            "drawer-toggle"
+          ],
+          "attrs": {
+            "type": "checkbox",
+            "id": "app-drawer"
+          }
+        },
+        {
+          "tag": "div",
+          "classes": [
+            "drawer-content"
+          ],
+          "children": [
+            {
+              "slot": "content"
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "classes": [
+            "drawer-side"
+          ],
+          "children": [
+            {
+              "tag": "label",
+              "classes": [
+                "drawer-overlay"
+              ],
+              "attrs": {
+                "for": "app-drawer",
+                "aria-label": "Close sidebar"
+              }
+            },
+            {
+              "slot": "side"
+            }
+          ]
+        }
+      ]
+    },
+    "slots": {
+      "content": {
+        "description": "The page content region; typically contains the label.drawer-button that opens the panel.",
+        "required": true,
+        "permittedChildren": [
+          "div",
+          "main",
+          "label",
+          "text"
+        ]
+      },
+      "side": {
+        "description": "The sliding panel content, usually a navigation menu on a base surface.",
+        "required": true,
+        "permittedChildren": [
+          "ul",
+          "nav",
+          "aside",
+          "div"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "accessible-toggle",
+        "description": "The drawer-toggle checkbox and every label.drawer-button must expose an accessible name describing the panel they control."
+      },
+      {
+        "rule": "focus-management",
+        "description": "When the panel opens, focus must move into it and return to the trigger on close; the CSS layer does not do this."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "app-js",
+    "wiring": "Open and close are a hidden checkbox handled by CSS, but the consumer wires focus movement into the panel, focus return to the trigger, and Escape-to-close."
+  },
+  "tokenMapping": [
+    "d.base-200",
+    "d.base-content",
+    "s.surface"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/drawer/dark.html"
+    ],
+    "light": [
+      "fixtures/drawer/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/drawer/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "WAI-ARIA Dialog (Modal) Pattern",
+      "date": "2026-08-11"
+    }
+  ]
+}

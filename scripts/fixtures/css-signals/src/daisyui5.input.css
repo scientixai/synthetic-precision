@@ -1,0 +1,5 @@
+@import "tailwindcss" source(none);
+@plugin "daisyui" { themes: light --default, dark --prefersdark; }
+@source inline("btn btn-primary btn-secondary card card-body alert alert-info badge badge-accent bg-base-200 text-base-content");
+.site-hero { background-color: #b4451f; color: #fff7ee; }
+.site-link { color: #7a2e12; }

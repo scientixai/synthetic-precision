@@ -1,0 +1,43 @@
+{
+  "_generated": null,
+  "$comment": "Normative Contrast_Matrix (design.md, property P5). Authored, not generated. Each pair is checked per mode at generation time; a failure refuses generation. thresholds: text = WCAG 1.4.3 4.5:1, ui = 3:1 non-text boundary. Namespaces: s = semantic, d = daisyui.",
+  "matrixVersion": 1,
+  "pairs": [
+    { "fg": "s.text-primary", "bg": "s.background", "threshold": "text" },
+    { "fg": "s.text-strong", "bg": "s.background", "threshold": "text" },
+    { "fg": "s.text-body", "bg": "s.background", "threshold": "text" },
+    { "fg": "s.text-muted", "bg": "s.background", "threshold": "text" },
+    { "fg": "s.on-surface", "bg": "s.surface", "threshold": "text" },
+    { "fg": "s.on-surface", "bg": "s.surface-raised", "threshold": "text" },
+    { "fg": "s.on-surface", "bg": "s.surface-container", "threshold": "text" },
+    { "fg": "s.on-surface-variant", "bg": "s.surface", "threshold": "text" },
+    { "fg": "s.text-accent", "bg": "s.background", "threshold": "text" },
+    { "fg": "s.text-secondary", "bg": "s.background", "threshold": "text" },
+    { "fg": "s.accent-ink", "bg": "s.background", "threshold": "text" },
+    { "fg": "s.secondary-ink", "bg": "s.background", "threshold": "text" },
+    { "fg": "s.accent-foreground", "bg": "s.accent", "threshold": "text" },
+    { "fg": "s.text-on-accent", "bg": "s.accent", "threshold": "text" },
+    { "fg": "s.accent", "bg": "s.background", "threshold": "ui" },
+    { "fg": "s.ring", "bg": "s.background", "threshold": "ui" },
+    { "fg": "s.border-accent", "bg": "s.background", "threshold": "ui" },
+    { "fg": "s.primary-foreground", "bg": "s.primary", "threshold": "text" },
+    { "fg": "s.on-error", "bg": "s.error", "threshold": "text" },
+    { "fg": "d.base-content", "bg": "d.base-100", "threshold": "text" },
+    { "fg": "d.base-content", "bg": "d.base-200", "threshold": "text" },
+    { "fg": "d.base-content", "bg": "d.base-300", "threshold": "text" },
+    { "fg": "d.primary-content", "bg": "d.primary", "threshold": "text" },
+    { "fg": "d.secondary-content", "bg": "d.secondary", "threshold": "text" },
+    { "fg": "d.accent-content", "bg": "d.accent", "threshold": "text" },
+    { "fg": "d.neutral-content", "bg": "d.neutral", "threshold": "text" },
+    { "fg": "d.info-content", "bg": "d.info", "threshold": "text" },
+    { "fg": "d.success-content", "bg": "d.success", "threshold": "text" },
+    { "fg": "d.warning-content", "bg": "d.warning", "threshold": "text" },
+    { "fg": "d.error-content", "bg": "d.error", "threshold": "text" },
+    { "fg": "d.primary", "bg": "d.base-100", "threshold": "ui" }
+  ],
+  "exemptions": [
+    { "fg": "s.text-faint", "reason": "Decorative 50%-alpha text; engine grammar forbids it for load-bearing content (a11y obligation on catalog entries), so it is not contrast-gated." },
+    { "fg": "s.border-subtle", "reason": "Hairline decoration, not a UI boundary." },
+    { "fg": "s.border-faint", "reason": "Hairline decoration, not a UI boundary." }
+  ]
+}

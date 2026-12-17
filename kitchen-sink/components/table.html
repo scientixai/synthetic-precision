@@ -1,0 +1,142 @@
+<div class="space-y-6">
+  <div>
+    <p class="ks-caption">Base, with row hover, an active row, and row selection</p>
+    <div class="overflow-x-auto rounded-box border border-base-300 bg-base-100">
+      <table class="table">
+        <caption class="sr-only">Invoices for the current quarter</caption>
+        <thead>
+          <tr>
+            <th scope="col"><input type="checkbox" class="checkbox checkbox-sm" id="ks-table-select-all" name="ks-table-select-all" aria-label="Select all invoices"></th>
+            <th scope="col">Invoice</th>
+            <th scope="col">Plan</th>
+            <th scope="col">Status</th>
+            <th scope="col" class="text-end">Amount</th>
+            <th scope="col"><span class="sr-only">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-hover">
+            <td><input type="checkbox" class="checkbox checkbox-sm" id="ks-table-select-1" name="ks-table-select-1" aria-label="Select invoice 1042"></td>
+            <th scope="row">1042</th>
+            <td>Team, 12 seats</td>
+            <td><span class="badge badge-soft badge-success">Paid</span></td>
+            <td class="text-end tabular-nums">$240.00</td>
+            <td class="text-end"><button type="button" class="btn btn-ghost btn-xs">View</button></td>
+          </tr>
+          <tr class="row-hover bg-base-200">
+            <td><input type="checkbox" class="checkbox checkbox-sm" id="ks-table-select-2" name="ks-table-select-2" aria-label="Select invoice 1043" checked></td>
+            <th scope="row">1043</th>
+            <td>Team, 14 seats</td>
+            <td><span class="badge badge-soft badge-warning">Due soon</span></td>
+            <td class="text-end tabular-nums">$280.00</td>
+            <td class="text-end"><button type="button" class="btn btn-ghost btn-xs">View</button></td>
+          </tr>
+          <tr class="row-hover">
+            <td><input type="checkbox" class="checkbox checkbox-sm" id="ks-table-select-3" name="ks-table-select-3" aria-label="Select invoice 1044"></td>
+            <th scope="row">1044</th>
+            <td>Starter, 3 seats</td>
+            <td><span class="badge badge-soft badge-error">Overdue</span></td>
+            <td class="text-end tabular-nums">$45.00</td>
+            <td class="text-end"><button type="button" class="btn btn-ghost btn-xs">View</button></td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td></td>
+            <th scope="row" colspan="3">Total</th>
+            <td class="text-end tabular-nums">$565.00</td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid gap-6 lg:grid-cols-2">
+    <div>
+      <p class="ks-caption">Zebra</p>
+      <div class="overflow-x-auto">
+        <table class="table table-zebra">
+          <thead>
+            <tr><th scope="col">Member</th><th scope="col">Role</th><th scope="col">Last active</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Design lead</th><td>Admin</td><td>Today</td></tr>
+            <tr><th scope="row">Product manager</th><td>Editor</td><td>Yesterday</td></tr>
+            <tr><th scope="row">Billing admin</th><td>Owner</td><td>Monday</td></tr>
+            <tr><th scope="row">Support agent</th><td>Viewer</td><td>Last week</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <p class="ks-caption">Pinned header rows and pinned first column, scroll both ways</p>
+      <div class="h-48 max-w-md overflow-auto rounded-box border border-base-300">
+        <table class="table table-pin-rows table-pin-cols">
+          <thead>
+            <tr><th scope="col">Room</th><td role="columnheader">Monday</td><td role="columnheader">Tuesday</td><td role="columnheader">Wednesday</td><td role="columnheader">Thursday</td><td role="columnheader">Friday</td></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Main room</th><td>Planning</td><td>Open</td><td>Pricing review</td><td>Town hall</td><td>Open</td></tr>
+            <tr><th scope="row">Studio</th><td>Open</td><td>Design critique</td><td>Open</td><td>Recording</td><td>Retrospective</td></tr>
+            <tr><th scope="row">Booth 1</th><td>Sales calls</td><td>Sales calls</td><td>Open</td><td>Open</td><td>Interviews</td></tr>
+            <tr><th scope="row">Booth 2</th><td>Open</td><td>Support shift</td><td>Support shift</td><td>Open</td><td>Open</td></tr>
+            <tr><th scope="row">Lounge</th><td>Open</td><td>Open</td><td>Team lunch</td><td>Open</td><td>Demo day</td></tr>
+            <tr><th scope="row">Workshop</th><td>Onboarding</td><td>Open</td><td>Open</td><td>Training</td><td>Open</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <p class="ks-caption">Sizes: extra small, small, medium, large, extra large</p>
+    <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div class="overflow-x-auto">
+        <table class="table table-xs">
+          <thead><tr><th scope="col">Task</th><th scope="col">Owner</th><th scope="col">Due</th></tr></thead>
+          <tbody>
+            <tr><td>Release notes</td><td>Marketing</td><td>Thursday</td></tr>
+            <tr><td>Price update</td><td>Finance</td><td>Friday</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="table table-sm">
+          <thead><tr><th scope="col">Task</th><th scope="col">Owner</th><th scope="col">Due</th></tr></thead>
+          <tbody>
+            <tr><td>Release notes</td><td>Marketing</td><td>Thursday</td></tr>
+            <tr><td>Price update</td><td>Finance</td><td>Friday</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="table table-md">
+          <thead><tr><th scope="col">Task</th><th scope="col">Owner</th><th scope="col">Due</th></tr></thead>
+          <tbody>
+            <tr><td>Release notes</td><td>Marketing</td><td>Thursday</td></tr>
+            <tr><td>Price update</td><td>Finance</td><td>Friday</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="table table-lg">
+          <thead><tr><th scope="col">Task</th><th scope="col">Owner</th><th scope="col">Due</th></tr></thead>
+          <tbody>
+            <tr><td>Release notes</td><td>Marketing</td><td>Thursday</td></tr>
+            <tr><td>Price update</td><td>Finance</td><td>Friday</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="table table-xl">
+          <thead><tr><th scope="col">Task</th><th scope="col">Owner</th><th scope="col">Due</th></tr></thead>
+          <tbody>
+            <tr><td>Release notes</td><td>Marketing</td><td>Thursday</td></tr>
+            <tr><td>Price update</td><td>Finance</td><td>Friday</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

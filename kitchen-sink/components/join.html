@@ -1,0 +1,106 @@
+<div class="space-y-6">
+  <div>
+    <p class="ks-caption">Joined buttons</p>
+    <div class="flex flex-wrap items-center gap-6">
+      <div class="join">
+        <button type="button" class="btn join-item">Day</button>
+        <button type="button" class="btn join-item btn-active">Week</button>
+        <button type="button" class="btn join-item">Month</button>
+      </div>
+      <div class="join">
+        <button type="button" class="btn btn-primary join-item">Save</button>
+        <button type="button" class="btn btn-primary btn-outline join-item">Save and close</button>
+      </div>
+      <div class="join">
+        <button type="button" class="btn btn-sm join-item">Export</button>
+        <button type="button" class="btn btn-sm join-item" disabled>Archive</button>
+      </div>
+    </div>
+  </div>
+  <div>
+    <p class="ks-caption">Vertical, and responsive direction</p>
+    <div class="flex flex-wrap items-start gap-6">
+      <div class="join join-vertical">
+        <button type="button" class="btn join-item">Invoices</button>
+        <button type="button" class="btn join-item">Receipts</button>
+        <button type="button" class="btn join-item">Statements</button>
+      </div>
+      <div class="join join-vertical lg:join-horizontal">
+        <button type="button" class="btn join-item">Starter</button>
+        <button type="button" class="btn join-item">Team</button>
+        <button type="button" class="btn join-item">Business</button>
+      </div>
+    </div>
+  </div>
+  <div>
+    <p class="ks-caption">Mixed controls</p>
+    <div class="flex flex-wrap items-center gap-6">
+      <div class="join">
+        <input class="input join-item" type="search" name="ks-join-search" aria-label="Search tasks" placeholder="Search tasks">
+        <select class="select join-item w-36" name="ks-join-scope" aria-label="Search scope">
+          <option selected>All teams</option>
+          <option>Marketing</option>
+          <option>Design</option>
+        </select>
+        <button type="button" class="btn btn-primary join-item">Search</button>
+      </div>
+      <div class="join">
+        <input class="input join-item" type="email" name="ks-join-email" aria-label="Email address to invite" placeholder="teammate@company.example">
+        <button type="button" class="btn btn-neutral join-item">Invite</button>
+      </div>
+    </div>
+  </div>
+  <div>
+    <p class="ks-caption">Radio inputs as joined buttons</p>
+    <div class="join" role="radiogroup" aria-label="Billing cycle">
+      <input class="join-item btn" type="radio" name="ks-join-cycle" aria-label="Monthly" checked>
+      <input class="join-item btn" type="radio" name="ks-join-cycle" aria-label="Quarterly">
+      <input class="join-item btn" type="radio" name="ks-join-cycle" aria-label="Annual">
+    </div>
+  </div>
+  <div>
+    <p class="ks-caption">Pagination</p>
+    <div class="space-y-4">
+      <nav aria-label="Invoice pages">
+        <div class="join">
+          <a href="#" class="join-item btn" aria-label="Page 1">1</a>
+          <a href="#" class="join-item btn btn-active" aria-label="Page 2" aria-current="page">2</a>
+          <a href="#" class="join-item btn" aria-label="Page 3">3</a>
+          <span class="join-item btn btn-disabled" aria-hidden="true">...</span>
+          <a href="#" class="join-item btn" aria-label="Page 12">12</a>
+        </div>
+      </nav>
+      <nav aria-label="Task pages">
+        <div class="join">
+          <button type="button" class="join-item btn" aria-label="Previous page">Prev</button>
+          <span class="join-item btn" aria-current="page">Page 4 of 9</span>
+          <button type="button" class="join-item btn" aria-label="Next page">Next</button>
+        </div>
+      </nav>
+      <nav aria-label="Meeting pages" class="join grid max-w-xs grid-cols-2">
+        <button type="button" class="join-item btn btn-outline" disabled>Previous</button>
+        <button type="button" class="join-item btn btn-outline">Next</button>
+      </nav>
+    </div>
+  </div>
+  <div>
+    <p class="ks-caption">Pagination sizes</p>
+    <div class="flex flex-wrap items-center gap-6">
+      <div class="join" role="group" aria-label="Extra small pagination">
+        <button type="button" class="join-item btn btn-xs">1</button>
+        <button type="button" class="join-item btn btn-xs btn-active" aria-current="page">2</button>
+        <button type="button" class="join-item btn btn-xs">3</button>
+      </div>
+      <div class="join" role="group" aria-label="Small pagination">
+        <button type="button" class="join-item btn btn-sm">1</button>
+        <button type="button" class="join-item btn btn-sm btn-active" aria-current="page">2</button>
+        <button type="button" class="join-item btn btn-sm">3</button>
+      </div>
+      <div class="join" role="group" aria-label="Large pagination">
+        <button type="button" class="join-item btn btn-lg">1</button>
+        <button type="button" class="join-item btn btn-lg btn-active" aria-current="page">2</button>
+        <button type="button" class="join-item btn btn-lg">3</button>
+      </div>
+    </div>
+  </div>
+</div>

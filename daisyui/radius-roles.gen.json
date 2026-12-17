@@ -1,0 +1,63 @@
+{
+  "_generated": {
+    "source": "node_modules/daisyui@5.7.16/components",
+    "command": "npm run derive:radius-roles"
+  },
+  "daisyuiVersion": "5.7.16",
+  "tokens": {
+    "box": "--radius-box",
+    "field": "--radius-field",
+    "selector": "--radius-selector"
+  },
+  "classes": {
+    "alert": "box",
+    "aura": "box",
+    "badge": "selector",
+    "btn": "field",
+    "cally": "field",
+    "card": "box",
+    "chat-bubble": "field",
+    "checkbox": "selector",
+    "dock": "box",
+    "file-input": "field",
+    "file-input-ghost": "field",
+    "input": "field",
+    "kbd": "field",
+    "list": "box",
+    "megamenu-active": "field",
+    "menu": "field",
+    "menu-horizontal": "box",
+    "menu-lg": "field",
+    "menu-md": "field",
+    "menu-sm": "field",
+    "menu-xl": "field",
+    "menu-xs": "field",
+    "mockup-browser": "box",
+    "mockup-code": "box",
+    "mockup-window": "box",
+    "modal-box": "box",
+    "otp": "field",
+    "pika-single": "field",
+    "progress": "box",
+    "range": "selector",
+    "react-day-picker": "field",
+    "select": "field",
+    "skeleton": "box",
+    "stats": "box",
+    "status": "selector",
+    "table": "box",
+    "tabs-border": "field",
+    "tabs-box": "field",
+    "textarea": "field",
+    "timeline": "selector",
+    "timeline-box": "box",
+    "timeline-horizontal": "selector",
+    "timeline-vertical": "selector",
+    "toggle": "selector",
+    "tooltip": "field",
+    "vc": "field"
+  },
+  "unmappedTies": [
+    "megamenu"
+  ]
+}

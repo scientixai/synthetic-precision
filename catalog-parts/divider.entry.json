@@ -1,0 +1,82 @@
+{
+  "id": "urn:synthetic-precision:component:Divider",
+  "name": "Divider",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:divider",
+  "supportStatus": "pass-through",
+  "description": "Visual separator between content blocks, optionally labeled.",
+  "classes": [
+    "divider",
+    "divider-accent",
+    "divider-end",
+    "divider-error",
+    "divider-horizontal",
+    "divider-info",
+    "divider-neutral",
+    "divider-primary",
+    "divider-secondary",
+    "divider-start",
+    "divider-success",
+    "divider-vertical",
+    "divider-warning",
+    "l1",
+    "l2",
+    "l3",
+    "lg",
+    "md",
+    "sm",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "div",
+      "classes": [
+        "divider"
+      ],
+      "children": [
+        {
+          "slot": "label"
+        }
+      ]
+    },
+    "slots": {
+      "label": {
+        "description": "Optional label naming the boundary; omit for a plain rule.",
+        "required": false,
+        "permittedChildren": [
+          "text"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "decorative-default",
+        "description": "Unlabeled dividers are decorative and must not add noise for assistive technology; labeled dividers carry real text naming the section boundary."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "css-only"
+  },
+  "tokenMapping": [
+    "d.base-content",
+    "s.border-subtle"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/divider/dark.html"
+    ],
+    "light": [
+      "fixtures/divider/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/divider/",
+      "date": "2026-08-11"
+    }
+  ]
+}

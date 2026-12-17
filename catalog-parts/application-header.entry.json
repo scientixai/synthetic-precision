@@ -1,0 +1,209 @@
+{
+  "id": "urn:synthetic-precision:component:ApplicationHeader",
+  "name": "ApplicationHeader",
+  "version": 1,
+  "layer": "sp-overlay",
+  "source": [
+    "daisyui:navbar",
+    "daisyui:menu",
+    "daisyui:button"
+  ],
+  "supportStatus": "brand-governed",
+  "description": "Recipe: an application header with a product identity slot, primary navigation, and an actions region, composed from navbar, menu, and button.",
+  "classes": [
+    "badge",
+    "btn",
+    "btn-accent",
+    "btn-active",
+    "btn-block",
+    "btn-circle",
+    "btn-dash",
+    "btn-disabled",
+    "btn-error",
+    "btn-ghost",
+    "btn-info",
+    "btn-lg",
+    "btn-link",
+    "btn-md",
+    "btn-neutral",
+    "btn-outline",
+    "btn-primary",
+    "btn-secondary",
+    "btn-sm",
+    "btn-soft",
+    "btn-square",
+    "btn-success",
+    "btn-warning",
+    "btn-wide",
+    "btn-xl",
+    "btn-xs",
+    "disabled",
+    "dropdown",
+    "dropdown-content",
+    "filter",
+    "l1",
+    "l2",
+    "l3",
+    "lg",
+    "md",
+    "menu",
+    "menu-active",
+    "menu-disabled",
+    "menu-dropdown",
+    "menu-dropdown-show",
+    "menu-dropdown-toggle",
+    "menu-focus",
+    "menu-horizontal",
+    "menu-lg",
+    "menu-md",
+    "menu-paged",
+    "menu-sm",
+    "menu-title",
+    "menu-vertical",
+    "menu-xl",
+    "menu-xs",
+    "navbar",
+    "navbar-center",
+    "navbar-end",
+    "navbar-start",
+    "prose",
+    "sm",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "header",
+      "classes": [
+        "navbar"
+      ],
+      "children": [
+        {
+          "tag": "div",
+          "classes": [
+            "navbar-start"
+          ],
+          "children": [
+            {
+              "slot": "identity"
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "classes": [
+            "navbar-center"
+          ],
+          "children": [
+            {
+              "tag": "nav",
+              "attrs": {
+                "aria-label": "Primary"
+              },
+              "children": [
+                {
+                  "tag": "ul",
+                  "classes": [
+                    "menu",
+                    "menu-horizontal"
+                  ],
+                  "children": [
+                    {
+                      "slot": "nav-items"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "classes": [
+            "navbar-end"
+          ],
+          "children": [
+            {
+              "slot": "actions"
+            }
+          ]
+        }
+      ]
+    },
+    "slots": {
+      "identity": {
+        "description": "Product identity. Logo governance: the wordmark alone, never the mark and the wordmark adjacent.",
+        "required": true,
+        "permittedChildren": [
+          "text",
+          "img",
+          "svg",
+          "a"
+        ]
+      },
+      "nav-items": {
+        "description": "Primary navigation items as li elements with link children; the current page carries aria-current.",
+        "required": true,
+        "permittedChildren": [
+          "li"
+        ]
+      },
+      "actions": {
+        "description": "Header-level actions, at most one primary button.",
+        "required": false,
+        "permittedChildren": [
+          "button",
+          "a"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "banner-landmark",
+        "description": "The root element must be a header element (banner landmark) appearing once per page."
+      },
+      {
+        "rule": "nav-landmark",
+        "description": "Primary navigation must live in a nav element with an aria-label, and the current page's link must carry aria-current=\"page\"."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "native-html",
+    "wiring": "Consumer wires navigation hrefs, sets aria-current on the active item, and wires the action buttons."
+  },
+  "tokenMapping": [
+    "s.surface-raised",
+    "s.text-strong",
+    "s.text-body",
+    "s.border",
+    "s.accent"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/application-header/dark.html"
+    ],
+    "light": [
+      "fixtures/application-header/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/navbar/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "https://daisyui.com/components/menu/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "https://daisyui.com/components/button/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "reviewer: Gate 1 recipe approval (Bo Lora)",
+      "date": "2026-08-11"
+    }
+  ]
+}

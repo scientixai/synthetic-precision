@@ -1,0 +1,93 @@
+{
+  "id": "urn:synthetic-precision:component:Label",
+  "name": "Label",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:label",
+  "supportStatus": "pass-through",
+  "description": "Inline label affixed to an input or select, plus the floating-label wrapper. Upstream daisyUI label restyled entirely by theme variables.",
+  "classes": [
+    "floating-label",
+    "input",
+    "l1",
+    "l2",
+    "l3",
+    "label",
+    "lg",
+    "md",
+    "select",
+    "sm",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "label",
+      "classes": [
+        "input"
+      ],
+      "children": [
+        {
+          "tag": "span",
+          "classes": [
+            "label"
+          ],
+          "children": [
+            {
+              "slot": "text"
+            }
+          ]
+        },
+        {
+          "slot": "control"
+        }
+      ]
+    },
+    "slots": {
+      "text": {
+        "description": "The visible label text for the adjoining control.",
+        "required": true,
+        "permittedChildren": [
+          "text"
+        ]
+      },
+      "control": {
+        "description": "The labeled form control.",
+        "required": true,
+        "permittedChildren": [
+          "input",
+          "select",
+          "text"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "programmatic-association",
+        "description": "The label element must wrap its control or reference it with for/id so the accessible name is programmatic, not visual only."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "native-html"
+  },
+  "tokenMapping": [
+    "d.base-content",
+    "s.text-muted"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/label/dark.html"
+    ],
+    "light": [
+      "fixtures/label/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/label/",
+      "date": "2026-08-11"
+    }
+  ]
+}

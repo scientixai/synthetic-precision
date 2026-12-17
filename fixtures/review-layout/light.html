@@ -1,0 +1,30 @@
+<!-- Derived from catalog.json canonical examples (recipes, task 5.1). -->
+<!doctype html>
+<html lang="en" data-theme="default" data-mode="light">
+<head>
+<meta charset="utf-8">
+<title>ReviewLayout (light)</title>
+<link rel="stylesheet" href="../../dist/synthetic-precision.css">
+</head>
+<body style="background: var(--background); color: var(--text-primary); padding: 24px;">
+<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 16px; max-width: 720px;">
+  <section class="card card-border" aria-labelledby="subject-heading">
+    <div class="card-body">
+      <h2 class="card-title" id="subject-heading">Visit report, P-1042, Week 4</h2>
+      <p>Vital signs recorded, ECG completed, and the sample kit dispatched to the central lab on the same day.</p>
+      <div class="divider" style="margin: 8px 0;"></div>
+      <p style="color: var(--text-muted);">Submitted by the site coordinator on 2026-08-10.</p>
+    </div>
+  </section>
+  <aside class="card card-border" aria-label="Decision actions">
+    <div class="card-body">
+      <span class="badge badge-warning">Awaiting sign-off</span>
+      <div class="card-actions" style="flex-direction: column; align-items: stretch; margin-top: 8px;">
+        <button class="btn btn-primary">Approve</button>
+        <button class="btn btn-outline">Request changes</button>
+      </div>
+    </div>
+  </aside>
+</div>
+</body>
+</html>

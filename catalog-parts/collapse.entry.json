@@ -1,0 +1,116 @@
+{
+  "id": "urn:synthetic-precision:component:Collapse",
+  "name": "Collapse",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:collapse",
+  "supportStatus": "pass-through",
+  "description": "Disclosure region; the details/summary form carries native expand and collapse behavior.",
+  "classes": [
+    "collapse",
+    "collapse-arrow",
+    "collapse-close",
+    "collapse-content",
+    "collapse-open",
+    "collapse-plus",
+    "collapse-title",
+    "l1",
+    "l2",
+    "l3",
+    "lg",
+    "md",
+    "sm",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "details",
+      "classes": [
+        "collapse",
+        "collapse-arrow"
+      ],
+      "children": [
+        {
+          "tag": "summary",
+          "classes": [
+            "collapse-title"
+          ],
+          "children": [
+            {
+              "slot": "title"
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "classes": [
+            "collapse-content"
+          ],
+          "children": [
+            {
+              "slot": "content"
+            }
+          ]
+        }
+      ]
+    },
+    "slots": {
+      "title": {
+        "description": "The disclosure heading; doubles as the toggle's accessible name.",
+        "required": true,
+        "permittedChildren": [
+          "text",
+          "span"
+        ]
+      },
+      "content": {
+        "description": "The revealed content.",
+        "required": true,
+        "permittedChildren": [
+          "text",
+          "p",
+          "div"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "native-disclosure",
+        "description": "Prefer the details/summary form so expanded state and keyboard toggling are native; the checkbox and tabindex variants need manual state exposure."
+      },
+      {
+        "rule": "accessible-name",
+        "description": "The summary must contain real text naming what expands."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "native-html"
+  },
+  "tokenMapping": [
+    "d.base-100",
+    "d.base-content",
+    "--radius-box",
+    "s.ring"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/collapse/dark.html"
+    ],
+    "light": [
+      "fixtures/collapse/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/collapse/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "WAI-ARIA Disclosure Pattern",
+      "date": "2026-08-11"
+    }
+  ]
+}

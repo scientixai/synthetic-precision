@@ -1,0 +1,75 @@
+{
+  "id": "urn:synthetic-precision:component:Radialprogress",
+  "name": "Radialprogress",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:radialprogress",
+  "supportStatus": "pass-through",
+  "description": "Circular progress indicator drawn entirely in CSS from the --value custom property.",
+  "classes": [
+    "l1",
+    "l2",
+    "l3",
+    "lg",
+    "md",
+    "radial-progress",
+    "sm",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "div",
+      "classes": [
+        "radial-progress"
+      ],
+      "attrs": {
+        "role": "progressbar",
+        "aria-valuenow": "70",
+        "style": "--value:70;"
+      },
+      "children": [
+        {
+          "slot": "value-label"
+        }
+      ]
+    },
+    "slots": {
+      "value-label": {
+        "description": "Visible centered value text, normally the same percentage as --value.",
+        "required": true,
+        "permittedChildren": [
+          "text",
+          "span"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "role": "progressbar",
+    "obligations": [
+      {
+        "rule": "progressbar-semantics",
+        "description": "The element is a div, so role progressbar plus aria-valuenow (and aria-valuemin/max when not 0 to 100) are mandatory."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "css-only",
+    "wiring": "Consumer sets --value (0 to 100) inline or via script, optionally --size and --thickness, and keeps aria-valuenow in sync with --value."
+  },
+  "tokenMapping": [],
+  "examples": {
+    "dark": [
+      "fixtures/radialprogress/dark.html"
+    ],
+    "light": [
+      "fixtures/radialprogress/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/radial-progress/",
+      "date": "2026-08-11"
+    }
+  ]
+}

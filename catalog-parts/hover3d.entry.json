@@ -1,0 +1,70 @@
+{
+  "id": "urn:synthetic-precision:component:Hover3d",
+  "name": "Hover3d",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:hover3d",
+  "supportStatus": "restricted",
+  "restrictionReason": "Motion, orientation, performance, and reduced-motion risks require an explicit documented use case (Gate 1 table).",
+  "description": "Upstream 3D hover tilt effect. Discoverable but not endorsed by default.",
+  "classes": [
+    "hover-3d",
+    "l1",
+    "l2",
+    "l3"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "div",
+      "classes": [
+        "hover-3d"
+      ],
+      "children": [
+        {
+          "slot": "content"
+        }
+      ]
+    },
+    "slots": {
+      "content": {
+        "description": "The tilted surface; must remain fully readable with the effect disabled.",
+        "required": true,
+        "permittedChildren": [
+          "div",
+          "figure",
+          "img",
+          "text"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "reduced-motion",
+        "description": "The tilt must be disabled under prefers-reduced-motion; content must not depend on the effect."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "css-only"
+  },
+  "tokenMapping": [
+    "s.surface",
+    "s.border-subtle"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/hover3d/dark.html"
+    ],
+    "light": [
+      "fixtures/hover3d/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/hover-3d/",
+      "date": "2026-08-11"
+    }
+  ]
+}

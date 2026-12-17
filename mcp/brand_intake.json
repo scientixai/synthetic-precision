@@ -1,0 +1,43 @@
+{
+  "purpose": "Turn a brand source into a complete Synthetic Precision theme and a brand kit in the caller's project. Sources: a brand guidelines PDF, an agency deck, a live website, a screenshot or image, or a daisyUI theme. The reader of the source (a model or a person) records what the source says in a BrandBrief; the engine derives everything else deterministically, enforces contrast, and reports every value it had to change.",
+  "roles": {
+    "reader": "Reads the source and writes the brief. Records only what the source states. Cites where each value came from.",
+    "engine": "Derives both modes and every role, repairs contrast by moving lightness only, builds the stylesheet, the kitchen-sink page, and the design brief. Never invents a brand color and never redraws a logo.",
+    "person": "Owns the brand. Reviews the kitchen sink and the list of adjustments and gaps, and approves or corrects. A derived theme is a draft until a named person approves it."
+  },
+  "procedure": [
+    { "step": 1, "name": "Read the source", "do": "For a PDF or image: read every page that shows color, type, logo, spacing, or voice rules. For a website: call extract_css_signals with the URL (or pass the CSS you fetched) and compare its candidates against what the rendered site shows. Read signals.frameworks first: values labeled framework-default are the stock palette of a CSS framework the site ships, not brand colors, unless the site overrode them (framework-overridden). For a daisyUI theme: call import_daisyui_theme and skip to step 3." },
+    { "step": 2, "name": "Write the brief", "do": "Fill a BrandBrief (schema in this response). Take colors as exact values from the source: printed hex first, then RGB, then CMYK or Pantone converted and noted as converted. If the source gives separate values for dark surfaces, record them per mode. Record the typeface names as written. Record rules as short sentences with a citation such as \"S1 p.12\". Leave out anything the source does not say; do not guess." },
+    { "step": 3, "name": "Derive", "do": "Call derive_theme with the brief. Read report.adjustments and report.gaps. If an adjustment exists only because the brief misread the source, correct the brief and derive again." },
+    { "step": 4, "name": "Build the kit", "do": "Call build_brand_kit with the brief and the absolute path of the project. It writes sp/themes/<id>/ with design.md, theme.json, theme.css, the engine stylesheet, kitchen-sink.html, the brief, and the derivation report, copies the logo and font files the brief points at, and refreshes DESIGN.md at the project root." },
+    { "step": 5, "name": "Show the person", "do": "Open or publish kitchen-sink.html, then state the adjustments and gaps plainly. Ask for a decision on each adjustment and for any missing files (logos, licensed fonts). Do not describe the theme as approved." },
+    { "step": 6, "name": "Build with it", "do": "Read the theme's design.md before building anything in the brand. Use get_component for markup, list_page_blueprints for page structure, and inspect_page before calling any page done." }
+  ],
+  "extractionRules": [
+    "Exact values only. If a color is shown without a value, sample it and say it was sampled.",
+    "A brand with several brands is several briefs: one per brand, each with its own id. A product brand does not inherit from its corporate brand unless the source says so.",
+    "The id is the brand's name in kebab case. It never names a mode: light and dark are modes of every theme.",
+    "Logos are files. Point logo.files at the files the person supplied. If none were supplied, leave logo.files out and the kit will say so. Never trace, redraw, or regenerate a logo.",
+    "Fonts are files too. The engine makes no remote font request. Point typography.fontFiles at licensed .woff2 files if the person has them; otherwise name the typeface and the page falls back to the system stack until the files arrive.",
+    "Source documents are cited, not copied. Give each source an id, a title, and its kind; give a local path when the file is on disk so its hash is recorded. For a website, copy source.citation from extract_css_signals into sources: it carries retrievedAt and the contentSha256 of what was fetched.",
+    "Voice belongs in the brief when the source states it: tone words, words the brand never uses, and whether emoji are allowed."
+  ],
+  "briefSchemaPath": "brand-brief.schema.json",
+  "example": {
+    "briefVersion": 1,
+    "id": "example-biotech",
+    "name": "ExampleBiotech",
+    "sources": [{ "id": "S1", "title": "ExampleBiotech corporate brand guidelines, v4", "kind": "brand-guidelines-pdf", "path": "brand/guidelines-v4.pdf" }],
+    "colors": {
+      "primary": "#1f3fbf",
+      "secondary": "#0f8f8f",
+      "background": { "light": "#ffffff" },
+      "palette": { "royal-blue": "#1f3fbf", "lagoon": "#0f8f8f" }
+    },
+    "typography": { "sans": "Inter", "headingWeight": 700 },
+    "shape": { "radius": "rounded", "elevation": "shadow" },
+    "logo": { "files": [{ "path": "brand/logo.svg", "variant": "light" }, { "path": "brand/logo-inverse.svg", "variant": "dark" }] },
+    "voice": { "tone": ["plain", "precise"], "bannedWords": ["world-class"], "emoji": "forbidden" },
+    "rules": [{ "text": "Royal blue is the only color used for primary actions.", "source": "S1 p.12" }]
+  }
+}

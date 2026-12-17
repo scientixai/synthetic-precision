@@ -1,0 +1,158 @@
+{
+  "id": "urn:synthetic-precision:component:Calendar",
+  "name": "Calendar",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:calendar",
+  "supportStatus": "pass-through",
+  "description": "Calendar styling layer. daisyUI styles third-party calendar libraries (Cally, Pikaday, React Day Picker) and ships no calendar behavior of its own.",
+  "classes": [
+    "cally",
+    "has-event",
+    "is-bound",
+    "is-disabled",
+    "is-endrange",
+    "is-hidden",
+    "is-inrange",
+    "is-outside-current-month",
+    "is-selected",
+    "is-selection-disabled",
+    "is-startrange",
+    "is-today",
+    "l1",
+    "l2",
+    "l3",
+    "pick-whole-week",
+    "pika-button",
+    "pika-label",
+    "pika-lendar",
+    "pika-next",
+    "pika-prev",
+    "pika-row",
+    "pika-select",
+    "pika-single",
+    "pika-table",
+    "pika-title",
+    "pika-week",
+    "rdp-button_next",
+    "rdp-button_previous",
+    "rdp-caption_label",
+    "rdp-chevron",
+    "rdp-day",
+    "rdp-day_button",
+    "rdp-disabled",
+    "rdp-dropdown",
+    "rdp-dropdown_root",
+    "rdp-dropdowns",
+    "rdp-focusable",
+    "rdp-footer",
+    "rdp-hidden",
+    "rdp-month_caption",
+    "rdp-month_grid",
+    "rdp-months",
+    "rdp-nav",
+    "rdp-outside",
+    "rdp-range_end",
+    "rdp-range_middle",
+    "rdp-range_start",
+    "rdp-selected",
+    "rdp-today",
+    "rdp-week_number",
+    "rdp-weekday",
+    "react-day-picker",
+    "vc",
+    "vc-arrow",
+    "vc-date",
+    "vc-date-range-tooltip",
+    "vc-date__btn",
+    "vc-date__popup",
+    "vc-header__content",
+    "vc-month",
+    "vc-months__month",
+    "vc-time",
+    "vc-time__hour",
+    "vc-time__keeping",
+    "vc-time__minute",
+    "vc-time__range",
+    "vc-week-number",
+    "vc-week-numbers__title",
+    "vc-week__day",
+    "vc-year",
+    "vc-years__year"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "calendar-date",
+      "classes": [
+        "cally"
+      ],
+      "children": [
+        {
+          "slot": "navigation"
+        },
+        {
+          "slot": "month"
+        }
+      ]
+    },
+    "slots": {
+      "navigation": {
+        "description": "Optional previous and next controls the wired library exposes.",
+        "required": false,
+        "permittedChildren": [
+          "svg",
+          "button"
+        ]
+      },
+      "month": {
+        "description": "The library-rendered month grid (calendar-month for Cally; library markup for Pikaday or React Day Picker).",
+        "required": true,
+        "permittedChildren": [
+          "calendar-month",
+          "table",
+          "div"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "accessible-name",
+        "description": "The calendar region needs an accessible name stating its purpose, for example the visit window it selects."
+      },
+      {
+        "rule": "library-owned-semantics",
+        "description": "Grid semantics, keyboard interaction, and date labeling come from the wired library and must be verified per library, not assumed from daisyUI."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "app-js",
+    "wiring": "daisyUI provides classes only; the consumer wires a third-party calendar library (Cally web component, Pikaday, or React Day Picker) that owns all behavior and keyboard interaction."
+  },
+  "tokenMapping": [
+    "d.base-100",
+    "d.base-content",
+    "d.primary",
+    "d.primary-content"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/calendar/dark.html"
+    ],
+    "light": [
+      "fixtures/calendar/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/calendar/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "WAI-ARIA Grid and Date Picker Dialog Patterns (via the wired library)",
+      "date": "2026-08-11"
+    }
+  ]
+}

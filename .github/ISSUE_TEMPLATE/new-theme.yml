@@ -1,0 +1,46 @@
+name: New theme or brand
+description: Propose or share a theme for Synthetic Precision.
+labels: ["theme"]
+body:
+  - type: input
+    id: theme
+    attributes:
+      label: Theme name and id
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Brand source
+      options:
+        - Brand guidelines (PDF or deck)
+        - Image or screenshot
+        - Website
+        - daisyUI theme
+        - Written by hand
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Describe the theme, or link the manifest or brand kit if you can share it.
+    validations:
+      required: true
+  - type: dropdown
+    id: visibility
+    attributes:
+      label: Should the theme be public?
+      options:
+        - Yes, it can be public
+        - No, it is private to my project
+    validations:
+      required: true
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Rights
+      options:
+        - label: I have the right to share this brand source and any logo or font files included with it.
+          required: true

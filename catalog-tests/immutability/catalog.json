@@ -1,0 +1,9 @@
+{
+  "catalogVersion": 2,
+  "daisyuiVersion": "5.7.16",
+  "components": {
+    "btn": {
+      "markup": "<button class=\"btn\">Submit</button>"
+    }
+  }
+}

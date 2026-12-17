@@ -1,0 +1,92 @@
+{
+  "id": "urn:synthetic-precision:component:Mask",
+  "name": "Mask",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:mask",
+  "supportStatus": "brand-governed",
+  "description": "Shape-clips media or surfaces via CSS mask images. Governed dimension: shape treatment is a legitimate customer-brand dimension; the selected theme's laws pick the permitted shapes (Gate 1 table).",
+  "classes": [
+    "l1",
+    "l2",
+    "l3",
+    "mask",
+    "mask-circle",
+    "mask-decagon",
+    "mask-diamond",
+    "mask-half-1",
+    "mask-half-2",
+    "mask-heart",
+    "mask-hexagon",
+    "mask-hexagon-2",
+    "mask-pentagon",
+    "mask-squircle",
+    "mask-star",
+    "mask-star-2",
+    "mask-triangle",
+    "mask-triangle-2",
+    "mask-triangle-3",
+    "mask-triangle-4",
+    "org",
+    "w3"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "div",
+      "classes": [
+        "mask",
+        "mask-squircle"
+      ],
+      "children": [
+        {
+          "slot": "content"
+        }
+      ]
+    },
+    "slots": {
+      "content": {
+        "description": "The masked media or surface; meaningful imagery must carry its own alt text.",
+        "required": true,
+        "permittedChildren": [
+          "img",
+          "div",
+          "span"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "content-integrity",
+        "description": "Masking must never clip away information the user needs; the unmasked content must stand on its own."
+      },
+      {
+        "rule": "alt-text",
+        "description": "Masked images that convey meaning require alt text; purely decorative masked surfaces use empty alt or aria-hidden."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "css-only"
+  },
+  "tokenMapping": [],
+  "examples": {
+    "dark": [
+      "fixtures/mask/dark.html"
+    ],
+    "light": [
+      "fixtures/mask/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/mask/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "reviewer: Gate 1 brand-governed table (Bo Lora)",
+      "date": "2026-08-11"
+    }
+  ]
+}

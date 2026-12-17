@@ -1,0 +1,21 @@
+/* ============================================================
+   Synthetic Precision engine-only build entry.
+
+   Build:  npm run build:engine  ->  dist/synthetic-precision-engine.css
+   Tailwind v4 + daisyUI v5 components with NO theme. A theme
+   derived by brand intake supplies every variable through its
+   own standalone stylesheet (lib/theme_css.mjs), so a customer
+   project links two files and needs no build of its own:
+
+     <link rel="stylesheet" href="synthetic-precision-engine.css">
+     <link rel="stylesheet" href="theme.css">
+     <html data-theme="<id>" data-mode="dark|light|system">
+
+   Nothing in this file or its output names a customer.
+   ============================================================ */
+
+@import "tailwindcss";
+
+@plugin "daisyui" { themes: false; }
+
+@import "./engine-base.css";

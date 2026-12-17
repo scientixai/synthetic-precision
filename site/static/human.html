@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en" data-theme="synthetic-precision" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synthetic Precision</title>
+<link rel="icon" href="assets/brand/synthetic-precision/mark-dark.svg">
+<link rel="stylesheet" href="dist/synthetic-precision.css">
+<style>
+  body { background-color: var(--color-base-100); color: var(--color-base-content); font-family: var(--font-sans); }
+  .hp-wrap { max-width: 1120px; margin-inline: auto; padding-inline: 20px; }
+  .hp-display { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em; color: var(--text-strong, var(--color-base-content)); }
+  .hp-h1 { font-size: 52px; line-height: 1.08; }
+  .hp-h2 { font-size: 30px; line-height: 1.2; }
+  .hp-h3 { font-family: var(--font-display); font-weight: 700; font-size: 19px; line-height: 1.3; }
+  .hp-eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-primary); }
+  .hp-lead { font-size: 19px; line-height: 1.55; max-width: 58ch; }
+  .hp-muted { color: var(--text-muted, color-mix(in oklab, var(--color-base-content) 70%, transparent)); }
+  .hp-mono { font-family: var(--font-mono); }
+  .hp-section { padding-block: 56px; border-top: 1px solid var(--color-base-300); }
+  .hp-hero { display: grid; gap: 40px; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; padding-block: 72px; }
+  .hp-action { border: 1px solid var(--color-base-300); border-left: 3px solid var(--color-primary); padding: 28px; }
+  .hp-copy-row { display: flex; gap: 8px; align-items: stretch; margin-top: 12px; }
+  .hp-url { flex: 1; display: flex; align-items: center; background: var(--color-base-200); border: 1px solid var(--color-base-300); font-family: var(--font-mono); font-size: 17px; padding: 12px 16px; overflow-wrap: anywhere; min-width: 0; }
+  .hp-steps { display: grid; gap: 16px; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 32px; }
+  .hp-step { border-top: 2px solid var(--color-primary); padding-top: 14px; }
+  .hp-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .hp-fact { border: 1px solid var(--color-base-300); padding: 16px; }
+  .hp-agents-link { font-family: var(--font-mono); font-size: 11.5px; line-height: 1; padding: 6px 9px; border: 1px solid var(--color-base-300); color: var(--color-base-content); text-decoration: none; white-space: nowrap; }
+  .hp-agents-link:hover, .hp-agents-link:focus-visible { border-color: var(--color-primary); color: var(--color-primary); outline: none; }
+  .hp-foot-note { font-size: 13px; }
+  @media (max-width: 1023px) {
+    .hp-hero { grid-template-columns: minmax(0, 1fr); padding-block: 40px; gap: 28px; }
+    .hp-h1 { font-size: 36px; }
+    .hp-h2 { font-size: 25px; }
+    .hp-steps { grid-template-columns: minmax(0, 1fr); }
+    .hp-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hp-section { padding-block: 40px; }
+  }
+  @media (max-width: 480px) { .hp-url { font-size: 13px; padding-inline: 10px; } }
+  /* standard buttons and standard input fields share one height: 34px desktop, 44px below 640px. */
+  :root { --sp-control-h: 34px; }
+  .btn:not(.btn-sm):not(.btn-xs):not(.btn-lg):not(.btn-xl) { height: var(--sp-control-h); min-height: var(--sp-control-h); }
+  .hp-url { height: var(--sp-control-h); box-sizing: border-box; padding-block: 0; }
+  @media (max-width: 639px) { :root { --sp-control-h: 44px; } }
+  /* a highlighted card (accent edge) carries no corner brackets. The accent side has square corners. */
+  .hp-action { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+  /* Theme cards: interactive, subtle hover highlight, no movement, no corner brackets. */
+  .hp-choice { display: block; width: 100%; text-align: left; border: 1px solid var(--color-base-300); background: var(--color-base-200); padding: 24px; cursor: pointer; color: inherit; font: inherit; transition: background-color 150ms ease-out, border-color 150ms ease-out; }
+  .hp-choice:hover { background: color-mix(in oklab, var(--color-base-200), var(--color-base-content) 6%); border-color: color-mix(in oklab, var(--color-base-300), var(--color-base-content) 25%); }
+  .hp-choice:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+  .hp-choice[aria-expanded="true"], .hp-choice.is-active { border-color: var(--color-primary); }
+  .hp-choice-cta { display: inline-block; margin-top: 14px; font-family: var(--font-mono); font-size: 13px; color: var(--color-primary); }
+  .hp-prompt { margin-top: 16px; border: 1px solid var(--color-base-300); border-left: 3px solid var(--color-primary); padding: 20px 24px; }
+  .hp-prompt-text { margin: 0; font-family: var(--font-mono); font-size: 14px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--color-base-200); border: 1px solid var(--color-base-300); padding: 12px 14px; min-width: 0; }
+  .hp-prompt-row { display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; }
+  .hp-prompt-row .hp-prompt-text { flex: 1; }
+  .hp-ks { margin-top: 32px; }
+  .hp-ks-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .hp-themes { display: flex; flex-wrap: wrap; gap: 6px; }
+  .hp-theme-btn { font-family: var(--font-mono); font-size: 13px; height: var(--sp-control-h); padding: 0 12px; border: 1px solid var(--color-base-300); background: transparent; color: var(--color-base-content); cursor: pointer; }
+  .hp-theme-btn:hover { border-color: var(--color-primary); }
+  .hp-theme-btn[aria-pressed="true"] { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-primary-content); }
+  .hp-theme-btn:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+  .hp-frame { border: 1px solid var(--color-base-300); background: var(--color-base-200); }
+  .hp-frame iframe { display: block; width: 100%; height: 80vh; max-height: 1000px; min-height: 420px; border: 0; }
+  .hp-ks-note { font-size: 13px; margin-top: 8px; }
+  @media (max-width: 639px) { .hp-prompt-row { flex-wrap: wrap; } .hp-prompt-row .hp-prompt-text { flex: 1 1 100%; } }
+  @media (max-width: 639px) {
+    header .navbar { flex-wrap: wrap; row-gap: 10px; }
+    header .navbar-start, header .navbar-end { width: 100%; }
+    header .navbar-start img { height: 28px; width: auto; }
+    header .navbar-end .btn { height: var(--sp-control-h); }
+    header .hp-agents-link { display: inline-flex; align-items: center; height: var(--sp-control-h); }
+  }
+  header .navbar-end .btn { height: var(--sp-control-h); min-height: 0; }
+  header .hp-agents-link { display: inline-flex; align-items: center; height: var(--sp-control-h); }
+  .hp-brand-grid { display: grid; gap: 24px; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; }
+  .hp-brand-prompt { margin-top: 0; }
+  @media (max-width: 1023px) { .hp-brand-grid { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+
+<header class="border-b border-base-300">
+  <nav class="navbar hp-wrap" aria-label="Main">
+    <div class="navbar-start">
+      <a href="human.html" class="flex items-center" aria-label="Synthetic Precision home">
+        <img src="assets/brand/synthetic-precision/lockup-dark.svg" alt="Synthetic Precision" width="170" height="40" class="lp-logo-dark h-8 w-auto">
+        <img src="assets/brand/synthetic-precision/lockup-light.svg" alt="Synthetic Precision" width="170" height="40" class="lp-logo-light h-8 w-auto hidden">
+      </a>
+    </div>
+    <div class="navbar-end gap-3">
+      <div class="join" role="group" aria-label="Color mode">
+        <button type="button" class="btn btn-sm join-item" data-mode-btn="dark" aria-pressed="true">Dark</button>
+        <button type="button" class="btn btn-sm join-item" data-mode-btn="light" aria-pressed="false">Light</button>
+      </div>
+      <a class="hp-agents-link" href="index.html">Agents, click here</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hp-wrap hp-hero" aria-labelledby="hero-title">
+    <div>
+      <p class="hp-eyebrow">For brand managers</p>
+      <h1 id="hero-title" class="hp-display hp-h1 mt-3">Your brand, on every interface your agents build.</h1>
+      <p class="hp-lead mt-5">Define your brand once, in a form machines can read. Every interface your AI agents build stays on brand, and each one comes with a record of the rule behind each choice. You own the brand and approve the result.</p>
+    </div>
+    <div class="hp-action">
+      <h2 class="hp-h3">Give your agent this URL</h2>
+      <div class="hp-copy-row">
+        <code class="hp-url">syntheticprecision.design</code>
+        <button type="button" class="btn btn-primary" data-copy="syntheticprecision.design">Copy</button>
+      </div>
+      <p class="mt-3 text-sm hp-muted">Your agent reads the site, installs Synthetic Precision, and builds on your brand. You review and approve.</p>
+    </div>
+  </section>
+
+  <section class="hp-section" aria-labelledby="how-title">
+    <div class="hp-wrap">
+      <p class="hp-eyebrow">How it works</p>
+      <h2 id="how-title" class="hp-display hp-h2 mt-2">From your brand to approved work</h2>
+      <div class="hp-steps">
+        <div class="hp-step"><p class="hp-mono text-primary">01</p><h3 class="hp-h3 mt-1">Share your brand</h3><p class="mt-2 hp-muted">Give your agent your brand guidelines, logo, or website. It turns them into one brand definition.</p></div>
+        <div class="hp-step"><p class="hp-mono text-primary">02</p><h3 class="hp-h3 mt-1">Point it at the URL</h3><p class="mt-2 hp-muted">Tell your agent to start at syntheticprecision.design. It learns how to build and check on your brand.</p></div>
+        <div class="hp-step"><p class="hp-mono text-primary">03</p><h3 class="hp-h3 mt-1">Your agent builds and checks</h3><p class="mt-2 hp-muted">It builds with daisyUI components and checks its work against your brand rules.</p></div>
+        <div class="hp-step"><p class="hp-mono text-primary">04</p><h3 class="hp-h3 mt-1">You approve</h3><p class="mt-2 hp-muted">You review the result in light and dark, with a record of the rule behind each choice.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hp-section" id="brand-skill" aria-labelledby="brand-skill-title">
+    <div class="hp-wrap">
+      <p class="hp-eyebrow">Brand skill</p>
+      <h2 id="brand-skill-title" class="hp-display hp-h2 mt-2">Hand your agent your brand, and get it back as a theme</h2>
+      <div class="hp-brand-grid mt-6">
+        <div>
+          <p class="hp-muted">Give your agent your brand guidelines PDF, agency deck, screenshot, or website, or a daisyUI theme. Your agent follows the brand-intake skill and records exactly what your source says, without choosing any brand color itself.</p>
+          <p class="hp-muted mt-3">Synthetic Precision then builds light and dark modes and fixes contrast where a color would be hard to read. You get a page that shows every component in your brand, plus a list of anything it adjusted or could not find in your source, for you to approve. The theme stays a draft until you approve it.</p>
+          <p class="hp-muted mt-3">Have a second or third brand, such as a product brand beside your company brand? The same skill builds each one in the same project.</p>
+          <p class="mt-4"><a class="link" href="index.html#brand_skill">Details for your agent</a></p>
+        </div>
+        <div class="hp-prompt hp-brand-prompt">
+          <p class="hp-h3">Paste this into your agent</p>
+          <div class="hp-prompt-row">
+            <p class="hp-prompt-text">Go to syntheticprecision.design and use the brand-intake skill to create a Synthetic Precision theme from my brand. Here are my brand guidelines PDF, deck, screenshot, website, or daisyUI theme: [add them here]</p>
+            <button type="button" class="btn btn-outline" data-copy="Go to syntheticprecision.design and use the brand-intake skill to create a Synthetic Precision theme from my brand. Here are my brand guidelines PDF, deck, screenshot, website, or daisyUI theme: [add them here]">Copy</button>
+          </div>
+          <p class="text-sm hp-muted mt-3">Replace the last part with your own brand source. It is the same prompt as the Your brand card below.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hp-section" id="themes" aria-labelledby="themes-title">
+    <div class="hp-wrap">
+      <p class="hp-eyebrow">Themes</p>
+      <h2 id="themes-title" class="hp-display hp-h2 mt-2">Start with your brand, or with a neutral one</h2>
+      <div class="grid gap-4 md:grid-cols-2 mt-8">
+        <button type="button" class="hp-choice" id="brand-card" aria-expanded="false" aria-controls="brand-prompt">
+          <span class="hp-h3" style="display:block">Your brand</span>
+          <span style="display:block;margin-top:6px" class="hp-muted">Your agent creates a theme from your brand guidelines, logo, or website, checked for readable contrast in light and dark.</span>
+          <span class="hp-choice-cta">Get the prompt for your agent</span>
+        </button>
+        <button type="button" class="hp-choice" id="default-card" aria-controls="ks-frame">
+          <span class="hp-h3" style="display:block">Neutral default</span>
+          <span style="display:block;margin-top:6px" class="hp-muted">No brand yet? Start with the neutral default theme, with light and dark modes, and add your brand later.</span>
+          <span class="hp-choice-cta">See it in the kitchen sink below</span>
+        </button>
+      </div>
+
+      <div class="hp-prompt" id="brand-prompt" hidden>
+        <p class="hp-h3">Paste this into your agent</p>
+        <div class="hp-prompt-row">
+          <p class="hp-prompt-text" id="brand-prompt-text">Go to syntheticprecision.design and use the brand-intake skill to create a Synthetic Precision theme from my brand. Here are my brand guidelines PDF, deck, screenshot, website, or daisyUI theme: [add them here]</p>
+          <button type="button" class="btn btn-outline" data-copy="Go to syntheticprecision.design and use the brand-intake skill to create a Synthetic Precision theme from my brand. Here are my brand guidelines PDF, deck, screenshot, website, or daisyUI theme: [add them here]">Copy</button>
+        </div>
+        <p class="text-sm hp-muted mt-3">Replace the last part with your guidelines PDF, deck, screenshot, website address, or daisyUI theme. Your agent reads syntheticprecision.design, follows the brand-intake skill, builds the theme, and shows you every component in it. <a class="link" href="index.html#brand_skill">How the brand-intake skill works</a>.</p>
+      </div>
+
+      <div class="hp-ks" id="kitchen-sink">
+        <div class="hp-ks-bar">
+          <div>
+            <p class="hp-h3">Every component, in each theme</p>
+            <p class="text-sm hp-muted">Scroll through the kitchen sink, or pick a theme to see the same page in it.</p>
+          </div>
+          <a class="btn btn-outline" id="ks-open" href="kitchen-sink/default/kitchen-sink.html?mode=dark" target="_blank" rel="noopener">Open in a new window</a>
+        </div>
+        <div class="hp-themes" role="group" aria-label="Kitchen sink theme">
+          <button type="button" class="hp-theme-btn" data-ks-theme="default" aria-pressed="true">default</button>
+          <button type="button" class="hp-theme-btn" data-ks-theme="synthetic-precision" aria-pressed="false">synthetic-precision</button>
+          <button type="button" class="hp-theme-btn" data-ks-theme="cupcake" aria-pressed="false">cupcake</button>
+          <button type="button" class="hp-theme-btn" data-ks-theme="synthwave" aria-pressed="false">synthwave</button>
+          <button type="button" class="hp-theme-btn" data-ks-theme="retro" aria-pressed="false">retro</button>
+          <button type="button" class="hp-theme-btn" data-ks-theme="dracula" aria-pressed="false">dracula</button>
+          <button type="button" class="hp-theme-btn" data-ks-theme="nord" aria-pressed="false">nord</button>
+          <button type="button" class="hp-theme-btn" data-ks-theme="night" aria-pressed="false">night</button>
+          <button type="button" class="hp-theme-btn" data-ks-theme="caramellatte" aria-pressed="false">caramellatte</button>
+          <button type="button" class="hp-theme-btn" data-ks-theme="coffee" aria-pressed="false">coffee</button>
+        </div>
+        <div class="hp-frame mt-3">
+          <iframe id="ks-frame" src="kitchen-sink/default/kitchen-sink.html?mode=dark" title="Kitchen sink, default theme" loading="lazy"></iframe>
+        </div>
+        <p class="hp-ks-note hp-muted">cupcake, synthwave, retro, dracula, nord, night, caramellatte and coffee are stock daisyUI themes, brought in through Synthetic Precision brand intake. Intake adjusts a few colors to meet the contrast rules and fills in the mode a stock theme does not define, so every theme works in light and dark.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="hp-section" id="contribute" aria-labelledby="contribute-title">
+    <div class="hp-wrap grid gap-8 lg:grid-cols-2">
+      <div>
+        <p class="hp-eyebrow">Contribute</p>
+        <h2 id="contribute-title" class="hp-display hp-h2 mt-2">Help improve Synthetic Precision</h2>
+        <p class="mt-4 hp-muted">Synthetic Precision is open source under Apache-2.0. Report a problem, suggest a feature, or send a change. Your agent can do this for you.</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a class="btn btn-outline" href="https://github.com/scientixai/synthetic-precision/issues">Open an issue</a>
+          <a class="btn btn-outline" href="https://github.com/scientixai/synthetic-precision/blob/main/CONTRIBUTING.md">Read the contributing guide</a>
+        </div>
+      </div>
+      <div>
+        <ul class="grid gap-3">
+          <li class="flex gap-3"><span class="hp-mono text-primary">01</span><span>Open a GitHub issue and pick the template that fits: bug, feature, new theme, or docs.</span></li>
+          <li class="flex gap-3"><span class="hp-mono text-primary">02</span><span>Send changes as a pull request. Sign off every commit with <span class="hp-mono">git commit -s</span>.</span></li>
+          <li class="flex gap-3"><span class="hp-mono text-primary">03</span><span>Docs live in the repository as Markdown, so a pull request carries code and docs together.</span></li>
+          <li class="flex gap-3"><span class="hp-mono text-primary">04</span><span>Report security or conduct concerns privately to <a class="link" href="mailto:hello@syntheticprecision.design">hello@syntheticprecision.design</a>.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="hp-section" aria-label="Facts">
+    <div class="hp-wrap hp-facts">
+      <div class="hp-fact"><p class="hp-eyebrow">Version</p><p class="mt-1">1.0.0</p></div>
+      <div class="hp-fact"><p class="hp-eyebrow">License</p><p class="mt-1">Apache-2.0</p></div>
+      <div class="hp-fact"><p class="hp-eyebrow">Works with</p><p class="mt-1">Any AI agent</p><p class="mt-1 text-sm hp-muted">Works with any framework daisyUI supports: React, Svelte, Vue, Angular, Next.js and more. <a class="link" href="index.html#frameworks">See the framework guides</a>.</p></div>
+      <div class="hp-fact"><p class="hp-eyebrow">Made by</p><p class="mt-1">Scientix.ai Inc.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer sm:footer-horizontal bg-base-200 text-base-content border-t border-base-300 p-10">
+  <aside>
+    <img src="assets/brand/synthetic-precision/mark-dark.svg" alt="" width="32" height="32" class="lp-logo-dark">
+    <img src="assets/brand/synthetic-precision/mark-light.svg" alt="" width="32" height="32" class="lp-logo-light hidden">
+    <p class="font-semibold">Synthetic Precision</p>
+    <p class="hp-foot-note">A Scientix.ai Inc. product. Licensed under Apache-2.0.</p>
+  </aside>
+  <nav aria-label="Project">
+    <h6 class="footer-title">Project</h6>
+    <a class="link link-hover" href="#themes">Themes</a>
+    <a class="link link-hover" href="#contribute">Contribute</a>
+    <a class="link link-hover" href="https://github.com/scientixai/synthetic-precision">GitHub</a>
+    <a class="link link-hover" href="mailto:hello@syntheticprecision.design">hello@syntheticprecision.design</a>
+  </nav>
+</footer>
+
+<script>
+  const root = document.documentElement;
+  function setMode(m) {
+    root.setAttribute('data-mode', m);
+    document.querySelectorAll('[data-mode-btn]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.modeBtn === m)));
+    document.querySelectorAll('.lp-logo-dark').forEach(i => i.classList.toggle('hidden', m === 'light'));
+    document.querySelectorAll('.lp-logo-light').forEach(i => i.classList.toggle('hidden', m !== 'light'));
+  }
+  document.querySelectorAll('[data-mode-btn]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.modeBtn)));
+  document.querySelectorAll('[data-mode-btn]').forEach(b => b.addEventListener('click', () => { if (typeof syncKs === 'function') { frameChoice = null; syncKs(); } }));
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500); } catch (e) {}
+  }));
+  const q = new URLSearchParams(location.search).get('mode');
+  if (q === 'light' || q === 'dark') setMode(q);
+  if (typeof syncKs === 'function') syncKs();
+</script>
+
+<script>
+  let ksTheme = 'default';
+  const frame = document.getElementById('ks-frame');
+  const openLink = document.getElementById('ks-open');
+  function pageMode() {
+    return root.getAttribute('data-mode') === 'light' ? 'light' : 'dark';
+  }
+  let frameChoice = null; // mode picked inside the frame; null means follow the page
+  function frameMode() {
+    try {
+      const m = frame.contentDocument && frame.contentDocument.documentElement.getAttribute('data-mode');
+      if (m === 'light' || m === 'dark' || m === 'system') return m;
+    } catch (e) {}
+    return null;
+  }
+  function ksMode() {
+    return frameChoice || pageMode();
+  }
+  frame.addEventListener('load', () => {
+    try {
+      frame.contentDocument.querySelectorAll('[data-ks-mode]').forEach(btn => btn.addEventListener('click', () => {
+        frameChoice = btn.getAttribute('data-ks-mode');
+        updateOpenLink();
+      }));
+    } catch (e) {}
+    updateOpenLink();
+  });
+  function updateOpenLink() {
+    openLink.href = 'kitchen-sink/' + ksTheme + '/kitchen-sink.html?mode=' + (frameMode() || ksMode());
+  }
+  function syncKs() {
+    const url = 'kitchen-sink/' + ksTheme + '/kitchen-sink.html?mode=' + ksMode();
+    if (frame.getAttribute('src') !== url) frame.src = url;
+    frame.title = 'Kitchen sink, ' + ksTheme + ' theme, ' + ksMode() + ' mode';
+    openLink.href = url;
+  }
+  function setKsTheme(t) {
+    const current = frameMode();
+    if (current) frameChoice = current;
+    ksTheme = t;
+    syncKs();
+    document.querySelectorAll('[data-ks-theme]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ksTheme === t)));
+  }
+  document.querySelectorAll('[data-ks-theme]').forEach(b => b.addEventListener('click', () => setKsTheme(b.dataset.ksTheme)));
+  const brandCard = document.getElementById('brand-card');
+  const brandPrompt = document.getElementById('brand-prompt');
+  brandCard.addEventListener('click', () => {
+    const open = brandCard.getAttribute('aria-expanded') === 'true';
+    brandCard.setAttribute('aria-expanded', String(!open));
+    brandPrompt.hidden = open;
+  });
+  syncKs();
+  document.getElementById('default-card').addEventListener('click', () => {
+    setKsTheme('default');
+    document.getElementById('kitchen-sink').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+</script>
+</body>
+</html>

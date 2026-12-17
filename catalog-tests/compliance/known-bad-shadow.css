@@ -1,0 +1,7 @@
+/* Non-vacuity fixture (Scope_Matrix, lint:compliance row): the exact
+   Known_Bad_Shadow string (requirements.md). Test corpus: excluded from the
+   default sweep; scripts/test_lint_compliance.mjs passes it explicitly and
+   the linter MUST flag it (Req 8.3 regression case). */
+.card {
+  box-shadow: 0 4px 8px #000;
+}

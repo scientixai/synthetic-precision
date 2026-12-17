@@ -1,0 +1,135 @@
+<div class="space-y-6">
+  <div class="space-y-2">
+    <p class="ks-caption">Base, with an active item and a disabled item</p>
+    <div class="ks-stage">
+      <p class="p-4 text-base-content/70">The dock pins to the bottom edge of its stage. The active item carries aria-current.</p>
+      <nav aria-label="Workspace sections, default dock">
+        <div class="dock">
+          <button type="button">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>
+            <span class="dock-label">Home</span>
+          </button>
+          <button type="button" class="dock-active" aria-current="page">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+            <span class="dock-label">Tasks</span>
+          </button>
+          <button type="button">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16v13H4zM4 11h16M8 4v4M16 4v4"/></svg>
+            <span class="dock-label">Calendar</span>
+          </button>
+          <button type="button">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>
+            <span class="dock-label">Billing</span>
+          </button>
+          <button type="button" disabled>
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+            <span class="dock-label">Settings</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </div>
+  <div class="space-y-2">
+    <p class="ks-caption">Sizes</p>
+    <div class="grid gap-4 md:grid-cols-2">
+      <div class="ks-stage">
+        <p class="p-4 text-base-content/70">Extra small</p>
+        <nav aria-label="Workspace sections, extra small dock">
+          <div class="dock dock-xs">
+            <button type="button" class="dock-active" aria-current="page">
+              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>
+              <span class="dock-label">Home</span>
+            </button>
+            <button type="button">
+              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+              <span class="dock-label">Tasks</span>
+            </button>
+            <button type="button">
+              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16v13H4zM4 11h16M8 4v4M16 4v4"/></svg>
+              <span class="dock-label">Calendar</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+      <div class="ks-stage">
+        <p class="p-4 text-base-content/70">Small</p>
+        <nav aria-label="Workspace sections, small dock">
+          <div class="dock dock-sm">
+            <button type="button">
+              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>
+              <span class="dock-label">Home</span>
+            </button>
+            <button type="button" class="dock-active" aria-current="page">
+              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+              <span class="dock-label">Tasks</span>
+            </button>
+            <button type="button">
+              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16v13H4zM4 11h16M8 4v4M16 4v4"/></svg>
+              <span class="dock-label">Calendar</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+      <div class="ks-stage">
+        <p class="p-4 text-base-content/70">Large</p>
+        <nav aria-label="Workspace sections, large dock">
+          <div class="dock dock-lg">
+            <button type="button">
+              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>
+              <span class="dock-label">Home</span>
+            </button>
+            <button type="button">
+              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+              <span class="dock-label">Tasks</span>
+            </button>
+            <button type="button" class="dock-active" aria-current="page">
+              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16v13H4zM4 11h16M8 4v4M16 4v4"/></svg>
+              <span class="dock-label">Calendar</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+      <div class="ks-stage">
+        <p class="p-4 text-base-content/70">Extra large</p>
+        <nav aria-label="Workspace sections, extra large dock">
+          <div class="dock dock-xl">
+            <button type="button">
+              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>
+              <span class="dock-label">Home</span>
+            </button>
+            <button type="button" class="dock-active" aria-current="page">
+              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+              <span class="dock-label">Tasks</span>
+            </button>
+            <button type="button">
+              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16v13H4zM4 11h16M8 4v4M16 4v4"/></svg>
+              <span class="dock-label">Calendar</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <div class="space-y-2">
+    <p class="ks-caption">Filled surface, links as items</p>
+    <div class="ks-stage">
+      <p class="p-4 text-base-content/70">Medium size on the neutral surface.</p>
+      <nav aria-label="Workspace sections, neutral dock">
+        <div class="dock dock-md bg-neutral text-neutral-content">
+          <a href="#">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>
+            <span class="dock-label">Home</span>
+          </a>
+          <a href="#" class="dock-active" aria-current="page">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16v13H4zM4 11h16M8 4v4M16 4v4"/></svg>
+            <span class="dock-label">Calendar</span>
+          </a>
+          <a href="#">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>
+            <span class="dock-label">Billing</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </div>
+</div>

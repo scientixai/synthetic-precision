@@ -1,0 +1,105 @@
+/* GENERATED from themes/synthetic-precision.theme.json v1, do not edit. Run: npm run generate */
+/* daisyUI variable bindings for theme "synthetic-precision" (daisyui@5.7.16).
+   Color bindings are mode-scoped; structural variables are mode-independent. */
+[data-theme="synthetic-precision"] {
+  --radius-selector: 0px;
+  --radius-field: 0px;
+  --radius-box: 0px;
+  --border: 1px;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --depth: 0;
+  --noise: 0;
+}
+@media (prefers-color-scheme: dark) {
+  :root, [data-mode="system"] {
+  --color-accent: var(--_sp-d-d-accent);
+  --color-accent-content: var(--_sp-d-d-accent-content);
+  --color-base-100: var(--_sp-d-d-base-100);
+  --color-base-200: var(--_sp-d-d-base-200);
+  --color-base-300: var(--_sp-d-d-base-300);
+  --color-base-content: var(--_sp-d-d-base-content);
+  --color-error: var(--_sp-d-d-error);
+  --color-error-content: var(--_sp-d-d-error-content);
+  --color-info: var(--_sp-d-d-info);
+  --color-info-content: var(--_sp-d-d-info-content);
+  --color-neutral: var(--_sp-d-d-neutral);
+  --color-neutral-content: var(--_sp-d-d-neutral-content);
+  --color-primary: var(--_sp-d-d-primary);
+  --color-primary-content: var(--_sp-d-d-primary-content);
+  --color-secondary: var(--_sp-d-d-secondary);
+  --color-secondary-content: var(--_sp-d-d-secondary-content);
+  --color-success: var(--_sp-d-d-success);
+  --color-success-content: var(--_sp-d-d-success-content);
+  --color-warning: var(--_sp-d-d-warning);
+  --color-warning-content: var(--_sp-d-d-warning-content);
+  }
+}
+@media (prefers-color-scheme: light) {
+  :root, [data-mode="system"] {
+  --color-accent: var(--_sp-l-d-accent);
+  --color-accent-content: var(--_sp-l-d-accent-content);
+  --color-base-100: var(--_sp-l-d-base-100);
+  --color-base-200: var(--_sp-l-d-base-200);
+  --color-base-300: var(--_sp-l-d-base-300);
+  --color-base-content: var(--_sp-l-d-base-content);
+  --color-error: var(--_sp-l-d-error);
+  --color-error-content: var(--_sp-l-d-error-content);
+  --color-info: var(--_sp-l-d-info);
+  --color-info-content: var(--_sp-l-d-info-content);
+  --color-neutral: var(--_sp-l-d-neutral);
+  --color-neutral-content: var(--_sp-l-d-neutral-content);
+  --color-primary: var(--_sp-l-d-primary);
+  --color-primary-content: var(--_sp-l-d-primary-content);
+  --color-secondary: var(--_sp-l-d-secondary);
+  --color-secondary-content: var(--_sp-l-d-secondary-content);
+  --color-success: var(--_sp-l-d-success);
+  --color-success-content: var(--_sp-l-d-success-content);
+  --color-warning: var(--_sp-l-d-warning);
+  --color-warning-content: var(--_sp-l-d-warning-content);
+  }
+}
+[data-mode="dark"] {
+  --color-accent: var(--_sp-d-d-accent);
+  --color-accent-content: var(--_sp-d-d-accent-content);
+  --color-base-100: var(--_sp-d-d-base-100);
+  --color-base-200: var(--_sp-d-d-base-200);
+  --color-base-300: var(--_sp-d-d-base-300);
+  --color-base-content: var(--_sp-d-d-base-content);
+  --color-error: var(--_sp-d-d-error);
+  --color-error-content: var(--_sp-d-d-error-content);
+  --color-info: var(--_sp-d-d-info);
+  --color-info-content: var(--_sp-d-d-info-content);
+  --color-neutral: var(--_sp-d-d-neutral);
+  --color-neutral-content: var(--_sp-d-d-neutral-content);
+  --color-primary: var(--_sp-d-d-primary);
+  --color-primary-content: var(--_sp-d-d-primary-content);
+  --color-secondary: var(--_sp-d-d-secondary);
+  --color-secondary-content: var(--_sp-d-d-secondary-content);
+  --color-success: var(--_sp-d-d-success);
+  --color-success-content: var(--_sp-d-d-success-content);
+  --color-warning: var(--_sp-d-d-warning);
+  --color-warning-content: var(--_sp-d-d-warning-content);
+}
+[data-mode="light"] {
+  --color-accent: var(--_sp-l-d-accent);
+  --color-accent-content: var(--_sp-l-d-accent-content);
+  --color-base-100: var(--_sp-l-d-base-100);
+  --color-base-200: var(--_sp-l-d-base-200);
+  --color-base-300: var(--_sp-l-d-base-300);
+  --color-base-content: var(--_sp-l-d-base-content);
+  --color-error: var(--_sp-l-d-error);
+  --color-error-content: var(--_sp-l-d-error-content);
+  --color-info: var(--_sp-l-d-info);
+  --color-info-content: var(--_sp-l-d-info-content);
+  --color-neutral: var(--_sp-l-d-neutral);
+  --color-neutral-content: var(--_sp-l-d-neutral-content);
+  --color-primary: var(--_sp-l-d-primary);
+  --color-primary-content: var(--_sp-l-d-primary-content);
+  --color-secondary: var(--_sp-l-d-secondary);
+  --color-secondary-content: var(--_sp-l-d-secondary-content);
+  --color-success: var(--_sp-l-d-success);
+  --color-success-content: var(--_sp-l-d-success-content);
+  --color-warning: var(--_sp-l-d-warning);
+  --color-warning-content: var(--_sp-l-d-warning-content);
+}

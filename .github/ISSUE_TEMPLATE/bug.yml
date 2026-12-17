@@ -1,0 +1,51 @@
+name: Bug report
+description: Report something that does not work as documented.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Do not report security vulnerabilities here. See SECURITY.md.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The synthetic-precision package version, and the engine, catalog, theme, and daisyUI versions from any MCP response if you have them.
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: theme
+    attributes:
+      label: Theme and mode
+      description: The theme id and the mode or modes where the problem happens.
+      placeholder: "default, dark and light"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include the smallest markup, CSS, composition plan, or command that shows the problem.
+      render: html
+    validations:
+      required: true
+  - type: input
+    id: rule
+    attributes:
+      label: Rule code or finding
+      description: The ruleCode or finding text, if a check reported one.
+    validations:
+      required: false
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Framework, Node.js version, and operating system, if relevant.
+    validations:
+      required: false

@@ -1,0 +1,80 @@
+{
+  "id": "urn:synthetic-precision:component:Toggle",
+  "name": "Toggle",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:toggle",
+  "supportStatus": "pass-through",
+  "description": "Switch-styled checkbox. Upstream daisyUI toggle over the native input, restyled by theme variables.",
+  "classes": [
+    "l1",
+    "l2",
+    "l3",
+    "lg",
+    "md",
+    "sm",
+    "toggle",
+    "toggle-accent",
+    "toggle-error",
+    "toggle-info",
+    "toggle-lg",
+    "toggle-md",
+    "toggle-neutral",
+    "toggle-primary",
+    "toggle-secondary",
+    "toggle-sm",
+    "toggle-success",
+    "toggle-warning",
+    "toggle-xl",
+    "toggle-xs",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "input",
+      "classes": [
+        "toggle"
+      ],
+      "attrs": {
+        "type": "checkbox"
+      },
+      "children": []
+    },
+    "slots": {}
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "label-association",
+        "description": "Every toggle must have a programmatically associated label naming what it switches."
+      },
+      {
+        "rule": "focus-visible",
+        "description": "Keyboard focus must render the theme ring role, never be suppressed."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "native-html"
+  },
+  "tokenMapping": [
+    "d.primary",
+    "d.primary-content",
+    "d.base-100",
+    "s.ring"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/toggle/dark.html"
+    ],
+    "light": [
+      "fixtures/toggle/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/toggle/",
+      "date": "2026-08-11"
+    }
+  ]
+}
