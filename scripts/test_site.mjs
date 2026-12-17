@@ -96,6 +96,13 @@ for (const rel of ["llms.txt", "agents.md", "index.html"]) {
   }
 }
 check("every syntheticprecision.design URL on the pages is served", abs.length === 0, abs.join("; "));
+check("social card image exists at site/static/og-image.png", existsSync(join(ROOT, "site/static/og-image.png")));
+for (const [rel, html] of Object.entries(pages)) {
+  check(rel + " carries Open Graph and Twitter card meta tags",
+    html.includes('property="og:image" content="' + ORIGIN + '/og-image.png"')
+    && html.includes('property="og:title" content="Synthetic Precision: A design system for your agents"')
+    && html.includes('name="twitter:card" content="summary_large_image"'));
+}
 
 /* ---------- content rules ---------- */
 const visible = (t) => t.replace(/<style>[\s\S]*?<\/style>/g, "").replace(/<script>[\s\S]*?<\/script>/g, "");
