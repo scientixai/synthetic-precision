@@ -94,6 +94,9 @@
   .hp-brand-grid { display: grid; gap: 24px; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; }
   .hp-brand-prompt { margin-top: 0; }
   @media (max-width: 1023px) { .hp-brand-grid { grid-template-columns: minmax(0, 1fr); } }
+  .hp-sov-grid { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 32px; }
+  .hp-sov { border: 1px solid var(--color-base-300); padding: 20px; }
+  @media (max-width: 1023px) { .hp-sov-grid { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
@@ -166,6 +169,20 @@
           <p class="text-sm hp-muted mt-3">Replace the last part with your own brand source. It is the same prompt as the Your brand card below.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="hp-section" id="sovereignty" aria-labelledby="sovereignty-title">
+    <div class="hp-wrap">
+      <p class="hp-eyebrow">Your brand stays yours</p>
+      <h2 id="sovereignty-title" class="hp-display hp-h2 mt-2">Unreleased brands stay in your environment</h2>
+      <p class="hp-lead mt-4 hp-muted">Working on a brand that is not public yet? Synthetic Precision runs on your own machine, alongside the AI agent and model you already use.</p>
+      <div class="hp-sov-grid">
+        <div class="hp-sov"><h3 class="hp-h3">Runs locally</h3><p class="mt-2 hp-muted">The Synthetic Precision MCP server, <span class="hp-mono">synthetic-precision-mcp</span>, runs locally over stdio on your own machine. Your agent starts it as a local process in your project.</p></div>
+        <div class="hp-sov"><h3 class="hp-h3">No AI calls, nothing sent to Scientix.ai Inc.</h3><p class="mt-2 hp-muted">The server is deterministic local code. It makes no AI API calls of its own, and it sends no brand data to Scientix.ai Inc. There is no hosted Synthetic Precision server.</p></div>
+        <div class="hp-sov"><h3 class="hp-h3">Your agent, your AI model</h3><p class="mt-2 hp-muted">Your coding agent calls the server using whichever AI model and API you have already configured, such as an enterprise Claude or OpenAI account, Amazon Bedrock, Google Vertex AI, or a local model. Non-public or unreleased brand guidelines stay under your control.</p></div>
+      </div>
+      <p class="text-sm hp-muted mt-4">One thing to know: when you ask your agent to match a website, the server fetches that public website's pages and stylesheets directly from that site, to read its colors and fonts.</p>
     </div>
   </section>
 
@@ -264,6 +281,7 @@
   </aside>
   <nav aria-label="Project">
     <h6 class="footer-title">Project</h6>
+    <a class="link link-hover" href="#sovereignty">Your brand stays yours</a>
     <a class="link link-hover" href="#themes">Themes</a>
     <a class="link link-hover" href="#contribute">Contribute</a>
     <a class="link link-hover" href="https://github.com/scientixai/synthetic-precision">GitHub</a>
