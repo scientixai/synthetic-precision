@@ -1,7 +1,6 @@
 {
   "name": "synthetic-precision",
   "version": "1.0.0",
-  "private": true,
   "description": "Synthetic Precision: a machine-first brand-expression engine. Theme manifests, generated CSS, an exhaustive daisyUI catalog, and a composition-validation contract.",
   "license": "Apache-2.0",
   "homepage": "https://syntheticprecision.design",
@@ -12,6 +11,35 @@
   "bugs": {
     "url": "https://github.com/scientixai/synthetic-precision/issues"
   },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "NOTICE",
+    "THIRD_PARTY_NOTICES.md",
+    "TRADEMARKS.md",
+    "SKILL.md",
+    "principles.md",
+    "app.css",
+    "app.gen.css",
+    "engine.css",
+    "engine-base.css",
+    "styles.css",
+    "catalog.json",
+    "*.schema.json",
+    "assets/",
+    "bin/",
+    "daisyui/",
+    "dist/synthetic-precision.css",
+    "dist/synthetic-precision-engine.css",
+    "docs/",
+    "kitchen-sink/",
+    "lib/",
+    "mcp/",
+    "skills/",
+    "themes/",
+    "tokens/"
+  ],
   "scripts": {
     "build": "tailwindcss -i ./app.css -o ./dist/synthetic-precision.css --minify",
     "watch": "tailwindcss -i ./app.css -o ./dist/synthetic-precision.css --watch",
