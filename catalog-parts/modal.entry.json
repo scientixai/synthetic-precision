@@ -1,0 +1,124 @@
+{
+  "id": "urn:synthetic-precision:component:Modal",
+  "name": "Modal",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:modal",
+  "supportStatus": "pass-through",
+  "description": "Dialog overlay. Audited against daisyUI 5.7.16 CSS: styling keys off dialog [open], :popover-open, :target, the checkbox modal-toggle, and the modal-open class; the native dialog element is the endorsed path.",
+  "classes": [
+    "l1",
+    "l2",
+    "l3",
+    "lg",
+    "md",
+    "modal",
+    "modal-action",
+    "modal-backdrop",
+    "modal-bottom",
+    "modal-box",
+    "modal-end",
+    "modal-middle",
+    "modal-open",
+    "modal-start",
+    "modal-toggle",
+    "modal-top",
+    "sm",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "dialog",
+      "classes": [
+        "modal"
+      ],
+      "children": [
+        {
+          "tag": "div",
+          "classes": [
+            "modal-box"
+          ],
+          "children": [
+            {
+              "slot": "body"
+            },
+            {
+              "tag": "div",
+              "classes": [
+                "modal-action"
+              ],
+              "children": [
+                {
+                  "slot": "actions"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "slots": {
+      "body": {
+        "description": "Dialog heading and content; the heading should label the dialog via aria-labelledby.",
+        "required": true,
+        "permittedChildren": [
+          "h3",
+          "p",
+          "div",
+          "text"
+        ]
+      },
+      "actions": {
+        "description": "Confirm and dismiss controls; a form with method dialog closes natively.",
+        "required": false,
+        "permittedChildren": [
+          "button",
+          "form"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "role": "dialog",
+    "obligations": [
+      {
+        "rule": "accessible-name",
+        "description": "The dialog must be labeled, normally by its heading through aria-labelledby."
+      },
+      {
+        "rule": "focus-containment",
+        "description": "Open via dialog.showModal() so focus is contained and Escape closes; never simulate modality with the class alone in production."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "native-html",
+    "wiring": "Consumer uses the native dialog element and calls dialog.showModal()/close(); the modal-toggle checkbox and :target variants exist upstream but the dialog path is the endorsed wiring."
+  },
+  "tokenMapping": [
+    "d.base-100",
+    "--radius-box"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/modal/dark.html"
+    ],
+    "light": [
+      "fixtures/modal/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/modal/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "WAI-ARIA Dialog (Modal) Pattern",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "node_modules/daisyui/components/modal.css (5.7.16) selector audit",
+      "date": "2026-08-11"
+    }
+  ]
+}

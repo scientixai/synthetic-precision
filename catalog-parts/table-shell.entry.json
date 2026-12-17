@@ -1,0 +1,205 @@
+{
+  "id": "urn:synthetic-precision:component:TableShell",
+  "name": "TableShell",
+  "version": 1,
+  "layer": "sp-overlay",
+  "source": [
+    "daisyui:table",
+    "daisyui:skeleton",
+    "daisyui:button"
+  ],
+  "supportStatus": "brand-governed",
+  "description": "Recipe: a table wrapper with a header row plus explicit empty and loading affordances and a pagination-ready action row. (Deviation logged: the pinned daisyUI build ships no join or pagination component, so paging controls are plain buttons.)",
+  "classes": [
+    "btn",
+    "btn-accent",
+    "btn-active",
+    "btn-block",
+    "btn-circle",
+    "btn-dash",
+    "btn-disabled",
+    "btn-error",
+    "btn-ghost",
+    "btn-info",
+    "btn-lg",
+    "btn-link",
+    "btn-md",
+    "btn-neutral",
+    "btn-outline",
+    "btn-primary",
+    "btn-secondary",
+    "btn-sm",
+    "btn-soft",
+    "btn-square",
+    "btn-success",
+    "btn-warning",
+    "btn-wide",
+    "btn-xl",
+    "btn-xs",
+    "filter",
+    "l1",
+    "l2",
+    "l3",
+    "lg",
+    "md",
+    "prose",
+    "row-hover",
+    "skeleton",
+    "skeleton-text",
+    "sm",
+    "table",
+    "table-lg",
+    "table-md",
+    "table-pin-cols",
+    "table-pin-rows",
+    "table-sm",
+    "table-xl",
+    "table-xs",
+    "table-zebra",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "div",
+      "children": [
+        {
+          "tag": "div",
+          "children": [
+            {
+              "tag": "table",
+              "classes": [
+                "table"
+              ],
+              "children": [
+                {
+                  "tag": "thead",
+                  "children": [
+                    {
+                      "slot": "header-row"
+                    }
+                  ]
+                },
+                {
+                  "tag": "tbody",
+                  "children": [
+                    {
+                      "slot": "rows"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "slot": "empty"
+        },
+        {
+          "slot": "loading"
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "role": "group"
+          },
+          "children": [
+            {
+              "slot": "pagination"
+            }
+          ]
+        }
+      ]
+    },
+    "slots": {
+      "header-row": {
+        "description": "One tr of th cells, each with scope=\"col\".",
+        "required": true,
+        "permittedChildren": [
+          "tr"
+        ]
+      },
+      "rows": {
+        "description": "Data rows; hidden while loading, absent when empty.",
+        "required": false,
+        "permittedChildren": [
+          "tr"
+        ]
+      },
+      "empty": {
+        "description": "Shown when zero rows match; states why and what to do next.",
+        "required": false,
+        "permittedChildren": [
+          "text",
+          "p",
+          "urn:synthetic-precision:component:EmptyState"
+        ]
+      },
+      "loading": {
+        "description": "Skeleton placeholders shown while rows load, inside a container marked aria-busy.",
+        "required": false,
+        "permittedChildren": [
+          "skeleton"
+        ]
+      },
+      "pagination": {
+        "description": "Previous and next paging buttons, disabled at the range ends.",
+        "required": false,
+        "permittedChildren": [
+          "button"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "header-association",
+        "description": "Every header cell must be a th with scope=\"col\" (or scope=\"row\" for row headers) so data cells are announced with their headers."
+      },
+      {
+        "rule": "loading-announcement",
+        "description": "While the loading affordance is shown, the region wrapping the table must carry aria-busy=\"true\" and the skeletons must be aria-hidden."
+      },
+      {
+        "rule": "empty-visibility",
+        "description": "The empty affordance must be real text in the document, not a visual-only illustration."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "app-js",
+    "wiring": "Consumer toggles the rows, empty, and loading regions, sets aria-busy during loads, and wires the paging buttons including their disabled states."
+  },
+  "tokenMapping": [
+    "s.surface",
+    "s.border-subtle",
+    "s.text-body",
+    "s.text-muted"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/table-shell/dark.html"
+    ],
+    "light": [
+      "fixtures/table-shell/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/table/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "https://daisyui.com/components/skeleton/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "https://daisyui.com/components/button/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "reviewer: Gate 1 recipe approval (Bo Lora)",
+      "date": "2026-08-11"
+    }
+  ]
+}

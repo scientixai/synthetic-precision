@@ -1,0 +1,21 @@
+/* ============================================================
+   Synthetic Precision build entry (Tailwind v4 + daisyUI v5).
+
+   Build:  npm run build  ->  dist/synthetic-precision.css
+   Consumers link the built CSS and write the two-attribute contract:
+     <html data-theme="default" data-mode="dark|light|system">
+   Omitted data-mode = system (OS preference; both outcomes validated).
+
+   Theme truth lives in themes/*.theme.json. All theme CSS here is
+   generated (app.gen.css); hand-authored theme blocks are forbidden
+   (spec Req 1.1, property P1). daisyUI ships components only
+   (themes: false); the generated bindings supply every --color-* var.
+   ============================================================ */
+
+@import "./styles.css";
+@import "./app.gen.css";
+@import "tailwindcss";
+
+@plugin "daisyui" { themes: false; }
+
+@import "./engine-base.css";

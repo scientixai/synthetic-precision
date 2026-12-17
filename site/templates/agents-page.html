@@ -1,0 +1,114 @@
+<!-- Template for the agents page (index.html). scripts/build_site.mjs fills {{main}} and {{footer}} from repository sources and writes site/generated/index.html. -->
+<!doctype html>
+<html lang="en" data-theme="synthetic-precision" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synthetic Precision</title>
+<link rel="icon" href="assets/brand/synthetic-precision/mark-dark.svg">
+<link rel="stylesheet" href="dist/synthetic-precision.css">
+<style>
+  body { background-color: var(--color-base-100); color: var(--color-base-content); font-family: var(--font-sans); }
+  .lp-wrap { max-width: 1280px; margin-inline: auto; padding-inline: 20px; }
+  .lp-preview { border-bottom: 1px solid var(--color-base-300); background: var(--color-base-200); font-family: var(--font-mono); font-size: 12px; color: var(--text-muted, var(--color-base-content)); }
+  .lp-display { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em; color: var(--text-strong, var(--color-base-content)); }
+  .lp-h1 { font-size: 44px; line-height: 1.1; }
+  .lp-h2 { font-size: 28px; line-height: 1.2; }
+  .lp-h3 { font-family: var(--font-display); font-weight: 700; font-size: 18px; line-height: 1.3; }
+  .lp-eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-primary); }
+  .lp-lead { font-size: 18px; line-height: 1.55; max-width: 60ch; }
+  .lp-muted { color: var(--text-muted, color-mix(in oklab, var(--color-base-content) 70%, transparent)); }
+  .lp-mono { font-family: var(--font-mono); }
+  .lp-section { padding-block: 56px; border-top: 1px solid var(--color-base-300); }
+  .lp-split { display: grid; gap: 24px; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: stretch; }
+  .lp-human { position: sticky; top: 24px; align-self: start; }
+  .lp-machine, .lp-human, .lp-machine *, .lp-human * { min-width: 0; }
+  .lp-machine pre, .lp-human pre { white-space: pre-wrap; }
+  .lp-machine { border: 1px solid var(--color-base-300); background: var(--color-base-200); padding: 32px; }
+  .lp-human { border: 1px solid var(--color-base-300); border-left: 3px solid var(--color-primary); background: var(--color-base-100); padding: 28px; }
+  .lp-code { background: var(--color-base-100); border: 1px solid var(--color-base-300); font-family: var(--font-mono); font-size: 13px; line-height: 1.6; padding: 14px 16px; white-space: pre-wrap; overflow-wrap: break-word; margin: 0; }
+  .lp-human .lp-code { background: var(--color-base-200); }
+  .lp-copy-row { display: flex; gap: 8px; align-items: stretch; }
+  .lp-copy-row .lp-code { flex: 1; display: flex; align-items: center; font-size: 15px; }
+  .lp-ol { counter-reset: s; display: grid; gap: 14px; }
+  .lp-ol > li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start; }
+  .lp-ol > li::before { counter-increment: s; content: counter(s, decimal-leading-zero); font-family: var(--font-mono); font-size: 13px; color: var(--color-primary); padding-top: 3px; }
+  .lp-planned { font-family: var(--font-mono); }
+  .lp-links { display: grid; gap: 8px; }
+  .lp-links a { font-family: var(--font-mono); font-size: 13px; }
+  .lp-foot-note { font-size: 13px; }
+  @media (max-width: 1023px) {
+    .lp-split { grid-template-columns: 1fr; }
+    .lp-split .lp-human { order: -1; position: static; }
+    .lp-copy-row { flex-wrap: wrap; }
+    .lp-copy-row .lp-code { flex: 1 1 100%; }
+    .lp-copy-row .btn { align-self: flex-start; }
+    .lp-h1 { font-size: 32px; }
+    .lp-h2 { font-size: 24px; }
+    .lp-machine, .lp-human { padding: 20px; }
+    .lp-section { padding-block: 40px; }
+  }
+  :root { --sp-control-h: 34px; }
+  .mv-btn.mv-btn-primary { display: inline-flex; align-items: center; height: var(--sp-control-h); padding: 0 14px; background: var(--color-primary); border-color: var(--color-primary); color: var(--color-primary-content); font-weight: 600; text-decoration: none; }
+  .mv-btn.mv-btn-primary:hover, .mv-btn.mv-btn-primary:focus-visible { color: var(--color-primary-content); filter: brightness(1.08); }
+  @media (max-width: 639px) { :root { --sp-control-h: 44px; } .mv-lockup { height: 28px; } }
+</style>
+
+<style>
+  .mv { font-family: var(--font-mono); font-size: 12.5px; line-height: 1.55; color: var(--color-base-content); }
+  .mv, .mv * { min-width: 0; }
+  .mv-bar { border-bottom: 1px solid var(--color-base-300); }
+  .mv-bar-inner { max-width: 1280px; margin-inline: auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .mv-lockup { height: 32px; width: auto; display: block; }
+  .mv-bar img.mv-lockup { height: 32px; width: auto; display: block; }
+  .mv-lockup-light { display: none; }
+  .mv-dim { color: var(--text-muted, color-mix(in oklab, var(--color-base-content) 65%, transparent)); }
+  .mv-btn { font-family: var(--font-mono); font-size: 11.5px; line-height: 1; padding: 6px 9px; border: 1px solid var(--color-base-300); background: transparent; color: var(--color-base-content); cursor: pointer; white-space: nowrap; }
+  .mv-btn:hover, .mv-btn:focus-visible { border-color: var(--color-primary); color: var(--color-primary); outline: none; }
+  .mv-main { max-width: 1280px; margin-inline: auto; padding: 14px 16px 28px; }
+  .mv pre { margin: 0; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; }
+  .mv-doc { border: 1px solid var(--color-base-300); background: var(--color-base-200); padding: 14px 16px; }
+  .mv-k { color: var(--color-primary); }
+  .mv a { color: var(--color-primary); text-decoration: none; }
+  .mv a:hover { text-decoration: underline; }
+  .mv-grid { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 10px; }
+  .mv-block { border: 1px solid var(--color-base-300); background: var(--color-base-200); padding: 10px 12px; }
+  .mv-block h2 { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--color-primary); margin: 0 0 6px; letter-spacing: 0.02em; }
+  .mv-span2 { grid-column: span 2; }
+  .mv-foot { max-width: 1280px; margin-inline: auto; padding: 8px 16px 20px; }
+  .mv-human-ctl { position: fixed; top: 10px; right: 12px; z-index: 60; font-family: var(--font-mono); font-size: 11.5px; line-height: 1; padding: 6px 9px; border: 1px solid var(--color-base-300); background: var(--color-base-100); color: var(--color-base-content); cursor: pointer; }
+  .mv-human-ctl:hover, .mv-human-ctl:focus-visible { border-color: var(--color-primary); color: var(--color-primary); outline: none; }
+  @media (max-width: 1023px) { .mv-grid { grid-template-columns: minmax(0, 1fr); } .mv-span2 { grid-column: auto; } }
+</style>
+
+</head>
+<body>
+<div class="mv">
+<header class="mv-bar">
+  <div class="mv-bar-inner">
+    <a href="index.html" aria-label="Synthetic Precision"><img src="assets/brand/synthetic-precision/lockup-dark.svg" alt="Synthetic Precision" class="mv-lockup" width="238" height="56"></a>
+    <a class="mv-btn mv-btn-primary" href="human.html">Humans, click here</a>
+  </div>
+</header>
+{{main}}
+<footer class="mv-foot mv-dim"><pre>{{footer}}</pre></footer>
+</div>
+
+<script>
+  const root = document.documentElement;
+  function setMode(m) {
+    root.setAttribute('data-mode', m);
+    document.querySelectorAll('[data-mode-btn]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.modeBtn === m)));
+    document.querySelectorAll('.lp-logo-dark').forEach(i => i.classList.toggle('hidden', m === 'light'));
+    document.querySelectorAll('.lp-logo-light').forEach(i => i.classList.toggle('hidden', m !== 'light'));
+  }
+  document.querySelectorAll('[data-mode-btn]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.modeBtn)));
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500); } catch (e) {}
+  }));
+  const q = new URLSearchParams(location.search).get('mode');
+  if (q === 'light' || q === 'dark') setMode(q);
+</script>
+
+</body>
+</html>

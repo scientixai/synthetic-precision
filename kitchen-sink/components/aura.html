@@ -1,0 +1,74 @@
+<div class="space-y-6">
+  <div>
+    <p class="ks-caption">Base, wrapped around different components</p>
+    <div class="flex flex-wrap items-center gap-6">
+      <div class="aura text-primary">
+        <button type="button" class="btn btn-primary">Start free trial</button>
+      </div>
+      <div class="aura text-secondary">
+        <span class="badge badge-secondary">New this week</span>
+      </div>
+      <div class="aura text-accent">
+        <input type="text" class="input" id="ks-aura-search" name="ks-aura-search" placeholder="Search projects" aria-label="Search projects">
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <p class="ks-caption">Color follows the text color of the wrapper</p>
+    <div class="flex flex-wrap items-center gap-6">
+      <div class="aura text-primary"><button type="button" class="btn">Primary</button></div>
+      <div class="aura text-secondary"><button type="button" class="btn">Secondary</button></div>
+      <div class="aura text-accent"><button type="button" class="btn">Accent</button></div>
+      <div class="aura text-info"><button type="button" class="btn">Info</button></div>
+      <div class="aura text-success"><button type="button" class="btn">Success</button></div>
+      <div class="aura text-warning"><button type="button" class="btn">Warning</button></div>
+      <div class="aura text-error"><button type="button" class="btn">Error</button></div>
+    </div>
+  </div>
+
+  <div>
+    <p class="ks-caption">Style variants</p>
+    <div class="flex flex-wrap items-center gap-6">
+      <div class="aura aura-dual text-primary"><button type="button" class="btn">Dual</button></div>
+      <div class="aura aura-glow text-primary"><button type="button" class="btn">Glow</button></div>
+      <div class="aura aura-rainbow"><button type="button" class="btn">Rainbow</button></div>
+      <div class="aura aura-holo"><button type="button" class="btn">Holo</button></div>
+      <div class="aura aura-silver"><button type="button" class="btn">Silver</button></div>
+      <div class="aura aura-gold"><button type="button" class="btn">Gold</button></div>
+    </div>
+  </div>
+
+  <div>
+    <p class="ks-caption">Sizes</p>
+    <div class="flex flex-wrap items-center gap-6">
+      <div class="aura aura-xs text-primary"><button type="button" class="btn">Extra small</button></div>
+      <div class="aura aura-sm text-primary"><button type="button" class="btn">Small</button></div>
+      <div class="aura aura-md text-primary"><button type="button" class="btn">Medium</button></div>
+      <div class="aura aura-lg text-primary"><button type="button" class="btn">Large</button></div>
+      <div class="aura aura-xl text-primary"><button type="button" class="btn">Extra large</button></div>
+    </div>
+  </div>
+
+  <div>
+    <p class="ks-caption">Around a card and an alert</p>
+    <div class="flex flex-wrap items-start gap-8">
+      <div class="aura aura-lg text-primary">
+        <div class="card bg-base-100 text-base-content w-72">
+          <div class="card-body">
+            <h3 class="card-title">Team plan</h3>
+            <p>Unlimited projects, shared calendars, and priority support from {{brand}}.</p>
+            <div class="card-actions justify-end">
+              <button type="button" class="btn btn-primary btn-sm">Upgrade</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="aura aura-glow text-success">
+        <div role="status" class="alert bg-base-100 text-base-content">
+          <span>Launch scheduled for Thursday at 9:00.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

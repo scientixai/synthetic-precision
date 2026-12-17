@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://syntheticprecision.design/schemas/composition.schema.json",
+  "title": "Synthetic Precision CompositionPlan",
+  "description": "The AI-native handshake input contract (design.md, CompositionPlan schema and validation operation; Req 10.1). A plan declares the exact contract versions it was composed against, the theme and mode it targets, the catalog components and versions it selects, the component tree with slot relationships and scalar props, and any overlay recipes. Semantic checks (unknown ids, illegal children, prop enums, governance) belong to validate_composition, not this schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "expectedVersions",
+    "themeId",
+    "mode",
+    "components",
+    "tree",
+    "recipes"
+  ],
+  "properties": {
+    "expectedVersions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engineVersion",
+        "catalogVersion",
+        "daisyuiVersion",
+        "themeVersion"
+      ],
+      "properties": {
+        "engineVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "catalogVersion": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "daisyuiVersion": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "themeVersion": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "$comment": "Declared by the plan so a validated plan is reproducible against the exact contract it was validated under. Mismatch with the serving contract is a structural finding (Req 10.3), not a schema error."
+    },
+    "themeId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+      "not": {
+        "anyOf": [
+          {
+            "enum": [
+              "light",
+              "dark",
+              "system"
+            ]
+          },
+          {
+            "pattern": "-(light|dark|system)$"
+          }
+        ]
+      },
+      "$comment": "Same naming rules as theme manifests (R8): kebab-case, never a mode name, never a flattened theme-mode identifier."
+    },
+    "mode": {
+      "enum": [
+        "dark",
+        "light",
+        "system"
+      ]
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "version"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/componentId"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "$comment": "Selected catalog components with the entry versions the plan was composed against."
+    },
+    "tree": {
+      "$ref": "#/$defs/node"
+    },
+    "recipes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/componentId"
+      },
+      "$comment": "Chosen overlay recipes by catalog id; may be empty."
+    }
+  },
+  "$defs": {
+    "componentId": {
+      "type": "string",
+      "pattern": "^urn:synthetic-precision:component:[A-Z][A-Za-z0-9]*$"
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "component"
+      ],
+      "properties": {
+        "component": {
+          "$ref": "#/$defs/componentId"
+        },
+        "nodeId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "$comment": "Optional stable instance id for referencing this node in findings and receipts."
+        },
+        "props": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-zA-Z][a-zA-Z0-9-]*$"
+          },
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean"
+            ]
+          },
+          "$comment": "Scalar attribute values only. Slots are structural: use the slots object, never props."
+        },
+        "slots": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/slotFill"
+          },
+          "$comment": "First-class slot fills keyed by the parent entry's slot names; explicit text and child-node forms."
+        },
+        "restrictedRationale": {
+          "type": "string",
+          "minLength": 10,
+          "$comment": "Required by governance validation on every instance of a restricted component (per instance, not per URN: the same component may appear twice with different justifications)."
+        }
+      }
+    },
+    "slotFill": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "text"
+          ],
+          "properties": {
+            "text": {
+              "type": "string"
+            }
+          },
+          "$comment": "Text form: only valid for slots whose contract permits text."
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "node"
+          ],
+          "properties": {
+            "node": {
+              "$ref": "#/$defs/node"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "nodes"
+          ],
+          "properties": {
+            "nodes": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/node"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

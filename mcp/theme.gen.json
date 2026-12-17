@@ -1,0 +1,550 @@
+{
+  "_generated": {
+    "source": "themes/*.theme.json",
+    "themeVersion": "1+1",
+    "command": "npm run generate"
+  },
+  "themes": {
+    "default": {
+      "themeVersion": 1,
+      "daisyuiVersion": "5.7.16",
+      "modes": {
+        "dark": {
+          "color-scheme": "dark",
+          "semantic": {
+            "background": "#1d232a",
+            "surface": "#1d232a",
+            "surface-raised": "#272d34",
+            "surface-muted": "#2b3239",
+            "surface-secondary": "#22282f",
+            "surface-bright": "#3b4149",
+            "surface-container-lowest": "#161c23",
+            "surface-container-low": "#22282f",
+            "surface-container": "#272d34",
+            "surface-container-high": "#2b3239",
+            "surface-container-highest": "#323840",
+            "on-surface": "#f3f8ff",
+            "text-primary": "#f3f8ff",
+            "text-strong": "#fbfbff",
+            "text-body": "#c6c7cd",
+            "on-surface-variant": "#c6c7cd",
+            "text-muted": "#9d9ea3",
+            "text-faint": "rgba(243 248 255 / 0.5)",
+            "outline": "#8f97a0",
+            "outline-variant": "#454c54",
+            "border": "#40474e",
+            "border-subtle": "rgba(243 248 255 / 0.1)",
+            "border-faint": "rgba(243 248 255 / 0.06)",
+            "accent": "#605dff",
+            "primary": "#605dff",
+            "border-accent": "#605dff",
+            "ring": "#605dff",
+            "accent-foreground": "#ffffff",
+            "text-on-accent": "#ffffff",
+            "primary-foreground": "#ffffff",
+            "text-accent": "#737bff",
+            "accent-ink": "#737bff",
+            "text-secondary": "#f8359b",
+            "secondary-ink": "#f8359b",
+            "error": "#ff667f",
+            "on-error": "#4d0218",
+            "success": "#00d093",
+            "warning": "#f6b900"
+          },
+          "daisyui": {
+            "base-100": "#1d232a",
+            "base-200": "#191e24",
+            "base-300": "#15191e",
+            "base-content": "#f3f8ff",
+            "primary": "#605dff",
+            "primary-content": "#ffffff",
+            "secondary": "#f43098",
+            "secondary-content": "#290818",
+            "accent": "#00d0bb",
+            "accent-content": "#084d49",
+            "neutral": "#09090b",
+            "neutral-content": "#e4e4e7",
+            "info": "#00b9fa",
+            "info-content": "#042e49",
+            "success": "#00d093",
+            "success-content": "#004c39",
+            "warning": "#f6b900",
+            "warning-content": "#793205",
+            "error": "#ff667f",
+            "error-content": "#4d0218"
+          }
+        },
+        "light": {
+          "color-scheme": "light",
+          "semantic": {
+            "background": "#ffffff",
+            "surface": "#ffffff",
+            "surface-raised": "#ffffff",
+            "surface-muted": "#ebebeb",
+            "surface-secondary": "#f8f8f8",
+            "surface-bright": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f8f8f8",
+            "surface-container": "#f2f2f2",
+            "surface-container-high": "#ebebeb",
+            "surface-container-highest": "#e3e3e3",
+            "on-surface": "#18181b",
+            "text-primary": "#18181b",
+            "text-strong": "#07070a",
+            "text-body": "#3e3f44",
+            "on-surface-variant": "#3e3f44",
+            "text-muted": "#626368",
+            "text-faint": "rgba(24 24 27 / 0.45)",
+            "outline": "#7a7a7a",
+            "outline-variant": "#cacaca",
+            "border": "#d1d1d1",
+            "border-subtle": "rgba(24 24 27 / 0.14)",
+            "border-faint": "rgba(24 24 27 / 0.07)",
+            "accent": "#422ad5",
+            "primary": "#422ad5",
+            "border-accent": "#422ad5",
+            "ring": "#422ad5",
+            "accent-foreground": "#e0e7ff",
+            "text-on-accent": "#e0e7ff",
+            "primary-foreground": "#e0e7ff",
+            "text-accent": "#422ad5",
+            "accent-ink": "#422ad5",
+            "text-secondary": "#e11189",
+            "secondary-ink": "#e11189",
+            "error": "#ff667f",
+            "on-error": "#4d0218",
+            "success": "#00d093",
+            "warning": "#f6b900"
+          },
+          "daisyui": {
+            "base-100": "#ffffff",
+            "base-200": "#f8f8f8",
+            "base-300": "#eeeeee",
+            "base-content": "#18181b",
+            "primary": "#422ad5",
+            "primary-content": "#e0e7ff",
+            "secondary": "#f43098",
+            "secondary-content": "#290818",
+            "accent": "#00d0bb",
+            "accent-content": "#084d49",
+            "neutral": "#09090b",
+            "neutral-content": "#e4e4e7",
+            "info": "#00b9fa",
+            "info-content": "#042e49",
+            "success": "#00d093",
+            "success-content": "#004c39",
+            "warning": "#f6b900",
+            "warning-content": "#793205",
+            "error": "#ff667f",
+            "error-content": "#4d0218"
+          }
+        }
+      },
+      "typography": {
+        "sans": "system-ui",
+        "roles": {
+          "display-lg": {
+            "size": "48px",
+            "mobileSize": "32px",
+            "weight": 700,
+            "lineHeight": 1.1,
+            "tracking": "-0.02em"
+          },
+          "headline-lg": {
+            "size": "32px",
+            "mobileSize": "24px",
+            "weight": 600,
+            "lineHeight": 1.2,
+            "tracking": "-0.01em"
+          },
+          "headline-md": {
+            "size": "24px",
+            "weight": 600,
+            "lineHeight": 1.2
+          },
+          "body-lg": {
+            "size": "18px",
+            "weight": 400,
+            "lineHeight": 1.6
+          },
+          "body-md": {
+            "size": "16px",
+            "weight": 400,
+            "lineHeight": 1.6
+          },
+          "label-md": {
+            "size": "14px",
+            "weight": 500,
+            "lineHeight": 1.2
+          },
+          "label-sm": {
+            "size": "12px",
+            "weight": 600,
+            "lineHeight": 1.2
+          }
+        }
+      },
+      "spacing": {
+        "basePx": 4,
+        "containerPx": 1152,
+        "containerWidePx": 1280,
+        "measurePx": 672,
+        "gutterPx": 16,
+        "sectionPx": 64,
+        "density": "default"
+      },
+      "radius": {
+        "selector": "0.5rem",
+        "field": "0.25rem",
+        "box": "0.5rem",
+        "full": "allowed"
+      },
+      "elevation": {
+        "model": "shadow",
+        "borderWidthPx": 1,
+        "depth": 1,
+        "noise": 0
+      },
+      "motion": {
+        "profile": "standard",
+        "durationMs": 200,
+        "scaleOnPress": false
+      },
+      "motifs": {},
+      "assets": {
+        "logos": "assets/logos/"
+      },
+      "radiusRoles": {
+        "box": {
+          "token": "--radius-box"
+        },
+        "field": {
+          "token": "--radius-field"
+        },
+        "selector": {
+          "token": "--radius-selector"
+        }
+      },
+      "provenance": {
+        "source": "daisyui@5.7.16 theme/light.css and theme/dark.css",
+        "schemes": [
+          "light",
+          "dark"
+        ],
+        "adjustments": [
+          {
+            "mode": "light",
+            "role": "d.secondary-content",
+            "original": "#f9e4f0",
+            "value": "#290818",
+            "reason": "#f9e4f0 on #f43098 measures 3.04:1; text on a fill needs 4.5:1.",
+            "pair": "d.secondary-content on d.secondary",
+            "ratioBefore": 3.04,
+            "ratioAfter": 5.01,
+            "required": 4.5
+          },
+          {
+            "mode": "light",
+            "role": "s.text-secondary",
+            "original": "#f43098",
+            "value": "#e11189",
+            "reason": "#f43098 as text measures 3.67:1 on the light page tone; text needs 4.5:1. This ink tone carries the brand hue for text and links.",
+            "pair": "s.text-secondary on s.background",
+            "ratioBefore": 3.67,
+            "ratioAfter": 4.52,
+            "required": 4.5
+          },
+          {
+            "mode": "dark",
+            "role": "d.primary-content",
+            "original": "#edf1fe",
+            "value": "#ffffff",
+            "reason": "#edf1fe on #605dff measures 4.13:1; text on a fill needs 4.5:1.",
+            "pair": "d.primary-content on d.primary",
+            "ratioBefore": 4.13,
+            "ratioAfter": 4.66,
+            "required": 4.5
+          },
+          {
+            "mode": "dark",
+            "role": "d.secondary-content",
+            "original": "#f9e4f0",
+            "value": "#290818",
+            "reason": "#f9e4f0 on #f43098 measures 3.04:1; text on a fill needs 4.5:1.",
+            "pair": "d.secondary-content on d.secondary",
+            "ratioBefore": 3.04,
+            "ratioAfter": 5.01,
+            "required": 4.5
+          },
+          {
+            "mode": "dark",
+            "role": "s.text-accent",
+            "original": "#605dff",
+            "value": "#737bff",
+            "reason": "#605dff as text measures 3.4:1 on the dark page tone; text needs 4.5:1. This ink tone carries the brand hue for text and links.",
+            "pair": "s.text-accent on s.background",
+            "ratioBefore": 3.4,
+            "ratioAfter": 4.53,
+            "required": 4.5
+          },
+          {
+            "mode": "dark",
+            "role": "s.text-secondary",
+            "original": "#f43098",
+            "value": "#f8359b",
+            "reason": "#f43098 as text measures 4.32:1 on the dark page tone; text needs 4.5:1. This ink tone carries the brand hue for text and links.",
+            "pair": "s.text-secondary on s.background",
+            "ratioBefore": 4.32,
+            "ratioAfter": 4.5,
+            "required": 4.5
+          }
+        ]
+      }
+    },
+    "synthetic-precision": {
+      "themeVersion": 1,
+      "daisyuiVersion": "5.7.16",
+      "modes": {
+        "dark": {
+          "color-scheme": "dark",
+          "semantic": {
+            "background": "#060d14",
+            "surface": "#0b1622",
+            "surface-raised": "#0b1622",
+            "surface-muted": "#060d14",
+            "surface-secondary": "#060d14",
+            "surface-bright": "#0b1622",
+            "surface-container-lowest": "#060d14",
+            "surface-container-low": "#060d14",
+            "surface-container": "#0b1622",
+            "surface-container-high": "#1b3147",
+            "surface-container-highest": "#1b3147",
+            "on-surface": "#f1f5f9",
+            "on-surface-variant": "#8fa6bc",
+            "text-primary": "#f1f5f9",
+            "text-strong": "#f1f5f9",
+            "text-body": "#8fa6bc",
+            "text-muted": "#8fa6bc",
+            "text-faint": "rgba(241 245 249 / 0.50)",
+            "outline": "#8fa6bc",
+            "outline-variant": "#1b3147",
+            "border": "#1b3147",
+            "border-subtle": "#1b3147",
+            "border-faint": "#1b3147",
+            "accent": "#22d3ee",
+            "accent-foreground": "#060d14",
+            "text-on-accent": "#060d14",
+            "text-accent": "#22d3ee",
+            "text-secondary": "#8fa6bc",
+            "accent-ink": "#22d3ee",
+            "secondary-ink": "#8fa6bc",
+            "border-accent": "#22d3ee",
+            "ring": "#22d3ee",
+            "primary": "#22d3ee",
+            "primary-foreground": "#060d14",
+            "error": "#f87171",
+            "on-error": "#060d14",
+            "success": "#22d3ee",
+            "warning": "#d97706"
+          },
+          "daisyui": {
+            "base-100": "#060d14",
+            "base-200": "#0b1622",
+            "base-300": "#1b3147",
+            "base-content": "#f1f5f9",
+            "primary": "#22d3ee",
+            "primary-content": "#060d14",
+            "secondary": "#8fa6bc",
+            "secondary-content": "#060d14",
+            "accent": "#c026d3",
+            "accent-content": "#ffffff",
+            "neutral": "#1b3147",
+            "neutral-content": "#f1f5f9",
+            "info": "#22d3ee",
+            "info-content": "#060d14",
+            "success": "#22d3ee",
+            "success-content": "#060d14",
+            "warning": "#d97706",
+            "warning-content": "#060d14",
+            "error": "#f87171",
+            "error-content": "#060d14"
+          }
+        },
+        "light": {
+          "color-scheme": "light",
+          "semantic": {
+            "background": "#f4f7fa",
+            "surface": "#ffffff",
+            "surface-raised": "#ffffff",
+            "surface-muted": "#e9eff6",
+            "surface-secondary": "#e9eff6",
+            "surface-bright": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f4f7fa",
+            "surface-container": "#e9eff6",
+            "surface-container-high": "#cbd7e4",
+            "surface-container-highest": "#cbd7e4",
+            "on-surface": "#0b1622",
+            "on-surface-variant": "#47596b",
+            "text-primary": "#0b1622",
+            "text-strong": "#0b1622",
+            "text-body": "#47596b",
+            "text-muted": "#47596b",
+            "text-faint": "rgba(11 22 34 / 0.45)",
+            "outline": "#47596b",
+            "outline-variant": "#cbd7e4",
+            "border": "#cbd7e4",
+            "border-subtle": "#cbd7e4",
+            "border-faint": "#cbd7e4",
+            "accent": "#0e7490",
+            "accent-foreground": "#ffffff",
+            "text-on-accent": "#ffffff",
+            "text-accent": "#0e7490",
+            "text-secondary": "#47596b",
+            "accent-ink": "#0e7490",
+            "secondary-ink": "#47596b",
+            "border-accent": "#0e7490",
+            "ring": "#0e7490",
+            "primary": "#0e7490",
+            "primary-foreground": "#ffffff",
+            "error": "#b91c1c",
+            "on-error": "#ffffff",
+            "success": "#0e7490",
+            "warning": "#d97706"
+          },
+          "daisyui": {
+            "base-100": "#f4f7fa",
+            "base-200": "#ffffff",
+            "base-300": "#cbd7e4",
+            "base-content": "#0b1622",
+            "primary": "#0e7490",
+            "primary-content": "#ffffff",
+            "secondary": "#47596b",
+            "secondary-content": "#ffffff",
+            "accent": "#c026d3",
+            "accent-content": "#ffffff",
+            "neutral": "#0b1622",
+            "neutral-content": "#ffffff",
+            "info": "#0e7490",
+            "info-content": "#ffffff",
+            "success": "#0e7490",
+            "success-content": "#ffffff",
+            "warning": "#d97706",
+            "warning-content": "#0b1622",
+            "error": "#b91c1c",
+            "error-content": "#ffffff"
+          }
+        }
+      },
+      "typography": {
+        "sans": "Titillium Web",
+        "mono": "JetBrains Mono, ui-monospace, SF Mono, SFMono-Regular, Menlo, Consolas, monospace",
+        "roles": {
+          "display-lg": {
+            "size": "34px",
+            "mobileSize": "24px",
+            "weight": 700,
+            "lineHeight": "40px",
+            "tracking": "-0.5px"
+          },
+          "headline-md": {
+            "size": "22px",
+            "weight": 700,
+            "lineHeight": "28px"
+          },
+          "headline-sm": {
+            "size": "15px",
+            "weight": 700,
+            "lineHeight": "20px",
+            "tracking": "1.5px"
+          },
+          "wordmark-sm": {
+            "size": "15px",
+            "weight": 400,
+            "lineHeight": "16px",
+            "tracking": "1.5px"
+          },
+          "body-md": {
+            "size": "15px",
+            "weight": 400,
+            "lineHeight": "24px"
+          },
+          "body-sm": {
+            "size": "13px",
+            "weight": 400,
+            "lineHeight": "19px"
+          },
+          "mono-label": {
+            "size": "11px",
+            "weight": 500,
+            "lineHeight": "16px",
+            "tracking": "1px"
+          },
+          "mono-code": {
+            "size": "12px",
+            "weight": 400,
+            "lineHeight": "18px"
+          }
+        }
+      },
+      "spacing": {
+        "basePx": 4,
+        "containerPx": 1280,
+        "gutterPx": 20,
+        "sectionPx": 24,
+        "density": "default"
+      },
+      "radius": {
+        "selector": "0px",
+        "field": "0px",
+        "box": "0px",
+        "full": "circles-only"
+      },
+      "elevation": {
+        "model": "flat",
+        "borderWidthPx": 1,
+        "depth": 0,
+        "noise": 0
+      },
+      "motion": {
+        "profile": "standard",
+        "durationMs": 150,
+        "easing": "ease-out",
+        "scaleOnPress": false
+      },
+      "motifs": {
+        "hudBrackets": {
+          "css": "linear-gradient(var(--sp-bracket), var(--sp-bracket)) top left/8px 1px no-repeat, linear-gradient(var(--sp-bracket), var(--sp-bracket)) top left/1px 8px no-repeat, linear-gradient(var(--sp-bracket), var(--sp-bracket)) top right/8px 1px no-repeat, linear-gradient(var(--sp-bracket), var(--sp-bracket)) top right/1px 8px no-repeat, linear-gradient(var(--sp-bracket), var(--sp-bracket)) bottom left/8px 1px no-repeat, linear-gradient(var(--sp-bracket), var(--sp-bracket)) bottom left/1px 8px no-repeat, linear-gradient(var(--sp-bracket), var(--sp-bracket)) bottom right/8px 1px no-repeat, linear-gradient(var(--sp-bracket), var(--sp-bracket)) bottom right/1px 8px no-repeat",
+          "appliesTo": [
+            "cards",
+            "panels",
+            "modules"
+          ]
+        }
+      },
+      "assets": {
+        "logos": "assets/brand/synthetic-precision/",
+        "favicon": "assets/brand/synthetic-precision/mark-dark.svg"
+      },
+      "radiusRoles": {
+        "box": {
+          "token": "--radius-box"
+        },
+        "field": {
+          "token": "--radius-field"
+        },
+        "selector": {
+          "token": "--radius-selector"
+        },
+        "mark": {
+          "token": "--sp-radius-mark",
+          "value": "4px"
+        },
+        "specimen": {
+          "token": "--sp-radius-specimen",
+          "value": "12px"
+        }
+      }
+    }
+  }
+}

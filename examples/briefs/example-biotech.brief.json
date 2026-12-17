@@ -1,0 +1,28 @@
+{
+  "briefVersion": 1,
+  "id": "example-biotech",
+  "name": "ExampleBiotech",
+  "sources": [
+    { "id": "S1", "title": "ExampleBiotech corporate brand guidelines, v4", "kind": "brand-guidelines-pdf", "rights": "Fictional brand for demonstration." }
+  ],
+  "colors": {
+    "primary": "#1f3fbf",
+    "secondary": "#0f8f8f",
+    "neutral": "#1b2233",
+    "background": { "light": "#ffffff" },
+    "palette": { "royal-blue": "#1f3fbf", "lagoon": "#0f8f8f", "ink": "#1b2233", "mist": "#eef2fb" }
+  },
+  "typography": { "sans": "Inter", "display": "Georgia, 'Times New Roman', serif", "headingWeight": 700 },
+  "shape": { "radius": "rounded", "elevation": "shadow" },
+  "voice": {
+    "tone": ["plain", "confident", "precise"],
+    "bannedWords": ["revolutionary", "world-class", "best-in-class"],
+    "emoji": "forbidden",
+    "notes": "ExampleBiotech writes for scientists and patients in the same sentence: short, specific, and free of promotional language."
+  },
+  "rules": [
+    { "text": "Royal blue is the only color used for primary actions.", "source": "S1 p.12" },
+    { "text": "Lagoon is reserved for secondary actions and data highlights, never for body text.", "source": "S1 p.13" },
+    { "text": "Headlines are set in the serif display face; everything else is set in the sans.", "source": "S1 p.18" }
+  ]
+}

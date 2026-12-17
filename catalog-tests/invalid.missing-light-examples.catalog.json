@@ -1,0 +1,273 @@
+{
+  "catalogVersion": 2,
+  "daisyuiVersion": "5.7.16",
+  "engineVersion": "2.0.0",
+  "components": [
+    {
+      "id": "urn:synthetic-precision:component:Button",
+      "name": "Button",
+      "version": 1,
+      "layer": "daisyui-inventory",
+      "source": "daisyui:button",
+      "supportStatus": "pass-through",
+      "description": "Action trigger. Upstream daisyUI button restyled entirely by theme variables.",
+      "classes": [
+        "btn",
+        "btn-primary",
+        "btn-secondary",
+        "btn-ghost",
+        "btn-outline",
+        "btn-xs",
+        "btn-sm",
+        "btn-lg",
+        "btn-disabled"
+      ],
+      "markup": {
+        "skeleton": {
+          "tag": "button",
+          "classes": [
+            "btn"
+          ],
+          "attrs": {
+            "type": "button"
+          },
+          "children": [
+            {
+              "slot": "label"
+            }
+          ]
+        },
+        "slots": {
+          "label": {
+            "description": "Visible action label; text or an icon plus text.",
+            "required": true,
+            "permittedChildren": [
+              "text",
+              "span",
+              "svg"
+            ]
+          }
+        }
+      },
+      "a11y": {
+        "role": "button",
+        "obligations": [
+          {
+            "rule": "accessible-name",
+            "description": "The button must have a non-empty accessible name from its label slot or aria-label."
+          },
+          {
+            "rule": "focus-visible",
+            "description": "Keyboard focus must render the theme ring role, never be suppressed."
+          }
+        ]
+      },
+      "behaviorBoundary": {
+        "kind": "native-html"
+      },
+      "tokenMapping": [
+        "d.primary",
+        "d.primary-content",
+        "s.ring",
+        "--radius-field"
+      ],
+      "examples": {
+        "dark": [
+          "fixtures/button.dark.html"
+        ],
+        "light": [
+          "fixtures/button.light.html"
+        ]
+      },
+      "auditBasis": [
+        {
+          "source": "https://daisyui.com/components/button/",
+          "date": "2026-08-11"
+        },
+        {
+          "source": "WAI-ARIA Button Pattern",
+          "date": "2026-08-11"
+        }
+      ]
+    },
+    {
+      "id": "urn:synthetic-precision:component:LabeledField",
+      "name": "LabeledField",
+      "version": 1,
+      "layer": "sp-overlay",
+      "source": [
+        "daisyui:label",
+        "daisyui:input",
+        "daisyui:validator"
+      ],
+      "supportStatus": "brand-governed",
+      "description": "Recipe: a label bound to a single input with an optional validation message region.",
+      "classes": [
+        "label",
+        "input",
+        "validator",
+        "validator-hint"
+      ],
+      "markup": {
+        "skeleton": {
+          "tag": "div",
+          "children": [
+            {
+              "tag": "label",
+              "classes": [
+                "label"
+              ],
+              "children": [
+                {
+                  "slot": "label-text"
+                }
+              ]
+            },
+            {
+              "slot": "control"
+            },
+            {
+              "tag": "p",
+              "classes": [
+                "validator-hint"
+              ],
+              "children": [
+                {
+                  "slot": "hint"
+                }
+              ]
+            }
+          ]
+        },
+        "slots": {
+          "label-text": {
+            "description": "The field's visible label text.",
+            "required": true,
+            "permittedChildren": [
+              "text"
+            ]
+          },
+          "control": {
+            "description": "Exactly one form control bound to the label via for/id.",
+            "required": true,
+            "permittedChildren": [
+              "input",
+              "select",
+              "textarea"
+            ]
+          },
+          "hint": {
+            "description": "Validation or help text announced with the field.",
+            "required": false,
+            "permittedChildren": [
+              "text"
+            ]
+          }
+        }
+      },
+      "a11y": {
+        "obligations": [
+          {
+            "rule": "label-binding",
+            "description": "The label element must reference the control's id via the for attribute."
+          },
+          {
+            "rule": "error-association",
+            "description": "When the hint carries an error it must be linked to the control with aria-describedby."
+          }
+        ]
+      },
+      "behaviorBoundary": {
+        "kind": "native-html",
+        "wiring": "Consumer assigns matching for/id and aria-describedby values."
+      },
+      "tokenMapping": [
+        "s.text-body",
+        "s.border",
+        "s.text-muted",
+        "d.error"
+      ],
+      "examples": {
+        "dark": [
+          "fixtures/labeled-field.dark.html"
+        ]
+      },
+      "auditBasis": [
+        {
+          "source": "https://daisyui.com/components/input/",
+          "date": "2026-08-11"
+        },
+        {
+          "source": "reviewer: Bo Lora, Gate 1 recipe approval",
+          "date": "2026-08-11"
+        }
+      ]
+    },
+    {
+      "id": "urn:synthetic-precision:component:Hover3d",
+      "name": "Hover3d",
+      "version": 1,
+      "layer": "daisyui-inventory",
+      "source": "daisyui:hover3d",
+      "supportStatus": "restricted",
+      "restrictionReason": "Motion, orientation, performance, and reduced-motion risks require an explicit documented use case (Gate 1 table).",
+      "description": "Upstream 3D hover tilt effect. Discoverable but not endorsed by default.",
+      "classes": [
+        "hover-3d"
+      ],
+      "markup": {
+        "skeleton": {
+          "tag": "div",
+          "classes": [
+            "hover-3d"
+          ],
+          "children": [
+            {
+              "slot": "content"
+            }
+          ]
+        },
+        "slots": {
+          "content": {
+            "description": "The tilted surface; must remain fully readable with the effect disabled.",
+            "required": true,
+            "permittedChildren": [
+              "div",
+              "figure",
+              "img"
+            ]
+          }
+        }
+      },
+      "a11y": {
+        "obligations": [
+          {
+            "rule": "reduced-motion",
+            "description": "The tilt must be disabled under prefers-reduced-motion; content must not depend on the effect."
+          }
+        ]
+      },
+      "behaviorBoundary": {
+        "kind": "css-only"
+      },
+      "tokenMapping": [
+        "s.surface",
+        "s.border-subtle"
+      ],
+      "examples": {
+        "dark": [
+          "fixtures/hover3d.dark.html"
+        ],
+        "light": [
+          "fixtures/hover3d.light.html"
+        ]
+      },
+      "auditBasis": [
+        {
+          "source": "https://daisyui.com/components/hover-3d/",
+          "date": "2026-08-11"
+        }
+      ]
+    }
+  ]
+}

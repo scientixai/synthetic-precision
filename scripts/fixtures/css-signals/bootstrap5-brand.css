@@ -1,0 +1,30 @@
+/* Invented test fixture: a Bootstrap 5 site for a fictional brand ("Kestrel Health").
+   Not taken from any real site. Stock Bootstrap 5.3 tokens with the brand's
+   primary and secondary overridden, a stock-only dark theme block, and a few
+   components that use the overridden tokens. */
+:root,[data-bs-theme=light]{--bs-blue:#0d6efd;--bs-indigo:#6610f2;--bs-purple:#6f42c1;--bs-pink:#d63384;--bs-red:#dc3545;--bs-orange:#fd7e14;--bs-yellow:#ffc107;--bs-green:#198754;--bs-teal:#20c997;--bs-cyan:#0dcaf0;--bs-black:#000;--bs-white:#fff;--bs-gray:#6c757d;--bs-gray-dark:#343a40;--bs-primary:#1d4f73;--bs-secondary:#e2a33b;--bs-success:#198754;--bs-info:#0dcaf0;--bs-warning:#ffc107;--bs-danger:#dc3545;--bs-light:#f8f9fa;--bs-dark:#212529;--bs-primary-rgb:29,79,115;--bs-secondary-rgb:226,163,59;--bs-success-rgb:25,135,84;--bs-danger-rgb:220,53,69;--bs-font-sans-serif:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans","Liberation Sans",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--bs-font-monospace:SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--bs-body-font-family:var(--bs-font-sans-serif);--bs-body-color:#212529;--bs-body-bg:#fff;--bs-border-color:#dee2e6;--bs-border-radius:.375rem;--bs-link-color:#0d6efd;--bs-link-hover-color:#0a58ca;--bs-focus-ring-color:rgba(13,110,253,.25)}
+[data-bs-theme=dark]{color-scheme:dark;--bs-body-color:#dee2e6;--bs-body-bg:#212529;--bs-emphasis-color:#fff;--bs-border-color:#495057;--bs-link-color:#6ea8fe;--bs-link-hover-color:#8bb9fe;--bs-primary-text-emphasis:#6ea8fe;--bs-danger-text-emphasis:#ea868f;--bs-success-text-emphasis:#75b798}
+:root{--brand-font:'Kestrel Sans','Kestrel Sans Fallback',arial,sans-serif;--brand-font-display:'Kestrel Display','Kestrel Display Fallback',arial,sans-serif}
+html,body{font-family:'Kestrel Sans','Kestrel Sans Fallback',arial,sans-serif;font-weight:400}
+h1,h2,h3{font-family:'Kestrel Sans','Kestrel Sans Fallback',arial,sans-serif;font-weight:700}
+.btn{border-radius:24px;font-weight:600}
+.btn-primary{--bs-btn-bg:#1d4f73;--bs-btn-border-color:#1d4f73;--bs-btn-hover-bg:#173f5c;--bs-btn-color:#fff;background-color:#1d4f73;border-color:#1d4f73;color:#fff}
+.btn-secondary{--bs-btn-bg:#e2a33b;--bs-btn-border-color:#e2a33b;background-color:#e2a33b;border-color:#e2a33b;color:#1d4f73}
+.site-header{background:#1d4f73;color:#fff}
+.site-footer{background:#1d4f73;color:#fff}
+.hero{background:#1d4f73;color:#fff}
+.hero .eyebrow{color:#e2a33b}
+.callout{background:#e2a33b;color:#1d4f73;border-radius:24px}
+.card-feature{border:1px solid #e2a33b;border-radius:12px}
+.link-brand{color:#1d4f73}
+.alert-danger{--bs-alert-color:#58151c;--bs-alert-bg:#f8d7da;--bs-alert-border-color:#f1aeb5;color:#58151c;background-color:#f8d7da}
+.navbar-expand-lg .navbar-nav .nav-link{padding-right:.5rem}
+.form-control{border:1px solid #dee2e6;border-radius:.375rem}
+.form-control:focus{box-shadow:0 0 0 .25rem rgba(13,110,253,.25)}
+.dropdown-menu{border-radius:.375rem;box-shadow:0 .5rem 1rem rgba(0,0,0,.15)}
+.offcanvas{background-color:#fff}
+.text-bg-primary{color:#fff!important;background-color:RGBA(13,110,253,1)!important}
+.text-bg-danger{color:#fff!important;background-color:RGBA(220,53,69,1)!important}
+.text-bg-success{color:#fff!important;background-color:RGBA(25,135,84,1)!important}
+.link-primary{color:#0d6efd}
+.btn-outline-primary{--bs-btn-color:#0d6efd;--bs-btn-border-color:#0d6efd}

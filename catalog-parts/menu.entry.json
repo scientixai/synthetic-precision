@@ -1,0 +1,128 @@
+{
+  "id": "urn:synthetic-precision:component:Menu",
+  "name": "Menu",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:menu",
+  "supportStatus": "pass-through",
+  "description": "Vertical or horizontal list navigation with titles, active states, and collapsible submenus.",
+  "classes": [
+    "badge",
+    "btn",
+    "disabled",
+    "dropdown",
+    "dropdown-content",
+    "l1",
+    "l2",
+    "l3",
+    "lg",
+    "md",
+    "menu",
+    "menu-active",
+    "menu-disabled",
+    "menu-dropdown",
+    "menu-dropdown-show",
+    "menu-dropdown-toggle",
+    "menu-focus",
+    "menu-horizontal",
+    "menu-lg",
+    "menu-md",
+    "menu-paged",
+    "menu-sm",
+    "menu-title",
+    "menu-vertical",
+    "menu-xl",
+    "menu-xs",
+    "sm",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "ul",
+      "classes": [
+        "menu"
+      ],
+      "children": [
+        {
+          "tag": "li",
+          "classes": [
+            "menu-title"
+          ],
+          "children": [
+            {
+              "slot": "title"
+            }
+          ]
+        },
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "a",
+              "children": [
+                {
+                  "slot": "item-label"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "slots": {
+      "title": {
+        "description": "Optional non-interactive section heading inside the menu.",
+        "required": false,
+        "permittedChildren": [
+          "text",
+          "span"
+        ]
+      },
+      "item-label": {
+        "description": "Visible label of a menu item link or button.",
+        "required": true,
+        "permittedChildren": [
+          "text",
+          "span",
+          "svg"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "current-item",
+        "description": "The active item must carry aria-current (or menu-active plus aria-current), never color alone."
+      },
+      {
+        "rule": "submenu-semantics",
+        "description": "Collapsible submenus use native details/summary; summaries need accessible names."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "native-html",
+    "wiring": "Collapsible submenus rely on native details/summary; menu-dropdown-show variants are the only JS-toggled path."
+  },
+  "tokenMapping": [
+    "d.base-content",
+    "d.neutral",
+    "d.neutral-content",
+    "--radius-field"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/menu/dark.html"
+    ],
+    "light": [
+      "fixtures/menu/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/menu/",
+      "date": "2026-08-11"
+    }
+  ]
+}

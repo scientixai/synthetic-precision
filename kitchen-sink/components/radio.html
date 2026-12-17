@@ -1,0 +1,50 @@
+<div class="space-y-6">
+  <div class="space-y-2">
+    <fieldset class="flex flex-wrap items-center gap-3">
+      <legend class="ks-caption mb-2">Base: billing cycle</legend>
+      <label class="flex items-center gap-2 text-sm"><input type="radio" name="ks-radio-cycle" class="radio" checked>Monthly</label>
+      <label class="flex items-center gap-2 text-sm"><input type="radio" name="ks-radio-cycle" class="radio">Yearly</label>
+      <label class="flex items-center gap-2 text-sm"><input type="radio" name="ks-radio-cycle" class="radio">Every two years</label>
+    </fieldset>
+  </div>
+  <div class="space-y-2">
+    <fieldset class="flex flex-wrap items-center gap-3">
+      <legend class="ks-caption mb-2">Colors: each option is its own group so every color shows checked</legend>
+      <label class="flex items-center gap-2 text-sm"><input type="radio" name="ks-radio-color-primary" class="radio radio-primary" checked>Primary</label>
+      <label class="flex items-center gap-2 text-sm"><input type="radio" name="ks-radio-color-secondary" class="radio radio-secondary" checked>Secondary</label>
+      <label class="flex items-center gap-2 text-sm"><input type="radio" name="ks-radio-color-accent" class="radio radio-accent" checked>Accent</label>
+      <label class="flex items-center gap-2 text-sm"><input type="radio" name="ks-radio-color-neutral" class="radio radio-neutral" checked>Neutral</label>
+      <label class="flex items-center gap-2 text-sm"><input type="radio" name="ks-radio-color-info" class="radio radio-info" checked>Info</label>
+      <label class="flex items-center gap-2 text-sm"><input type="radio" name="ks-radio-color-success" class="radio radio-success" checked>Success</label>
+      <label class="flex items-center gap-2 text-sm"><input type="radio" name="ks-radio-color-warning" class="radio radio-warning" checked>Warning</label>
+      <label class="flex items-center gap-2 text-sm"><input type="radio" name="ks-radio-color-error" class="radio radio-error" checked>Error</label>
+    </fieldset>
+  </div>
+  <div class="space-y-2">
+    <fieldset class="flex flex-wrap items-center gap-3">
+      <legend class="ks-caption mb-2">Sizes: meeting length</legend>
+      <label class="flex items-center gap-2 text-sm"><input type="radio" name="ks-radio-size" class="radio radio-xs">15 minutes, extra small</label>
+      <label class="flex items-center gap-2 text-sm"><input type="radio" name="ks-radio-size" class="radio radio-sm">30 minutes, small</label>
+      <label class="flex items-center gap-2 text-sm"><input type="radio" name="ks-radio-size" class="radio radio-md" checked>45 minutes, medium</label>
+      <label class="flex items-center gap-2 text-sm"><input type="radio" name="ks-radio-size" class="radio radio-lg">60 minutes, large</label>
+      <label class="flex items-center gap-2 text-sm"><input type="radio" name="ks-radio-size" class="radio radio-xl">90 minutes, extra large</label>
+    </fieldset>
+  </div>
+  <div class="space-y-2">
+    <fieldset class="flex flex-wrap items-center gap-3">
+      <legend class="ks-caption mb-2">States: launch audience</legend>
+      <label class="flex items-center gap-2 text-sm"><input type="radio" name="ks-radio-state" class="radio radio-primary" checked>Everyone</label>
+      <label class="flex items-center gap-2 text-sm"><input type="radio" name="ks-radio-state" class="radio radio-primary">Beta group</label>
+      <label class="flex items-center gap-2 text-sm"><input type="radio" name="ks-radio-state" class="radio" disabled>Disabled</label>
+      <label class="flex items-center gap-2 text-sm"><input type="radio" name="ks-radio-locked" class="radio" disabled checked>Disabled and checked</label>
+    </fieldset>
+  </div>
+  <div class="space-y-2">
+    <fieldset class="flex flex-wrap items-center gap-3">
+      <legend class="ks-caption mb-2">No option chosen yet: plan</legend>
+      <label class="flex items-center gap-2 text-sm"><input type="radio" name="ks-radio-plan" class="radio radio-error" required aria-invalid="true">Starter</label>
+      <label class="flex items-center gap-2 text-sm"><input type="radio" name="ks-radio-plan" class="radio radio-error" aria-invalid="true">Team</label>
+      <span class="text-sm text-error">Choose a plan to continue.</span>
+    </fieldset>
+  </div>
+</div>

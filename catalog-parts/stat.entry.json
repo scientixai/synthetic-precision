@@ -1,0 +1,134 @@
+{
+  "id": "urn:synthetic-precision:component:Stat",
+  "name": "Stat",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:stat",
+  "supportStatus": "pass-through",
+  "description": "Key figure display block with title, value, and description. Read-only presentation restyled by theme variables.",
+  "classes": [
+    "l1",
+    "l2",
+    "l3",
+    "lg",
+    "md",
+    "sm",
+    "stat",
+    "stat-actions",
+    "stat-desc",
+    "stat-figure",
+    "stat-title",
+    "stat-value",
+    "stats",
+    "stats-horizontal",
+    "stats-vertical",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "div",
+      "classes": [
+        "stats"
+      ],
+      "children": [
+        {
+          "tag": "div",
+          "classes": [
+            "stat"
+          ],
+          "children": [
+            {
+              "tag": "div",
+              "classes": [
+                "stat-title"
+              ],
+              "children": [
+                {
+                  "slot": "title"
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "classes": [
+                "stat-value"
+              ],
+              "children": [
+                {
+                  "slot": "value"
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "classes": [
+                "stat-desc"
+              ],
+              "children": [
+                {
+                  "slot": "desc"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "slots": {
+      "title": {
+        "description": "What the figure measures.",
+        "required": true,
+        "permittedChildren": [
+          "text"
+        ]
+      },
+      "value": {
+        "description": "The figure itself.",
+        "required": true,
+        "permittedChildren": [
+          "text",
+          "span"
+        ]
+      },
+      "desc": {
+        "description": "Optional context such as a period or trend.",
+        "required": false,
+        "permittedChildren": [
+          "text",
+          "span"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "reading-order",
+        "description": "Title, value, and description must read as a coherent sequence; the value must never appear without its title."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "css-only"
+  },
+  "tokenMapping": [
+    "d.base-100",
+    "d.base-content",
+    "s.border-subtle",
+    "s.text-muted"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/stat/dark.html"
+    ],
+    "light": [
+      "fixtures/stat/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/stat/",
+      "date": "2026-08-11"
+    }
+  ]
+}

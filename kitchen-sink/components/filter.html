@@ -1,0 +1,53 @@
+<div class="space-y-6">
+  <div class="space-y-2">
+    <p class="ks-caption">Form with reset button</p>
+    <div class="grid gap-3">
+      <form class="filter">
+        <input class="btn btn-square filter-reset" type="reset" value="×" aria-label="Reset invoice filter">
+        <input class="btn" type="radio" name="ks-filter-invoice" aria-label="Paid" value="Paid">
+        <input class="btn" type="radio" name="ks-filter-invoice" aria-label="Due" value="Due">
+        <input class="btn" type="radio" name="ks-filter-invoice" aria-label="Overdue" value="Overdue">
+        <input class="btn" type="radio" name="ks-filter-invoice" aria-label="Draft" value="Draft">
+      </form>
+    </div>
+  </div>
+  <div class="space-y-2">
+    <p class="ks-caption">One option selected</p>
+    <div class="grid gap-3">
+      <form class="filter">
+        <input class="btn btn-square filter-reset" type="reset" value="×" aria-label="Reset schedule filter">
+        <input class="btn" type="radio" name="ks-filter-schedule" aria-label="Today" value="Today">
+        <input class="btn" type="radio" name="ks-filter-schedule" aria-label="This week" value="This week" checked>
+        <input class="btn" type="radio" name="ks-filter-schedule" aria-label="This month" value="This month">
+      </form>
+    </div>
+  </div>
+  <div class="space-y-2">
+    <p class="ks-caption">Without a form, reset as a radio option</p>
+    <div class="grid gap-3">
+      <div class="filter" role="radiogroup" aria-label="Filter launch tasks">
+        <input class="btn filter-reset" type="radio" name="ks-filter-task" aria-label="All tasks" value="All tasks">
+        <input class="btn" type="radio" name="ks-filter-task" aria-label="Design" value="Design">
+        <input class="btn" type="radio" name="ks-filter-task" aria-label="Copy" value="Copy">
+        <input class="btn" type="radio" name="ks-filter-task" aria-label="Engineering" value="Engineering">
+      </div>
+    </div>
+  </div>
+  <div class="space-y-2">
+    <p class="ks-caption">Button colors and sizes</p>
+    <div class="grid gap-3">
+      <form class="filter">
+        <input class="btn btn-sm btn-square filter-reset" type="reset" value="×" aria-label="Reset plan filter">
+        <input class="btn btn-sm btn-primary" type="radio" name="ks-filter-plan" aria-label="Starter" value="Starter">
+        <input class="btn btn-sm btn-secondary" type="radio" name="ks-filter-plan" aria-label="Team" value="Team">
+        <input class="btn btn-sm btn-accent" type="radio" name="ks-filter-plan" aria-label="Company" value="Company">
+      </form>
+      <form class="filter">
+        <input class="btn btn-square btn-outline filter-reset" type="reset" value="×" aria-label="Reset teammate filter">
+        <input class="btn btn-outline" type="radio" name="ks-filter-mate" aria-label="Active" value="Active">
+        <input class="btn btn-outline" type="radio" name="ks-filter-mate" aria-label="Invited" value="Invited">
+        <input class="btn btn-outline" type="radio" name="ks-filter-mate" aria-label="Away" value="Away" disabled>
+      </form>
+    </div>
+  </div>
+</div>

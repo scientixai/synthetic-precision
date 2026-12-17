@@ -1,0 +1,36 @@
+<div class="space-y-6">
+  <div class="space-y-2">
+    <p class="ks-caption">Static month grid in Pikaday markup</p>
+    <div class="pika-single" role="group" aria-label="Launch schedule, November 2026">
+      <div class="pika-lendar">
+        <div class="pika-title">
+          <div class="pika-label" id="ks-calendar-month">November</div>
+          <div class="pika-label">2026</div>
+          <button type="button" class="pika-prev" aria-label="Previous month"></button>
+          <button type="button" class="pika-next" aria-label="Next month"></button>
+        </div>
+        <table class="pika-table" aria-labelledby="ks-calendar-month">
+          <thead>
+            <tr><th scope="col"><abbr title="Sunday">Sun</abbr></th><th scope="col"><abbr title="Monday">Mon</abbr></th><th scope="col"><abbr title="Tuesday">Tue</abbr></th><th scope="col"><abbr title="Wednesday">Wed</abbr></th><th scope="col"><abbr title="Thursday">Thu</abbr></th><th scope="col"><abbr title="Friday">Fri</abbr></th><th scope="col"><abbr title="Saturday">Sat</abbr></th></tr>
+          </thead>
+          <tbody>
+            <tr class="pika-row"><td><button type="button" class="pika-button" aria-label="November 1">1</button></td><td><button type="button" class="pika-button" aria-label="November 2">2</button></td><td><button type="button" class="pika-button" aria-label="November 3">3</button></td><td><button type="button" class="pika-button" aria-label="November 4">4</button></td><td><button type="button" class="pika-button" aria-label="November 5">5</button></td><td><button type="button" class="pika-button" aria-label="November 6">6</button></td><td><button type="button" class="pika-button" aria-label="November 7">7</button></td></tr>
+            <tr class="pika-row"><td><button type="button" class="pika-button" aria-label="November 8">8</button></td><td class="is-startrange"><button type="button" class="pika-button" aria-label="November 9">9</button></td><td class="is-inrange"><button type="button" class="pika-button" aria-label="November 10">10</button></td><td class="is-inrange"><button type="button" class="pika-button" aria-label="November 11">11</button></td><td class="is-inrange"><button type="button" class="pika-button" aria-label="November 12">12</button></td><td class="is-endrange"><button type="button" class="pika-button" aria-label="November 13">13</button></td><td><button type="button" class="pika-button" aria-label="November 14">14</button></td></tr>
+            <tr class="pika-row"><td><button type="button" class="pika-button" aria-label="November 15">15</button></td><td><button type="button" class="pika-button" aria-label="November 16">16</button></td><td class="has-event"><button type="button" class="pika-button" aria-label="November 17">17</button></td><td><button type="button" class="pika-button" aria-label="November 18">18</button></td><td><button type="button" class="pika-button" aria-label="November 19">19</button></td><td class="is-today"><button type="button" class="pika-button" aria-label="November 20" aria-current="date">20</button></td><td><button type="button" class="pika-button" aria-label="November 21">21</button></td></tr>
+            <tr class="pika-row"><td><button type="button" class="pika-button" aria-label="November 22">22</button></td><td><button type="button" class="pika-button" aria-label="November 23">23</button></td><td class="is-selected"><button type="button" class="pika-button" aria-label="November 24, selected">24</button></td><td><button type="button" class="pika-button" aria-label="November 25">25</button></td><td><button type="button" class="pika-button" aria-label="November 26">26</button></td><td class="is-disabled"><button type="button" class="pika-button" aria-label="November 27" disabled>27</button></td><td class="is-disabled"><button type="button" class="pika-button" aria-label="November 28" disabled>28</button></td></tr>
+            <tr class="pika-row"><td><button type="button" class="pika-button" aria-label="November 29">29</button></td><td><button type="button" class="pika-button" aria-label="November 30">30</button></td><td class="is-outside-current-month"><button type="button" class="pika-button" aria-label="December 1">1</button></td><td class="is-outside-current-month"><button type="button" class="pika-button" aria-label="December 2">2</button></td><td class="is-outside-current-month"><button type="button" class="pika-button" aria-label="December 3">3</button></td><td class="is-outside-current-month"><button type="button" class="pika-button" aria-label="December 4">4</button></td><td class="is-outside-current-month"><button type="button" class="pika-button" aria-label="December 5">5</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="text-sm text-base-content/70">Shown: a range from the 9th to the 13th, an event on the 17th, today on the 20th, a selected date on the 24th, two unavailable dates, and days from the next month. This grid is static. In a product, a third-party picker the consumer installs (Cally, Pikaday, or React Day Picker) renders and operates it.</p>
+  </div>
+  <div class="space-y-2">
+    <p class="ks-caption">Native date input</p>
+    <div class="flex flex-wrap items-end gap-3">
+      <label class="flex flex-col gap-1 text-sm" for="ks-calendar-date"><span>Kickoff date</span>
+        <input id="ks-calendar-date" name="ks-calendar-date" type="date" class="input" value="2026-11-24">
+      </label>
+    </div>
+  </div>
+</div>

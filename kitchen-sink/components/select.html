@@ -1,0 +1,48 @@
+<div class="space-y-6">
+  <div class="space-y-2">
+    <p class="ks-caption">Base, placeholder, and option groups</p>
+    <div class="flex flex-wrap items-end gap-3">
+      <div class="flex flex-col gap-1 text-sm"><label for="ks-select-plan">Plan</label><select id="ks-select-plan" name="ks-select-plan" class="select"><option>Starter</option><option selected>Team</option><option>Company</option></select></div>
+      <label class="flex flex-col gap-1 text-sm"><span>Billing cycle</span><select class="select"><option disabled selected>Choose a cycle</option><option>Monthly</option><option>Yearly</option></select></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Meeting room</span><select class="select"><optgroup label="Second floor"><option>Atrium</option><option>Workshop</option></optgroup><optgroup label="Third floor"><option>Studio</option><option>Library</option></optgroup></select></label>
+    </div>
+  </div>
+  <div class="space-y-2">
+    <p class="ks-caption">Label inside and floating label</p>
+    <div class="flex flex-wrap items-center gap-3">
+      <label class="select"><span class="label">Time zone</span><select name="ks-select-zone"><option>Central</option><option>Eastern</option><option>Pacific</option></select></label>
+      <label class="floating-label"><span>Launch region</span><select name="ks-select-region" class="select"><option>North America</option><option>Europe</option><option>Asia Pacific</option></select></label>
+    </div>
+  </div>
+  <div class="space-y-2">
+    <p class="ks-caption">Colors</p>
+    <div class="flex flex-wrap items-center gap-3">
+      <label class="flex flex-col gap-1 text-sm"><span>Primary</span><select class="select select-primary"><option>Starter</option><option selected>Team</option><option>Company</option></select></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Secondary</span><select class="select select-secondary"><option>Starter</option><option selected>Team</option><option>Company</option></select></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Accent</span><select class="select select-accent"><option>Starter</option><option selected>Team</option><option>Company</option></select></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Neutral</span><select class="select select-neutral"><option>Starter</option><option selected>Team</option><option>Company</option></select></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Info</span><select class="select select-info"><option>Starter</option><option selected>Team</option><option>Company</option></select></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Success</span><select class="select select-success"><option>Starter</option><option selected>Team</option><option>Company</option></select></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Warning</span><select class="select select-warning"><option>Starter</option><option selected>Team</option><option>Company</option></select></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Error</span><select class="select select-error"><option>Starter</option><option selected>Team</option><option>Company</option></select></label>
+    </div>
+  </div>
+  <div class="space-y-2">
+    <p class="ks-caption">Sizes</p>
+    <div class="flex flex-wrap items-end gap-3">
+      <label class="flex flex-col gap-1 text-sm"><span>Extra small</span><select class="select select-xs"><option>Starter</option><option selected>Team</option><option>Company</option></select></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Small</span><select class="select select-sm"><option>Starter</option><option selected>Team</option><option>Company</option></select></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Medium</span><select class="select select-md"><option>Starter</option><option selected>Team</option><option>Company</option></select></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Large</span><select class="select select-lg"><option>Starter</option><option selected>Team</option><option>Company</option></select></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Extra large</span><select class="select select-xl"><option>Starter</option><option selected>Team</option><option>Company</option></select></label>
+    </div>
+  </div>
+  <div class="space-y-2">
+    <p class="ks-caption">Ghost and states</p>
+    <div class="flex flex-wrap items-center gap-3">
+      <label class="flex flex-col gap-1 text-sm"><span>Ghost</span><select class="select select-ghost"><option>Starter</option><option selected>Team</option><option>Company</option></select></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Disabled</span><select class="select" disabled><option>Starter</option><option selected>Team</option><option>Company</option></select></label>
+      <label class="flex flex-col gap-1 text-sm"><span>Invalid: choose a plan</span><select class="select select-error" required aria-invalid="true"><option value="" selected>No plan chosen</option><option>Starter</option><option>Team</option></select></label>
+    </div>
+  </div>
+</div>

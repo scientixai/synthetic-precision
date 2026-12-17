@@ -1,0 +1,118 @@
+{
+  "id": "urn:synthetic-precision:component:Mockup",
+  "name": "Mockup",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:mockup",
+  "supportStatus": "brand-governed",
+  "description": "Presentation primitives that frame content as a browser, code terminal, phone, or window. Governed dimension: suitability depends on surface and content, not universal law (Gate 1 table). Single inventory entry; the sub-mockup classes mockup-browser, mockup-code, mockup-phone, and mockup-window live inside it per OQ-5.",
+  "classes": [
+    "input",
+    "l1",
+    "l2",
+    "l3",
+    "mockup-browser",
+    "mockup-browser-toolbar",
+    "mockup-code",
+    "mockup-phone",
+    "mockup-phone-camera",
+    "mockup-phone-display",
+    "mockup-window",
+    "org",
+    "w3"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "div",
+      "classes": [
+        "mockup-browser"
+      ],
+      "children": [
+        {
+          "tag": "div",
+          "classes": [
+            "mockup-browser-toolbar"
+          ],
+          "children": [
+            {
+              "slot": "toolbar"
+            }
+          ]
+        },
+        {
+          "slot": "content"
+        }
+      ]
+    },
+    "slots": {
+      "toolbar": {
+        "description": "Browser-variant toolbar content, typically an address display using the input class.",
+        "required": false,
+        "permittedChildren": [
+          "div",
+          "text"
+        ]
+      },
+      "content": {
+        "description": "The framed content: page body, pre/code lines for mockup-code, or mockup-phone-display children.",
+        "required": true,
+        "permittedChildren": [
+          "div",
+          "pre",
+          "text"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "real-content",
+        "description": "Framed content is real content: code lines, page text, and phone displays must be readable by assistive technology, never flattened into images."
+      },
+      {
+        "rule": "decorative-chrome",
+        "description": "The decorative frame chrome (toolbar dots, camera notch) must not receive accessible names."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "css-only"
+  },
+  "tokenMapping": [
+    "d.base-200",
+    "d.base-300",
+    "d.base-content",
+    "--radius-box"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/mockup/dark.html"
+    ],
+    "light": [
+      "fixtures/mockup/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/mockup-browser/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "https://daisyui.com/components/mockup-code/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "https://daisyui.com/components/mockup-phone/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "https://daisyui.com/components/mockup-window/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "reviewer: Gate 1 brand-governed table (Bo Lora)",
+      "date": "2026-08-11"
+    }
+  ]
+}

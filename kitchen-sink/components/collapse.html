@@ -1,0 +1,113 @@
+<div class="space-y-6">
+  <div>
+    <p class="ks-caption">Base, arrow, and plus (details and summary)</p>
+    <div class="grid gap-3 md:grid-cols-3">
+      <details class="collapse bg-base-100 border border-base-300">
+        <summary class="collapse-title font-semibold">How do I invite my team?</summary>
+        <div class="collapse-content text-sm">
+          <p>Open Workspace settings, choose Members, and send an invite by email. Invites stay valid for seven days.</p>
+        </div>
+      </details>
+      <details class="collapse collapse-arrow bg-base-100 border border-base-300">
+        <summary class="collapse-title font-semibold">Can I change my plan later?</summary>
+        <div class="collapse-content text-sm">
+          <p>Yes. Upgrades apply right away and downgrades apply at the start of the next billing period.</p>
+        </div>
+      </details>
+      <details class="collapse collapse-plus bg-base-100 border border-base-300">
+        <summary class="collapse-title font-semibold">Where are my invoices?</summary>
+        <div class="collapse-content text-sm">
+          <p>Every invoice from {{brand}} is listed under Billing, with a download for each month.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <div>
+    <p class="ks-caption">Checkbox driven and focus driven</p>
+    <div class="grid gap-3 md:grid-cols-2">
+      <div class="collapse collapse-arrow bg-base-100 border border-base-300">
+        <input type="checkbox" id="ks-collapse-check" name="ks-collapse-check" aria-label="Show launch checklist details">
+        <div class="collapse-title font-semibold">Launch checklist details</div>
+        <div class="collapse-content text-sm">
+          <p>Pricing page reviewed, release notes drafted, and the support team briefed for launch day.</p>
+        </div>
+      </div>
+      <div tabindex="0" class="collapse collapse-plus bg-base-100 border border-base-300">
+        <div class="collapse-title font-semibold">Focus this panel to open it</div>
+        <div class="collapse-content text-sm">
+          <p>This panel opens while it has focus and closes when focus moves elsewhere.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <p class="ks-caption">States: forced open and forced closed</p>
+    <div class="grid gap-3 md:grid-cols-2">
+      <div class="collapse collapse-open bg-base-200 border border-base-300">
+        <div class="collapse-title font-semibold">Always open</div>
+        <div class="collapse-content text-sm">
+          <p>The schedule for this week is visible at all times.</p>
+        </div>
+      </div>
+      <div class="collapse collapse-close bg-base-200 border border-base-300">
+        <div class="collapse-title font-semibold">Always closed</div>
+        <div class="collapse-content text-sm">
+          <p>Archived notes stay hidden until an admin restores them.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <p class="ks-caption">Accordion with details name</p>
+    <div class="space-y-2">
+      <details class="collapse collapse-arrow bg-base-100 border border-base-300" name="ks-collapse-faq" open>
+        <summary class="collapse-title font-semibold">What is included in the Starter plan?</summary>
+        <div class="collapse-content text-sm">
+          <p>Three projects, five members, and shared calendars for the whole workspace.</p>
+        </div>
+      </details>
+      <details class="collapse collapse-arrow bg-base-100 border border-base-300" name="ks-collapse-faq">
+        <summary class="collapse-title font-semibold">How does billing work for new members?</summary>
+        <div class="collapse-content text-sm">
+          <p>New seats are charged for the days left in the current period, then at the full rate.</p>
+        </div>
+      </details>
+      <details class="collapse collapse-arrow bg-base-100 border border-base-300" name="ks-collapse-faq">
+        <summary class="collapse-title font-semibold">Can I export my data?</summary>
+        <div class="collapse-content text-sm">
+          <p>Owners can export projects, tasks, and comments as a single archive at any time.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <div>
+    <p class="ks-caption">Accordion with radio inputs</p>
+    <div class="space-y-2">
+      <div class="collapse collapse-plus bg-base-100 border border-base-300">
+        <input type="radio" name="ks-collapse-steps" id="ks-collapse-steps-1" aria-label="Step 1, create a workspace" checked>
+        <div class="collapse-title font-semibold">Step 1, create a workspace</div>
+        <div class="collapse-content text-sm">
+          <p>Name the workspace and pick a time zone for shared schedules.</p>
+        </div>
+      </div>
+      <div class="collapse collapse-plus bg-base-100 border border-base-300">
+        <input type="radio" name="ks-collapse-steps" id="ks-collapse-steps-2" aria-label="Step 2, add a payment method">
+        <div class="collapse-title font-semibold">Step 2, add a payment method</div>
+        <div class="collapse-content text-sm">
+          <p>Add a card or request invoicing. Nothing is charged during the trial.</p>
+        </div>
+      </div>
+      <div class="collapse collapse-plus bg-base-100 border border-base-300">
+        <input type="radio" name="ks-collapse-steps" id="ks-collapse-steps-3" aria-label="Step 3, schedule the kickoff">
+        <div class="collapse-title font-semibold">Step 3, schedule the kickoff</div>
+        <div class="collapse-content text-sm">
+          <p>Choose a date and the team receives a calendar invite with the agenda.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

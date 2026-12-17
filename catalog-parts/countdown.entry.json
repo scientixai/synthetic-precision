@@ -1,0 +1,78 @@
+{
+  "id": "urn:synthetic-precision:component:Countdown",
+  "name": "Countdown",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:countdown",
+  "supportStatus": "pass-through",
+  "description": "Animated numeric display driven by the --value custom property.",
+  "classes": [
+    "countdown",
+    "l1",
+    "l2",
+    "l3"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "span",
+      "classes": [
+        "countdown"
+      ],
+      "children": [
+        {
+          "tag": "span",
+          "attrs": {
+            "aria-live": "polite"
+          },
+          "children": [
+            {
+              "slot": "value"
+            }
+          ]
+        }
+      ]
+    },
+    "slots": {
+      "value": {
+        "description": "The visible digits; must stay in sync with the --value custom property and the aria-label.",
+        "required": true,
+        "permittedChildren": [
+          "text"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "aria-label-sync",
+        "description": "The rolled digits are CSS-rendered; aria-label must always carry the current value for assistive technology."
+      },
+      {
+        "rule": "reduced-motion",
+        "description": "The digit roll animation must be disabled under prefers-reduced-motion."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "app-js",
+    "wiring": "Consumer JS updates the --value custom property and the aria-label on each tick."
+  },
+  "tokenMapping": [
+    "d.base-content"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/countdown/dark.html"
+    ],
+    "light": [
+      "fixtures/countdown/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/countdown/",
+      "date": "2026-08-11"
+    }
+  ]
+}

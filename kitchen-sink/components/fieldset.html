@@ -1,0 +1,47 @@
+<div class="space-y-6">
+  <div class="space-y-2">
+    <p class="ks-caption">Base with legend and helper text</p>
+    <div class="grid gap-3">
+      <fieldset class="fieldset w-full max-w-xs">
+        <legend class="fieldset-legend">Workspace name</legend>
+        <input id="ks-fieldset-workspace" name="ks-fieldset-workspace" type="text" class="input" placeholder="Launch team" aria-label="Workspace name">
+        <p class="fieldset-label">You can change this later in settings.</p>
+      </fieldset>
+    </div>
+  </div>
+  <div class="space-y-2">
+    <p class="ks-caption">Boxed with several controls</p>
+    <div class="grid gap-3">
+      <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-full max-w-xs border p-4">
+        <legend class="fieldset-legend">Billing contact</legend>
+        <label class="label" for="ks-fieldset-name">Full name</label>
+        <input id="ks-fieldset-name" name="ks-fieldset-name" type="text" class="input" placeholder="Name on the invoice">
+        <label class="label" for="ks-fieldset-email">Work email</label>
+        <input id="ks-fieldset-email" name="ks-fieldset-email" type="email" class="input" placeholder="billing@example.com">
+        <label class="label" for="ks-fieldset-plan">Plan</label>
+        <select id="ks-fieldset-plan" name="ks-fieldset-plan" class="select"><option>Starter</option><option selected>Team</option><option>Company</option></select>
+        <label class="label text-base-content"><input type="checkbox" name="ks-fieldset-receipts" class="checkbox checkbox-sm" checked>Send receipts to this address</label>
+        <button type="button" class="btn btn-neutral mt-2">Save contact</button>
+        <p class="fieldset-label">{{brand}} sends one invoice per month.</p>
+      </fieldset>
+    </div>
+  </div>
+  <div class="space-y-2">
+    <p class="ks-caption">Inline row and disabled group</p>
+    <div class="flex flex-wrap items-start gap-4">
+      <fieldset class="fieldset bg-base-100 border-base-300 rounded-box border p-4">
+        <legend class="fieldset-legend">Invite a teammate</legend>
+        <div class="flex flex-wrap gap-2">
+          <input name="ks-fieldset-invite" type="email" class="input" placeholder="teammate@example.com" aria-label="Teammate email">
+          <button type="button" class="btn btn-primary">Send invite</button>
+        </div>
+      </fieldset>
+      <fieldset class="fieldset bg-base-100 border-base-300 rounded-box border p-4" disabled>
+        <legend class="fieldset-legend">Meeting reminders (locked by your admin)</legend>
+        <label class="label"><input type="checkbox" name="ks-fieldset-remind" class="toggle toggle-sm" checked disabled>Remind me 10 minutes before</label>
+        <label class="label" for="ks-fieldset-zone">Time zone</label>
+        <input id="ks-fieldset-zone" name="ks-fieldset-zone" type="text" class="input" value="Central Time" disabled>
+      </fieldset>
+    </div>
+  </div>
+</div>

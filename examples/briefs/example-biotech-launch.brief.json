@@ -1,0 +1,21 @@
+{
+  "briefVersion": 1,
+  "id": "example-biotech-launch",
+  "name": "ExampleBiotech Launch",
+  "sources": [
+    { "id": "S1", "title": "Launch product identity deck from the agency", "kind": "brand-guidelines-pdf", "rights": "Fictional brand for demonstration." }
+  ],
+  "colors": {
+    "primary": { "light": "#d6336c", "dark": "#f06595" },
+    "secondary": { "light": "#0f8f8f", "dark": "#38c9c9" },
+    "accent": "#ffd43b",
+    "background": { "light": "#fffafc", "dark": "#1a1016" },
+    "palette": { "launch-pink": "#d6336c", "launch-teal": "#0f8f8f", "sunbeam": "#ffd43b" }
+  },
+  "typography": { "sans": "Inter", "headingWeight": 800, "uppercaseLabels": true },
+  "shape": { "radius": "pill", "elevation": "flat" },
+  "voice": { "tone": ["warm", "energetic", "direct"], "emoji": "forbidden" },
+  "rules": [
+    { "text": "The launch brand shares the corporate typeface and never appears on the same surface as the corporate royal blue.", "source": "S1 p.6" }
+  ]
+}

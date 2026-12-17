@@ -1,0 +1,78 @@
+/* ============================================================
+   Synthetic Precision neutral typography tokens.
+   Brand neutral defaults on :root. A theme overrides any of them in
+   its own tokens/<theme id>.css, scoped to [data-theme="<id>"].
+   Families are the platform system stacks: no webfont is loaded
+   unless a theme self-hosts one.
+   ============================================================ */
+
+:root {
+  /* ---- Families ---- */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* ---- Weights ---- */
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;    /* labels, nav */
+  --weight-semibold: 600;  /* headlines */
+  --weight-bold: 700;      /* display, data numerals */
+  --weight-extrabold: 800;
+
+  /* ---- Role-based scale  ---- */
+  --display-lg: 48px;      /* mobile: 32px */
+  --headline-lg: 32px;     /* mobile: 24px */
+  --headline-md: 24px;
+  --body-lg: 18px;
+  --body-md: 16px;
+  --label-md: 14px;
+  --label-sm: 12px;
+
+  /* ---- Generic scale (kept for components/cards) ---- */
+  --text-xs: 0.75rem;      /* 12 */
+  --text-sm: 0.875rem;     /* 14 */
+  --text-base: 1rem;       /* 16 */
+  --text-lg: 1.125rem;     /* 18 */
+  --text-xl: 1.25rem;      /* 20 */
+  --text-2xl: 1.5rem;      /* 24 */
+  --text-3xl: 1.875rem;    /* 30 */
+  --text-4xl: 2.25rem;     /* 36 */
+  --text-5xl: 3rem;        /* 48 */
+  --text-6xl: 3.75rem;     /* 60 */
+  --text-7xl: 4.5rem;      /* 72 */
+  --text-label: 0.6875rem; /* 11 · micro labels */
+  --text-label-sm: 0.625rem;
+
+  /* ---- Line heights ---- */
+  --leading-none: 1;
+  --leading-tight: 1.1;    /* display */
+  --leading-snug: 1.2;     /* headlines / labels */
+  --leading-normal: 1.3;
+  --leading-relaxed: 1.6;  /* body */
+
+  /* ---- Letter spacing ---- */
+  --tracking-tighter: -0.02em; /* display */
+  --tracking-tight: -0.01em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.05em;     /* label-md */
+  --tracking-wider: 0.08em;
+  --tracking-widest: 0.14em;   /* uppercase data captions */
+  --tracking-mono-hero: 0.2em;
+
+  /* ---- Semantic roles ---- */
+  --display-family: var(--font-display);
+  --display-weight: var(--weight-bold);
+  --display-tracking: var(--tracking-tighter);
+
+  --kicker-family: var(--font-sans);
+  --kicker-size: var(--label-sm);
+  --kicker-weight: var(--weight-bold);
+  --kicker-tracking: var(--tracking-widest);
+  --kicker-transform: uppercase; /* @kind other */
+
+  --body-family: var(--font-sans);
+  --body-size: var(--body-lg);
+  --body-leading: var(--leading-relaxed);
+  --body-color: var(--text-body);
+}

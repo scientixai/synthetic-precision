@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://syntheticprecision.design/schemas/brand-brief.schema.json",
+  "title": "Synthetic Precision BrandBrief",
+  "description": "What a reader extracted from a brand source, before derivation. It records only what the source states; derive_theme supplies every other value and reports what it derived or adjusted.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "colors"],
+  "properties": {
+    "briefVersion": { "const": 1 },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+      "not": { "anyOf": [{ "enum": ["light", "dark", "system"] }, { "pattern": "-(light|dark|system)$" }] },
+      "description": "Theme id: the brand's name in kebab case. Never a mode."
+    },
+    "name": { "type": "string", "minLength": 1, "description": "The brand's display name as the source writes it." },
+    "attributedTo": { "type": "string", "description": "The person or group responsible for this brand, as a principal reference." },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^S[0-9]+$" },
+          "title": { "type": "string" },
+          "kind": { "enum": ["brand-guidelines-pdf", "website", "image", "daisyui-theme", "design-file", "other"] },
+          "uri": { "type": "string" },
+          "path": { "type": "string", "description": "Local path, used only to record the file's sha256. The file is never copied." },
+          "sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+          "contentSha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$", "description": "For a source read from a URL: the hash of the HTML and CSS as fetched, reported by extract_css_signals. Recorded with retrievedAt." },
+          "retrievedAt": { "type": "string" },
+          "providedBy": { "type": "string" },
+          "rights": { "type": "string" }
+        }
+      }
+    },
+    "colors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primary"],
+      "properties": {
+        "primary": { "$ref": "#/$defs/brandColor" },
+        "secondary": { "$ref": "#/$defs/brandColor" },
+        "accent": { "$ref": "#/$defs/brandColor" },
+        "neutral": { "$ref": "#/$defs/brandColor" },
+        "info": { "$ref": "#/$defs/brandColor" },
+        "success": { "$ref": "#/$defs/brandColor" },
+        "warning": { "$ref": "#/$defs/brandColor" },
+        "error": { "$ref": "#/$defs/brandColor" },
+        "background": { "$ref": "#/$defs/perMode", "description": "Page background per mode, when the source states one." },
+        "text": { "$ref": "#/$defs/perMode", "description": "Body text color per mode, when the source states one." },
+        "modes": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Exact daisyUI role values per mode, for sources that define roles directly (a daisyUI theme, a site's dark stylesheet).",
+          "properties": { "light": { "$ref": "#/$defs/roleOverrides" }, "dark": { "$ref": "#/$defs/roleOverrides" } }
+        },
+        "palette": {
+          "type": "object",
+          "description": "The source's named colors, verbatim.",
+          "propertyNames": { "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$" },
+          "additionalProperties": { "$ref": "#/$defs/color" }
+        }
+      }
+    },
+    "typography": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sans": { "type": "string" },
+        "display": { "type": "string" },
+        "mono": { "type": "string" },
+        "headingWeight": { "type": "integer", "minimum": 100, "maximum": 900 },
+        "uppercaseLabels": { "type": "boolean" },
+        "roles": { "type": "object", "description": "A full type scale in the theme manifest's typography.roles shape, when the source specifies one." },
+        "fontFiles": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              { "type": "string" },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["path"],
+                "properties": { "path": { "type": "string" }, "family": { "type": "string" }, "weight": { "type": ["integer", "string"] }, "style": { "enum": ["normal", "italic"] } }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "shape": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "radius": {
+          "anyOf": [
+            { "enum": ["sharp", "subtle", "rounded", "pill"] },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["selector", "field", "box"],
+              "properties": { "selector": { "$ref": "#/$defs/length" }, "field": { "$ref": "#/$defs/length" }, "box": { "$ref": "#/$defs/length" }, "full": { "enum": ["circles-only", "allowed"] } }
+            }
+          ]
+        },
+        "borderWidthPx": { "type": "integer", "minimum": 0, "maximum": 4 },
+        "elevation": { "enum": ["flat", "shadow", "border+glow"] },
+        "depth": { "enum": [0, 1] },
+        "noise": { "enum": [0, 1] }
+      }
+    },
+    "spacing": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Layout numbers the source states, in pixels. Leave a field out when the source is silent; the engine then uses its generic scale and records a gap.",
+      "properties": {
+        "basePx": { "type": "integer", "minimum": 1, "maximum": 8 },
+        "containerPx": { "type": "integer", "minimum": 320 },
+        "containerWidePx": { "type": "integer", "minimum": 320 },
+        "measurePx": { "type": "integer", "minimum": 320 },
+        "gutterPx": { "type": "integer", "minimum": 0 },
+        "sectionPx": { "type": "integer", "minimum": 0 },
+        "density": { "enum": ["compact", "default", "comfortable"] }
+      }
+    },
+    "motion": { "type": "object", "additionalProperties": false, "properties": { "profile": { "enum": ["calm", "standard", "expressive"] }, "durationMs": { "type": "integer", "minimum": 0, "maximum": 1000 } } },
+    "logo": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "files": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              { "type": "string" },
+              { "type": "object", "additionalProperties": false, "required": ["path"], "properties": { "path": { "type": "string" }, "variant": { "enum": ["light", "dark", "mark", "any"] }, "alt": { "type": "string" } } }
+            ]
+          }
+        },
+        "favicon": { "type": "string" }
+      }
+    },
+    "voice": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tone": { "type": "array", "items": { "type": "string" } },
+        "bannedWords": { "type": "array", "items": { "type": "string" } },
+        "bannedCharacters": { "type": "array", "items": { "type": "string" } },
+        "emoji": { "enum": ["forbidden", "allowed"] },
+        "notes": { "type": "string" }
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": { "type": "object", "additionalProperties": false, "required": ["text"], "properties": { "text": { "type": "string" }, "source": { "type": "string" } } }
+    },
+    "extraction": { "type": "object", "additionalProperties": false, "properties": { "model": { "type": "string" }, "notes": { "type": "string" } } }
+  },
+  "$defs": {
+    "color": { "type": "string", "pattern": "^(#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?([0-9a-fA-F]{2})?|(rgba?|hsla?|oklch)\\([^()]+\\))$" },
+    "perMode": { "type": "object", "additionalProperties": false, "minProperties": 1, "properties": { "light": { "$ref": "#/$defs/color" }, "dark": { "$ref": "#/$defs/color" } } },
+    "brandColor": { "anyOf": [{ "$ref": "#/$defs/color" }, { "$ref": "#/$defs/perMode" }] },
+    "roleOverrides": {
+      "type": "object",
+      "propertyNames": { "enum": ["base-100", "base-200", "base-300", "base-content", "primary", "primary-content", "secondary", "secondary-content", "accent", "accent-content", "neutral", "neutral-content", "info", "info-content", "success", "success-content", "warning", "warning-content", "error", "error-content"] },
+      "additionalProperties": { "$ref": "#/$defs/color" }
+    },
+    "length": { "type": "string", "pattern": "^\\d+(\\.\\d+)?(px|rem)$" }
+  }
+}

@@ -1,0 +1,128 @@
+<div class="space-y-6">
+  <div class="grid gap-6 md:grid-cols-3">
+    <div class="space-y-2">
+      <p class="ks-caption">Base with title, active, and disabled</p>
+      <ul class="menu bg-base-200 rounded-box w-full">
+        <li class="menu-title">Workspace</li>
+        <li><a href="#">Overview</a></li>
+        <li><a href="#" class="menu-active" aria-current="page">Launch plan</a></li>
+        <li><a href="#">Team calendar</a></li>
+        <li class="menu-disabled"><a aria-disabled="true">Archived projects</a></li>
+        <li class="menu-title">Account</li>
+        <li><a href="#">Billing</a></li>
+        <li><button type="button" class="menu-focus">Focused style</button></li>
+      </ul>
+    </div>
+    <div class="space-y-2">
+      <p class="ks-caption">Icons and badges</p>
+      <ul class="menu bg-base-200 rounded-box w-full">
+        <li>
+          <a href="#">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>
+            Inbox
+            <span class="badge badge-sm badge-primary">12 new</span>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16v13H4zM4 11h16M8 4v4M16 4v4"/></svg>
+            Meetings
+            <span class="badge badge-sm">3 today</span>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>
+            Invoices
+            <span class="badge badge-sm badge-warning">1 overdue</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <div class="space-y-2">
+      <p class="ks-caption">Nested and collapsible submenus</p>
+      <ul class="menu bg-base-200 rounded-box w-full">
+        <li><a href="#">Dashboard</a></li>
+        <li>
+          <details open>
+            <summary>Projects</summary>
+            <ul>
+              <li><a href="#">Spring launch</a></li>
+              <li><a href="#">Website refresh</a></li>
+              <li>
+                <details>
+                  <summary>Archived</summary>
+                  <ul>
+                    <li><a href="#">Holiday campaign</a></li>
+                  </ul>
+                </details>
+              </li>
+            </ul>
+          </details>
+        </li>
+        <li>
+          <span class="menu-title">Always open group</span>
+          <ul>
+            <li><a href="#">Members</a></li>
+            <li><a href="#">Roles</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="space-y-2">
+    <p class="ks-caption">Horizontal, with a submenu</p>
+    <ul class="menu menu-horizontal bg-base-200 rounded-box">
+      <li><a href="#" class="menu-active" aria-current="page">Home</a></li>
+      <li><a href="#">Schedule</a></li>
+      <li>
+        <details>
+          <summary>Billing</summary>
+          <ul class="bg-base-100 rounded-box z-1 w-48 p-2">
+            <li><a href="#">Invoices</a></li>
+            <li><a href="#">Payment methods</a></li>
+          </ul>
+        </details>
+      </li>
+      <li class="menu-disabled"><a aria-disabled="true">Reports</a></li>
+    </ul>
+  </div>
+  <div class="space-y-2">
+    <p class="ks-caption">Vertical on small screens, horizontal from large</p>
+    <ul class="menu menu-vertical lg:menu-horizontal bg-base-200 rounded-box">
+      <li><a href="#">Plans</a></li>
+      <li><a href="#">Seats</a></li>
+      <li><a href="#">Receipts</a></li>
+    </ul>
+  </div>
+  <div class="space-y-2">
+    <p class="ks-caption">Sizes</p>
+    <div class="flex flex-wrap items-start gap-4">
+      <ul class="menu menu-xs bg-base-200 rounded-box w-40">
+        <li class="menu-title">Extra small</li>
+        <li><a href="#">Tasks</a></li>
+        <li><a href="#">Calendar</a></li>
+      </ul>
+      <ul class="menu menu-sm bg-base-200 rounded-box w-40">
+        <li class="menu-title">Small</li>
+        <li><a href="#">Tasks</a></li>
+        <li><a href="#">Calendar</a></li>
+      </ul>
+      <ul class="menu menu-md bg-base-200 rounded-box w-44">
+        <li class="menu-title">Medium</li>
+        <li><a href="#">Tasks</a></li>
+        <li><a href="#">Calendar</a></li>
+      </ul>
+      <ul class="menu menu-lg bg-base-200 rounded-box w-48">
+        <li class="menu-title">Large</li>
+        <li><a href="#">Tasks</a></li>
+        <li><a href="#">Calendar</a></li>
+      </ul>
+      <ul class="menu menu-xl bg-base-200 rounded-box w-56">
+        <li class="menu-title">Extra large</li>
+        <li><a href="#">Tasks</a></li>
+        <li><a href="#">Calendar</a></li>
+      </ul>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,123 @@
+{
+  "id": "urn:synthetic-precision:component:Navbar",
+  "name": "Navbar",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:navbar",
+  "supportStatus": "pass-through",
+  "description": "Top app bar layout shell with start, center, and end regions. Layout-only upstream; surface color comes from the consumer.",
+  "classes": [
+    "l1",
+    "l2",
+    "l3",
+    "lg",
+    "md",
+    "navbar",
+    "navbar-center",
+    "navbar-end",
+    "navbar-start",
+    "sm",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "nav",
+      "classes": [
+        "navbar"
+      ],
+      "children": [
+        {
+          "tag": "div",
+          "classes": [
+            "navbar-start"
+          ],
+          "children": [
+            {
+              "slot": "start"
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "classes": [
+            "navbar-center"
+          ],
+          "children": [
+            {
+              "slot": "center"
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "classes": [
+            "navbar-end"
+          ],
+          "children": [
+            {
+              "slot": "end"
+            }
+          ]
+        }
+      ]
+    },
+    "slots": {
+      "start": {
+        "description": "Leading region, typically brand or primary navigation trigger.",
+        "required": true,
+        "permittedChildren": [
+          "a",
+          "button",
+          "div",
+          "text"
+        ]
+      },
+      "center": {
+        "description": "Optional centered region.",
+        "required": false,
+        "permittedChildren": [
+          "a",
+          "button",
+          "div",
+          "text"
+        ]
+      },
+      "end": {
+        "description": "Trailing region, typically actions or account controls.",
+        "required": false,
+        "permittedChildren": [
+          "a",
+          "button",
+          "div",
+          "text"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "landmark",
+        "description": "Render as a nav landmark; give it an aria-label when the page has more than one navigation region."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "css-only"
+  },
+  "tokenMapping": [],
+  "examples": {
+    "dark": [
+      "fixtures/navbar/dark.html"
+    ],
+    "light": [
+      "fixtures/navbar/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/navbar/",
+      "date": "2026-08-11"
+    }
+  ]
+}

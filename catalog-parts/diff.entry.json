@@ -1,0 +1,123 @@
+{
+  "id": "urn:synthetic-precision:component:Diff",
+  "name": "Diff",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:diff",
+  "supportStatus": "pass-through",
+  "description": "Side-by-side before and after comparison with a draggable resizer.",
+  "classes": [
+    "diff",
+    "diff-item-1",
+    "diff-item-2",
+    "diff-resizer",
+    "l1",
+    "l2",
+    "l3",
+    "lg",
+    "md",
+    "sm",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "figure",
+      "classes": [
+        "diff"
+      ],
+      "attrs": {
+        "tabindex": "0"
+      },
+      "children": [
+        {
+          "tag": "div",
+          "classes": [
+            "diff-item-1"
+          ],
+          "attrs": {
+            "role": "img"
+          },
+          "children": [
+            {
+              "slot": "before"
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "classes": [
+            "diff-item-2"
+          ],
+          "attrs": {
+            "role": "img"
+          },
+          "children": [
+            {
+              "slot": "after"
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "classes": [
+            "diff-resizer"
+          ]
+        }
+      ]
+    },
+    "slots": {
+      "before": {
+        "description": "The first compared panel.",
+        "required": true,
+        "permittedChildren": [
+          "img",
+          "div",
+          "text"
+        ]
+      },
+      "after": {
+        "description": "The second compared panel.",
+        "required": true,
+        "permittedChildren": [
+          "img",
+          "div",
+          "text"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "panel-description",
+        "description": "Each compared panel needs an accessible description via aria-label on its role=img wrapper or alt on its image."
+      },
+      {
+        "rule": "no-drag-dependency",
+        "description": "The resizer is pointer-driven; the comparison must be understandable without dragging."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "css-only"
+  },
+  "tokenMapping": [
+    "d.base-100",
+    "d.base-content",
+    "--radius-box"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/diff/dark.html"
+    ],
+    "light": [
+      "fixtures/diff/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/diff/",
+      "date": "2026-08-11"
+    }
+  ]
+}

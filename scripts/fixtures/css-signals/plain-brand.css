@@ -1,0 +1,24 @@
+/* Invented test fixture: a site with no CSS framework for a fictional brand
+   ("Harbor Lane"). Not taken from any real site. Type stacks are wrapped in
+   var(); one fill color dominates; a second hue appears as fills; a third
+   appears only on edges (borders and outlines) and is used more often than
+   the second, so ranking must still prefer the fill. */
+:root{--typeface-base:"Harbor Grotesk","Helvetica Neue",Helvetica,Arial,Verdana,sans-serif;--typeface-display:"Harbor Grotesk","Helvetica Neue",Arial,sans-serif;--copy-weight:400;--copy-bold-weight:700;--shadow-color:rgba(30,28,24,.15)}
+:root{--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--radius-pill:999px;--radius-card:8px}
+body{font-family:var(--typeface-base,"Harbor Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif);color:#24211c;background:#fffdf7}
+h1,h2,h3{font-family:var(--typeface-display,"Harbor Grotesk",Arial,sans-serif);font-weight:var(--copy-bold-weight)}
+.masthead{background-color:#f2c230;color:#24211c}
+.promo{background-color:#f2c230;color:#24211c}
+.cta{font-family:var(--typeface-base,"Harbor Grotesk",sans-serif);background-color:#f2c230;color:#24211c;border-radius:var(--radius-pill)}
+.banner{background-color:#f2c230}
+.tile--highlight{background-color:#f2c230}
+.footer{background-color:#24211c;color:#fffdf7}
+.panel--accent{background-color:#2e6f6a;color:#fff}
+.button--secondary{background-color:#2e6f6a;color:#fff;border-radius:var(--radius-pill)}
+.chip{border:1px solid #8fc9c1}
+.card{border:1px solid #8fc9c1;border-radius:var(--radius-card);box-shadow:0 4px 12px 0 var(--shadow-color)}
+.input{border:1px solid #8fc9c1}
+.input:focus{outline:2px solid #8fc9c1}
+.divider{border-top:1px solid #8fc9c1}
+.table td{border-bottom:1px solid #8fc9c1}
+.link{color:#2e6f6a}

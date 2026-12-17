@@ -1,0 +1,117 @@
+{
+  "id": "urn:synthetic-precision:component:Radio",
+  "name": "Radio",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:radio",
+  "supportStatus": "pass-through",
+  "description": "Native radio input restyled by theme variables.",
+  "classes": [
+    "l1",
+    "l2",
+    "l3",
+    "lg",
+    "md",
+    "radio",
+    "radio-accent",
+    "radio-error",
+    "radio-info",
+    "radio-lg",
+    "radio-md",
+    "radio-neutral",
+    "radio-primary",
+    "radio-secondary",
+    "radio-sm",
+    "radio-success",
+    "radio-warning",
+    "radio-xl",
+    "radio-xs",
+    "sm",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "fieldset",
+      "children": [
+        {
+          "tag": "legend",
+          "children": [
+            {
+              "slot": "legend"
+            }
+          ]
+        },
+        {
+          "tag": "label",
+          "children": [
+            {
+              "tag": "input",
+              "classes": [
+                "radio"
+              ],
+              "attrs": {
+                "type": "radio",
+                "name": "group"
+              }
+            },
+            {
+              "slot": "option-label"
+            }
+          ]
+        }
+      ]
+    },
+    "slots": {
+      "legend": {
+        "description": "Question or group name for the radio set.",
+        "required": true,
+        "permittedChildren": [
+          "text",
+          "span"
+        ]
+      },
+      "option-label": {
+        "description": "Visible label of one option, associated by wrapping label.",
+        "required": true,
+        "permittedChildren": [
+          "text",
+          "span"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "group-label",
+        "description": "Radio sets are grouped by fieldset/legend (or role radiogroup with a label); every input shares one name."
+      },
+      {
+        "rule": "option-label",
+        "description": "Each radio input has a visible associated label; color alone never distinguishes the checked state."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "native-html"
+  },
+  "tokenMapping": [
+    "d.base-content",
+    "d.primary",
+    "--radius-selector"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/radio/dark.html"
+    ],
+    "light": [
+      "fixtures/radio/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/radio/",
+      "date": "2026-08-11"
+    }
+  ]
+}

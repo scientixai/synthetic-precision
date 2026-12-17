@@ -1,0 +1,7 @@
+{
+  "name": "fx-vite-svelte",
+  "devDependencies": {
+    "svelte": "5.0.0",
+    "vite": "6.0.0"
+  }
+}

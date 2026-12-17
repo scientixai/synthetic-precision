@@ -1,0 +1,29 @@
+<!-- Derived from catalog.json canonical examples (fan-out, task 5.1, batch C). -->
+<!doctype html>
+<html lang="en" data-theme="default" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<title>Megamenu (dark)</title>
+<link rel="stylesheet" href="../../dist/synthetic-precision.css">
+</head>
+<body style="background: var(--background); color: var(--text-primary); padding: 24px;">
+<nav class="megamenu" aria-label="Trial operations">
+  <button type="button" popovertarget="mm-studies">Studies</button>
+  <div popover id="mm-studies">
+    <ul class="menu">
+      <li class="menu-title">Active protocols</li>
+      <li><a href="#sxp-204">SXP-204 renal cohort</a></li>
+      <li><a href="#sxp-217">SXP-217 oncology basket</a></li>
+    </ul>
+  </div>
+  <button type="button" popovertarget="mm-sites">Sites</button>
+  <div popover id="mm-sites">
+    <ul class="menu">
+      <li><a href="#site-roster">Site roster</a></li>
+      <li><a href="#monitoring">Monitoring visits</a></li>
+    </ul>
+  </div>
+</nav>
+<p>Panels open through the native popover API; nothing is expanded in this static fixture.</p>
+</body>
+</html>

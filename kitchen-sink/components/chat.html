@@ -1,0 +1,86 @@
+<div class="space-y-6">
+  <div>
+    <p class="ks-caption">Start and end, with avatar, header, and footer</p>
+    <div class="max-w-2xl">
+      <div class="chat chat-start">
+        <div class="chat-image avatar avatar-placeholder">
+          <div class="bg-neutral text-neutral-content w-10 rounded-full"><span class="text-xs">PM</span></div>
+        </div>
+        <div class="chat-header">Product manager <time class="text-xs opacity-60" datetime="09:12">9:12</time></div>
+        <div class="chat-bubble">Is the pricing page ready for review before the launch?</div>
+        <div class="chat-footer opacity-60">Delivered</div>
+      </div>
+      <div class="chat chat-end">
+        <div class="chat-image avatar avatar-placeholder">
+          <div class="bg-primary text-primary-content w-10 rounded-full"><span class="text-xs">DL</span></div>
+        </div>
+        <div class="chat-header">Design lead <time class="text-xs opacity-60" datetime="09:14">9:14</time></div>
+        <div class="chat-bubble">Almost. The annual plan table still needs the new seat prices.</div>
+        <div class="chat-footer opacity-60">Seen at 9:15</div>
+      </div>
+      <div class="chat chat-start">
+        <div class="chat-image avatar avatar-placeholder">
+          <div class="bg-neutral text-neutral-content w-10 rounded-full"><span class="text-xs">PM</span></div>
+        </div>
+        <div class="chat-header">Product manager <time class="text-xs opacity-60" datetime="09:16">9:16</time></div>
+        <div class="chat-bubble">Great. I will book thirty minutes on Thursday to walk through it together.</div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <p class="ks-caption">Without avatar</p>
+    <div class="max-w-2xl">
+      <div class="chat chat-start">
+        <div class="chat-header">Support</div>
+        <div class="chat-bubble">Thanks for writing to {{brand}}. How can we help with your invoice?</div>
+      </div>
+      <div class="chat chat-end">
+        <div class="chat-header">You</div>
+        <div class="chat-bubble">I was charged for twelve seats and we only use ten.</div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <p class="ks-caption">Bubble colors</p>
+    <div class="grid gap-x-8 md:grid-cols-2">
+      <div>
+        <div class="chat chat-start">
+          <div class="chat-header">Scheduler</div>
+          <div class="chat-bubble chat-bubble-neutral">Neutral: standup moved to 10:00.</div>
+        </div>
+        <div class="chat chat-start">
+          <div class="chat-header">Scheduler</div>
+          <div class="chat-bubble chat-bubble-primary">Primary: the launch review is on Thursday.</div>
+        </div>
+        <div class="chat chat-start">
+          <div class="chat-header">Scheduler</div>
+          <div class="chat-bubble chat-bubble-secondary">Secondary: two guests were added to the invite.</div>
+        </div>
+        <div class="chat chat-start">
+          <div class="chat-header">Scheduler</div>
+          <div class="chat-bubble chat-bubble-accent">Accent: the main room is booked for an hour.</div>
+        </div>
+      </div>
+      <div>
+        <div class="chat chat-end">
+          <div class="chat-header">Billing assistant</div>
+          <div class="chat-bubble chat-bubble-info">Info: your next invoice is issued on the 1st.</div>
+        </div>
+        <div class="chat chat-end">
+          <div class="chat-header">Billing assistant</div>
+          <div class="chat-bubble chat-bubble-success">Success: payment received, thank you.</div>
+        </div>
+        <div class="chat chat-end">
+          <div class="chat-header">Billing assistant</div>
+          <div class="chat-bubble chat-bubble-warning">Warning: your card expires next month.</div>
+        </div>
+        <div class="chat chat-end">
+          <div class="chat-header">Billing assistant</div>
+          <div class="chat-bubble chat-bubble-error">Error: the last payment did not go through.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

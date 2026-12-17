@@ -1,0 +1,11 @@
+{
+  "name": "fx-react-router",
+  "dependencies": {
+    "react-router": "7.0.0",
+    "react": "19.0.0"
+  },
+  "devDependencies": {
+    "@react-router/dev": "7.0.0",
+    "vite": "6.0.0"
+  }
+}

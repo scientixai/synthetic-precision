@@ -1,0 +1,6 @@
+{
+  "name": "fx-angular",
+  "dependencies": {
+    "@angular/core": "19.0.0"
+  }
+}

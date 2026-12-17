@@ -1,0 +1,85 @@
+{
+  "id": "urn:synthetic-precision:component:Progress",
+  "name": "Progress",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:progress",
+  "supportStatus": "pass-through",
+  "description": "Linear progress bar restyling the native progress element.",
+  "classes": [
+    "l1",
+    "l2",
+    "l3",
+    "lg",
+    "md",
+    "progress",
+    "progress-accent",
+    "progress-error",
+    "progress-info",
+    "progress-neutral",
+    "progress-primary",
+    "progress-secondary",
+    "progress-success",
+    "progress-warning",
+    "sm",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "progress",
+      "classes": [
+        "progress"
+      ],
+      "attrs": {
+        "max": "100"
+      },
+      "children": [
+        {
+          "slot": "fallback"
+        }
+      ]
+    },
+    "slots": {
+      "fallback": {
+        "description": "Text fallback announcing the current value for user agents that do not render progress.",
+        "required": false,
+        "permittedChildren": [
+          "text"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "native-element",
+        "description": "Use the native progress element with value and max; an indeterminate bar omits value."
+      },
+      {
+        "rule": "visible-context",
+        "description": "Pair the bar with visible text naming what is progressing and the current percentage."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "native-html"
+  },
+  "tokenMapping": [
+    "d.base-content",
+    "d.primary"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/progress/dark.html"
+    ],
+    "light": [
+      "fixtures/progress/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/progress/",
+      "date": "2026-08-11"
+    }
+  ]
+}

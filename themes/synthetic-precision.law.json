@@ -1,0 +1,26 @@
+{
+  "_comment": "Theme rules the synthetic-precision brand theme adds on top of the law derived from its manifest. extends \"derived\" keeps the derived law (lawSource stays derived) and appends the laws and compliance rules below. Theme law, not engine law.",
+  "extends": "derived",
+  "note": "Synthetic Precision brand theme rules that its manifest data does not express.",
+  "laws": [
+    {
+      "id": "highlight-card-no-corner-brackets",
+      "level": "law",
+      "rule": "A highlighted card, one with an accent edge such as a colored left border, never also gets corner bracket marks (sp-hud), because the two compete. Pick one treatment per card.",
+      "why": "Bo Lora, 2026-12-15. An accent edge and corner brackets both mark the card as highlighted, and together they compete for attention."
+    }
+  ],
+  "compliance": {
+    "note": "Synthetic Precision brand theme lint rules added to its derived law.",
+    "rules": [
+      {
+        "id": "highlight-card-no-corner-brackets",
+        "level": "law",
+        "kind": "highlight-brackets",
+        "message": "Highlighted card with corner bracket marks.",
+        "fix": "Keep one treatment: remove sp-hud (the corner brackets) from the card with the accent edge, or remove the accent edge. The corners on an accent side stay square.",
+        "basis": "themes/synthetic-precision.law.json highlight-card-no-corner-brackets (Bo Lora, 2026-12-15)"
+      }
+    ]
+  }
+}

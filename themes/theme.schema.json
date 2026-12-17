@@ -1,0 +1,314 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://syntheticprecision.design/schemas/theme.schema.json",
+  "title": "Synthetic Precision ThemeManifest",
+  "description": "A customer theme: brand expression only (color, typography, spacing, radius, elevation, motion, motifs, assets). Component contracts, accessibility obligations, and composition constraints live in the engine and are structurally inexpressible here. Contrast pairs are enforced at generation against themes/contrast-matrix.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["themeVersion", "name", "daisyuiVersion", "raw", "modes", "typography", "spacing", "radius", "elevation", "motion", "motifs", "assets"],
+  "properties": {
+    "themeVersion": { "type": "integer", "minimum": 1 },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+      "not": {
+        "anyOf": [
+          { "enum": ["light", "dark", "system"] },
+          { "pattern": "-(light|dark|system)$" }
+        ]
+      },
+      "$comment": "R8: never a mode name, never a flattened theme-mode identifier."
+    },
+    "daisyuiVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "raw": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$" },
+      "additionalProperties": { "$ref": "#/$defs/colorLiteral" }
+    },
+    "modes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dark", "light"],
+      "properties": {
+        "dark": { "$ref": "#/$defs/modeMap" },
+        "light": { "$ref": "#/$defs/modeMap" }
+      }
+    },
+    "typography": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sans", "roles"],
+      "properties": {
+        "sans": { "type": "string", "minLength": 1 },
+        "mono": { "type": "string" },
+        "assets": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^(?!https?:)[^:]*\\.woff2$" },
+          "$comment": "Self-hosted only: no remote font URLs."
+        },
+        "roles": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "pattern": "^[a-z][a-z0-9-]*$" },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["size"],
+            "properties": {
+              "size": { "type": "string" },
+              "mobileSize": { "type": "string" },
+              "weight": { "type": "integer", "minimum": 100, "maximum": 900 },
+              "lineHeight": { "type": ["string", "number"] },
+              "tracking": { "type": "string" },
+              "transform": { "enum": ["none", "uppercase"] }
+            }
+          }
+        }
+      }
+    },
+    "spacing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["basePx"],
+      "properties": {
+        "basePx": { "type": "integer", "minimum": 1, "maximum": 8 },
+        "containerPx": { "type": "integer", "minimum": 320 },
+        "containerWidePx": { "type": "integer", "minimum": 320 },
+        "measurePx": { "type": "integer", "minimum": 320 },
+        "gutterPx": { "type": "integer", "minimum": 0 },
+        "sectionPx": { "type": "integer", "minimum": 0 },
+        "density": { "enum": ["compact", "default", "comfortable"] }
+      }
+    },
+    "radius": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["selector", "field", "box"],
+      "properties": {
+        "selector": { "$ref": "#/$defs/cssLength" },
+        "field": { "$ref": "#/$defs/cssLength" },
+        "box": { "$ref": "#/$defs/cssLength" },
+        "full": { "enum": ["circles-only", "allowed"] }
+      }
+    },
+    "elevation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model"],
+      "properties": {
+        "model": { "enum": ["border+glow", "shadow", "flat"] },
+        "borderWidthPx": { "type": "integer", "minimum": 0, "maximum": 4 },
+        "glow": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "blurPx": { "type": "integer", "minimum": 0 },
+            "alpha": { "type": "number", "minimum": 0, "maximum": 1 },
+            "reservedFor": { "type": "string" }
+          }
+        },
+        "depth": { "type": "integer", "minimum": 0, "maximum": 1 },
+        "noise": { "type": "integer", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "motion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["profile"],
+      "properties": {
+        "profile": { "enum": ["calm", "standard", "expressive"] },
+        "durationMs": { "type": "integer", "minimum": 0, "maximum": 1000 },
+        "easing": { "type": "string" },
+        "entrance": { "type": "string" },
+        "scaleOnPress": { "type": "boolean" },
+        "$comment_reducedMotion": { "type": "string" }
+      },
+      "$comment": "Engine grammar imposes prefers-reduced-motion obligations regardless of profile."
+    },
+    "motifs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["css"],
+        "properties": {
+          "css": { "type": "string" },
+          "appliesTo": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "propertyNames": { "pattern": "^[a-z][a-zA-Z0-9]*$" }
+    },
+    "assets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["logos"],
+      "properties": {
+        "logos": { "type": "string", "pattern": "^(?!https?:).*" },
+        "imagery": { "type": "string", "pattern": "^(?!https?:).*" },
+        "favicon": { "type": "string", "pattern": "^(?!https?:).*" }
+      },
+      "$comment": "Local paths only; the engine forbids remote assets."
+    },
+    "radiusRoles": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["token"],
+        "properties": {
+          "token": { "type": "string", "pattern": "^--[a-z][a-z0-9]*(-[a-z0-9]+)*$" },
+          "value": { "$ref": "#/$defs/cssLength" },
+          "appliesTo": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][a-z0-9_-]*$" } }
+        }
+      },
+      "$comment": "Radius bound to role. box, field and selector use daisyUI's --radius-box, --radius-field and --radius-selector and take their value from radius; other roles (for example a logo mark) name their own token and value. appliesTo lists the classes that carry the role, when the theme names them."
+    },
+    "ruleLevels": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$" },
+      "additionalProperties": { "enum": ["law", "derived", "hint", "off"] },
+      "$comment": "Override the level of a theme rule by id: law fails a check, derived warns, hint advises, off does not run. Engine rules are not overridable."
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source": { "type": "string" },
+        "schemes": { "type": "array", "items": { "enum": ["light", "dark"] }, "maxItems": 2 },
+        "adjustments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["mode", "role", "original", "value", "reason", "pair", "ratioBefore", "ratioAfter", "required"],
+            "properties": {
+              "mode": { "enum": ["light", "dark"] },
+              "role": { "type": "string", "pattern": "^[sd]\\.[a-z][a-z0-9-]*$" },
+              "original": { "$ref": "#/$defs/colorLiteral" },
+              "value": { "$ref": "#/$defs/colorLiteral" },
+              "reason": { "type": "string" },
+              "pair": { "type": "string" },
+              "ratioBefore": { "type": "number" },
+              "ratioAfter": { "type": "number" },
+              "required": { "type": "number" }
+            }
+          }
+        }
+      },
+      "$comment": "Where the theme's values came from. schemes lists the color schemes the source supplied (a mode not listed was derived). adjustments records each value the derivation moved to meet the contrast matrix."
+    }
+  },
+  "$defs": {
+    "colorLiteral": {
+      "type": "string",
+      "pattern": "^(#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?|rgba?\\([0-9 ./,%]+\\))$"
+    },
+    "colorValue": {
+      "type": "string",
+      "pattern": "^(#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?|rgba?\\([0-9 ./,%]+\\)|\\{raw\\.[a-z][a-z0-9]*(-[a-z0-9]+)*\\})$"
+    },
+    "modeMap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["color-scheme", "semantic", "daisyui"],
+      "properties": {
+        "color-scheme": { "enum": ["dark", "light"] },
+        "semantic": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "background", "surface", "surface-raised", "surface-muted",
+            "surface-secondary", "surface-bright", "surface-container-lowest",
+            "surface-container-low", "surface-container",
+            "surface-container-high", "surface-container-highest",
+            "on-surface", "on-surface-variant", "text-primary", "text-strong",
+            "text-body", "text-muted", "text-faint",
+            "outline", "outline-variant", "border", "border-subtle",
+            "border-faint",
+            "accent", "accent-foreground", "text-on-accent", "text-accent",
+            "text-secondary", "accent-ink", "secondary-ink", "border-accent",
+            "ring",
+            "primary", "primary-foreground",
+            "error", "on-error", "success", "warning"
+          ],
+          "properties": {
+            "background": { "$ref": "#/$defs/colorValue" },
+            "surface": { "$ref": "#/$defs/colorValue" },
+            "surface-raised": { "$ref": "#/$defs/colorValue" },
+            "surface-muted": { "$ref": "#/$defs/colorValue" },
+            "surface-secondary": { "$ref": "#/$defs/colorValue" },
+            "surface-bright": { "$ref": "#/$defs/colorValue" },
+            "surface-container-lowest": { "$ref": "#/$defs/colorValue" },
+            "surface-container-low": { "$ref": "#/$defs/colorValue" },
+            "surface-container": { "$ref": "#/$defs/colorValue" },
+            "surface-container-high": { "$ref": "#/$defs/colorValue" },
+            "surface-container-highest": { "$ref": "#/$defs/colorValue" },
+            "on-surface": { "$ref": "#/$defs/colorValue" },
+            "on-surface-variant": { "$ref": "#/$defs/colorValue" },
+            "text-primary": { "$ref": "#/$defs/colorValue" },
+            "text-strong": { "$ref": "#/$defs/colorValue" },
+            "text-body": { "$ref": "#/$defs/colorValue" },
+            "text-muted": { "$ref": "#/$defs/colorValue" },
+            "text-faint": { "$ref": "#/$defs/colorValue" },
+            "outline": { "$ref": "#/$defs/colorValue" },
+            "outline-variant": { "$ref": "#/$defs/colorValue" },
+            "border": { "$ref": "#/$defs/colorValue" },
+            "border-subtle": { "$ref": "#/$defs/colorValue" },
+            "border-faint": { "$ref": "#/$defs/colorValue" },
+            "accent": { "$ref": "#/$defs/colorValue" },
+            "accent-foreground": { "$ref": "#/$defs/colorValue" },
+            "text-on-accent": { "$ref": "#/$defs/colorValue" },
+            "text-accent": { "$ref": "#/$defs/colorValue" },
+            "text-secondary": { "$ref": "#/$defs/colorValue" },
+            "accent-ink": { "$ref": "#/$defs/colorValue" },
+            "secondary-ink": { "$ref": "#/$defs/colorValue" },
+            "border-accent": { "$ref": "#/$defs/colorValue" },
+            "ring": { "$ref": "#/$defs/colorValue" },
+            "primary": { "$ref": "#/$defs/colorValue" },
+            "primary-foreground": { "$ref": "#/$defs/colorValue" },
+            "error": { "$ref": "#/$defs/colorValue" },
+            "on-error": { "$ref": "#/$defs/colorValue" },
+            "success": { "$ref": "#/$defs/colorValue" },
+            "warning": { "$ref": "#/$defs/colorValue" }
+          }
+        },
+        "daisyui": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "base-100", "base-200", "base-300", "base-content",
+            "primary", "primary-content", "secondary", "secondary-content",
+            "accent", "accent-content", "neutral", "neutral-content",
+            "info", "info-content", "success", "success-content",
+            "warning", "warning-content", "error", "error-content"
+          ],
+          "properties": {
+            "base-100": { "$ref": "#/$defs/colorValue" },
+            "base-200": { "$ref": "#/$defs/colorValue" },
+            "base-300": { "$ref": "#/$defs/colorValue" },
+            "base-content": { "$ref": "#/$defs/colorValue" },
+            "primary": { "$ref": "#/$defs/colorValue" },
+            "primary-content": { "$ref": "#/$defs/colorValue" },
+            "secondary": { "$ref": "#/$defs/colorValue" },
+            "secondary-content": { "$ref": "#/$defs/colorValue" },
+            "accent": { "$ref": "#/$defs/colorValue" },
+            "accent-content": { "$ref": "#/$defs/colorValue" },
+            "neutral": { "$ref": "#/$defs/colorValue" },
+            "neutral-content": { "$ref": "#/$defs/colorValue" },
+            "info": { "$ref": "#/$defs/colorValue" },
+            "info-content": { "$ref": "#/$defs/colorValue" },
+            "success": { "$ref": "#/$defs/colorValue" },
+            "success-content": { "$ref": "#/$defs/colorValue" },
+            "warning": { "$ref": "#/$defs/colorValue" },
+            "warning-content": { "$ref": "#/$defs/colorValue" },
+            "error": { "$ref": "#/$defs/colorValue" },
+            "error-content": { "$ref": "#/$defs/colorValue" }
+          }
+        }
+      }
+    },
+    "cssLength": { "type": "string", "pattern": "^\\d+(\\.\\d+)?(px|rem)$" }
+  }
+}

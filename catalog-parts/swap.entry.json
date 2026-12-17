@@ -1,0 +1,106 @@
+{
+  "id": "urn:synthetic-precision:component:Swap",
+  "name": "Swap",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:swap",
+  "supportStatus": "pass-through",
+  "description": "Toggles visibility between two child states, driven by a hidden checkbox or the swap-active class.",
+  "classes": [
+    "l1",
+    "l2",
+    "swap",
+    "swap-active",
+    "swap-flip",
+    "swap-indeterminate",
+    "swap-off",
+    "swap-on",
+    "swap-rotate"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "label",
+      "classes": [
+        "swap"
+      ],
+      "children": [
+        {
+          "tag": "input",
+          "attrs": {
+            "type": "checkbox"
+          }
+        },
+        {
+          "tag": "span",
+          "classes": [
+            "swap-on"
+          ],
+          "children": [
+            {
+              "slot": "on"
+            }
+          ]
+        },
+        {
+          "tag": "span",
+          "classes": [
+            "swap-off"
+          ],
+          "children": [
+            {
+              "slot": "off"
+            }
+          ]
+        }
+      ]
+    },
+    "slots": {
+      "on": {
+        "description": "Content shown when the control is checked.",
+        "required": true,
+        "permittedChildren": [
+          "text",
+          "span",
+          "svg"
+        ]
+      },
+      "off": {
+        "description": "Content shown when the control is unchecked.",
+        "required": true,
+        "permittedChildren": [
+          "text",
+          "span",
+          "svg"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "state-exposure",
+        "description": "The underlying checkbox must have an accessible name; the visual swap alone does not announce the state change."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "native-html"
+  },
+  "tokenMapping": [
+    "d.base-content"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/swap/dark.html"
+    ],
+    "light": [
+      "fixtures/swap/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/swap/",
+      "date": "2026-08-11"
+    }
+  ]
+}

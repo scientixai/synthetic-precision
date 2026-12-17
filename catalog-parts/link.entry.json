@@ -1,0 +1,88 @@
+{
+  "id": "urn:synthetic-precision:component:Link",
+  "name": "Link",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:link",
+  "supportStatus": "pass-through",
+  "description": "Restores underline styling to anchors, with color and hover variants. Upstream daisyUI link restyled entirely by theme variables.",
+  "classes": [
+    "l1",
+    "l2",
+    "l3",
+    "lg",
+    "link",
+    "link-accent",
+    "link-error",
+    "link-hover",
+    "link-info",
+    "link-neutral",
+    "link-primary",
+    "link-secondary",
+    "link-success",
+    "link-warning",
+    "md",
+    "sm",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "a",
+      "classes": [
+        "link"
+      ],
+      "attrs": {
+        "href": "#"
+      },
+      "children": [
+        {
+          "slot": "label"
+        }
+      ]
+    },
+    "slots": {
+      "label": {
+        "description": "The link text; must make sense out of context.",
+        "required": true,
+        "permittedChildren": [
+          "text",
+          "span"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "role": "link",
+    "obligations": [
+      {
+        "rule": "anchor-with-href",
+        "description": "Apply link classes only to real anchors with an href; buttons that navigate nowhere never wear link styling."
+      },
+      {
+        "rule": "not-color-only",
+        "description": "The link-hover variant hides the underline at rest, so surrounding context or weight must still distinguish it from body text."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "native-html"
+  },
+  "tokenMapping": [
+    "d.primary",
+    "s.ring"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/link/dark.html"
+    ],
+    "light": [
+      "fixtures/link/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/link/",
+      "date": "2026-08-11"
+    }
+  ]
+}

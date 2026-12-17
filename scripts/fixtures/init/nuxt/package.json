@@ -1,0 +1,6 @@
+{
+  "name": "fx-nuxt",
+  "devDependencies": {
+    "nuxt": "3.15.0"
+  }
+}

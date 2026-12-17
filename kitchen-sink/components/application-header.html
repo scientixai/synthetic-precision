@@ -1,0 +1,47 @@
+<div class="space-y-6">
+  <div>
+    <p class="ks-caption">Identity, primary navigation, and actions</p>
+    <header class="navbar bg-base-100 border-base-300 rounded-box border">
+      <div class="navbar-start">
+        <a href="#" class="btn btn-ghost text-lg">{{brand}}</a>
+      </div>
+      <div class="navbar-center">
+        <nav aria-label="Primary">
+          <ul class="menu menu-horizontal">
+            <li><a href="#" class="menu-active" aria-current="page">Launch plan</a></li>
+            <li><a href="#">Calendar</a></li>
+            <li>
+              <details>
+                <summary>Billing</summary>
+                <ul class="bg-base-100 rounded-box z-10 w-44 p-2 shadow-sm">
+                  <li><a href="#">Invoices</a></li>
+                  <li><a href="#">Payment methods</a></li>
+                </ul>
+              </details>
+            </li>
+            <li class="menu-disabled"><a href="#" aria-disabled="true" tabindex="-1">Reports</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="navbar-end gap-2">
+        <button type="button" class="btn btn-ghost btn-circle" aria-label="Notifications, 3 unread">
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M6 10a6 6 0 0 1 12 0v4l2 3H4l2-3z"></path>
+            <path d="M10 20a2 2 0 0 0 4 0"></path>
+          </svg>
+        </button>
+        <details class="dropdown dropdown-end">
+          <summary class="btn btn-ghost">Account <span class="badge badge-sm">Team plan</span></summary>
+          <ul class="menu dropdown-content bg-base-100 rounded-box z-10 mt-2 w-48 p-2 shadow-sm">
+            <li class="menu-title">Signed in as workspace owner</li>
+            <li><a href="#">Profile</a></li>
+            <li><a href="#">Workspace settings</a></li>
+            <li><a href="#">Sign out</a></li>
+          </ul>
+        </details>
+        <button type="button" class="btn btn-primary btn-sm">New task</button>
+      </div>
+    </header>
+  </div>
+  <p class="text-base-content/70 text-sm">The identity slot carries the wordmark alone. The current page link is marked with aria-current, and the actions region holds a single primary button.</p>
+</div>

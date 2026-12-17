@@ -1,0 +1,275 @@
+{
+  "themeVersion": 1,
+  "name": "synthetic-precision",
+  "daisyuiVersion": "5.7.16",
+  "raw": {
+    "d-surface": "#060d14",
+    "d-panel": "#0b1622",
+    "d-recessed": "#060d14",
+    "d-border": "#1b3147",
+    "d-on-surface": "#f1f5f9",
+    "d-muted": "#8fa6bc",
+    "d-primary": "#22d3ee",
+    "d-on-primary": "#060d14",
+    "d-primary-hover": "#0891b2",
+    "d-bracket": "rgba(241 245 249 / 0.70)",
+    "l-surface": "#f4f7fa",
+    "l-panel": "#ffffff",
+    "l-recessed": "#e9eff6",
+    "l-border": "#cbd7e4",
+    "l-on-surface": "#0b1622",
+    "l-muted": "#47596b",
+    "l-primary": "#0e7490",
+    "l-on-primary": "#ffffff",
+    "l-primary-hover": "#155e75",
+    "l-bracket": "rgba(11 22 34 / 0.55)",
+    "status-ema": "#d97706",
+    "status-wcag": "#c026d3",
+    "d-error": "#f87171",
+    "l-error": "#b91c1c",
+    "d-faint": "rgba(241 245 249 / 0.50)",
+    "l-faint": "rgba(11 22 34 / 0.45)",
+    "white": "#ffffff"
+  },
+  "modes": {
+    "dark": {
+      "color-scheme": "dark",
+      "semantic": {
+        "background": "{raw.d-surface}",
+        "surface": "{raw.d-panel}",
+        "surface-raised": "{raw.d-panel}",
+        "surface-muted": "{raw.d-recessed}",
+        "surface-secondary": "{raw.d-recessed}",
+        "surface-bright": "{raw.d-panel}",
+        "surface-container-lowest": "{raw.d-recessed}",
+        "surface-container-low": "{raw.d-surface}",
+        "surface-container": "{raw.d-panel}",
+        "surface-container-high": "{raw.d-border}",
+        "surface-container-highest": "{raw.d-border}",
+        "on-surface": "{raw.d-on-surface}",
+        "on-surface-variant": "{raw.d-muted}",
+        "text-primary": "{raw.d-on-surface}",
+        "text-strong": "{raw.d-on-surface}",
+        "text-body": "{raw.d-muted}",
+        "text-muted": "{raw.d-muted}",
+        "text-faint": "{raw.d-faint}",
+        "outline": "{raw.d-muted}",
+        "outline-variant": "{raw.d-border}",
+        "border": "{raw.d-border}",
+        "border-subtle": "{raw.d-border}",
+        "border-faint": "{raw.d-border}",
+        "accent": "{raw.d-primary}",
+        "accent-foreground": "{raw.d-on-primary}",
+        "text-on-accent": "{raw.d-on-primary}",
+        "text-accent": "{raw.d-primary}",
+        "text-secondary": "{raw.d-muted}",
+        "accent-ink": "{raw.d-primary}",
+        "secondary-ink": "{raw.d-muted}",
+        "border-accent": "{raw.d-primary}",
+        "ring": "{raw.d-primary}",
+        "primary": "{raw.d-primary}",
+        "primary-foreground": "{raw.d-on-primary}",
+        "error": "{raw.d-error}",
+        "on-error": "{raw.d-surface}",
+        "success": "{raw.d-primary}",
+        "warning": "{raw.status-ema}"
+      },
+      "daisyui": {
+        "base-100": "{raw.d-surface}",
+        "base-200": "{raw.d-panel}",
+        "base-300": "{raw.d-border}",
+        "base-content": "{raw.d-on-surface}",
+        "primary": "{raw.d-primary}",
+        "primary-content": "{raw.d-on-primary}",
+        "secondary": "{raw.d-muted}",
+        "secondary-content": "{raw.d-surface}",
+        "accent": "{raw.status-wcag}",
+        "accent-content": "{raw.white}",
+        "neutral": "{raw.d-border}",
+        "neutral-content": "{raw.d-on-surface}",
+        "info": "{raw.d-primary}",
+        "info-content": "{raw.d-on-primary}",
+        "success": "{raw.d-primary}",
+        "success-content": "{raw.d-on-primary}",
+        "warning": "{raw.status-ema}",
+        "warning-content": "{raw.d-surface}",
+        "error": "{raw.d-error}",
+        "error-content": "{raw.d-surface}"
+      }
+    },
+    "light": {
+      "color-scheme": "light",
+      "semantic": {
+        "background": "{raw.l-surface}",
+        "surface": "{raw.l-panel}",
+        "surface-raised": "{raw.l-panel}",
+        "surface-muted": "{raw.l-recessed}",
+        "surface-secondary": "{raw.l-recessed}",
+        "surface-bright": "{raw.l-panel}",
+        "surface-container-lowest": "{raw.l-panel}",
+        "surface-container-low": "{raw.l-surface}",
+        "surface-container": "{raw.l-recessed}",
+        "surface-container-high": "{raw.l-border}",
+        "surface-container-highest": "{raw.l-border}",
+        "on-surface": "{raw.l-on-surface}",
+        "on-surface-variant": "{raw.l-muted}",
+        "text-primary": "{raw.l-on-surface}",
+        "text-strong": "{raw.l-on-surface}",
+        "text-body": "{raw.l-muted}",
+        "text-muted": "{raw.l-muted}",
+        "text-faint": "{raw.l-faint}",
+        "outline": "{raw.l-muted}",
+        "outline-variant": "{raw.l-border}",
+        "border": "{raw.l-border}",
+        "border-subtle": "{raw.l-border}",
+        "border-faint": "{raw.l-border}",
+        "accent": "{raw.l-primary}",
+        "accent-foreground": "{raw.l-on-primary}",
+        "text-on-accent": "{raw.l-on-primary}",
+        "text-accent": "{raw.l-primary}",
+        "text-secondary": "{raw.l-muted}",
+        "accent-ink": "{raw.l-primary}",
+        "secondary-ink": "{raw.l-muted}",
+        "border-accent": "{raw.l-primary}",
+        "ring": "{raw.l-primary}",
+        "primary": "{raw.l-primary}",
+        "primary-foreground": "{raw.l-on-primary}",
+        "error": "{raw.l-error}",
+        "on-error": "{raw.white}",
+        "success": "{raw.l-primary}",
+        "warning": "{raw.status-ema}"
+      },
+      "daisyui": {
+        "base-100": "{raw.l-surface}",
+        "base-200": "{raw.l-panel}",
+        "base-300": "{raw.l-border}",
+        "base-content": "{raw.l-on-surface}",
+        "primary": "{raw.l-primary}",
+        "primary-content": "{raw.l-on-primary}",
+        "secondary": "{raw.l-muted}",
+        "secondary-content": "{raw.white}",
+        "accent": "{raw.status-wcag}",
+        "accent-content": "{raw.white}",
+        "neutral": "{raw.l-on-surface}",
+        "neutral-content": "{raw.white}",
+        "info": "{raw.l-primary}",
+        "info-content": "{raw.l-on-primary}",
+        "success": "{raw.l-primary}",
+        "success-content": "{raw.l-on-primary}",
+        "warning": "{raw.status-ema}",
+        "warning-content": "{raw.l-on-surface}",
+        "error": "{raw.l-error}",
+        "error-content": "{raw.white}"
+      }
+    }
+  },
+  "typography": {
+    "sans": "Titillium Web",
+    "mono": "JetBrains Mono, ui-monospace, SF Mono, SFMono-Regular, Menlo, Consolas, monospace",
+    "roles": {
+      "display-lg": {
+        "size": "34px",
+        "mobileSize": "24px",
+        "weight": 700,
+        "lineHeight": "40px",
+        "tracking": "-0.5px"
+      },
+      "headline-md": {
+        "size": "22px",
+        "weight": 700,
+        "lineHeight": "28px"
+      },
+      "headline-sm": {
+        "size": "15px",
+        "weight": 700,
+        "lineHeight": "20px",
+        "tracking": "1.5px"
+      },
+      "wordmark-sm": {
+        "size": "15px",
+        "weight": 400,
+        "lineHeight": "16px",
+        "tracking": "1.5px"
+      },
+      "body-md": {
+        "size": "15px",
+        "weight": 400,
+        "lineHeight": "24px"
+      },
+      "body-sm": {
+        "size": "13px",
+        "weight": 400,
+        "lineHeight": "19px"
+      },
+      "mono-label": {
+        "size": "11px",
+        "weight": 500,
+        "lineHeight": "16px",
+        "tracking": "1px"
+      },
+      "mono-code": {
+        "size": "12px",
+        "weight": 400,
+        "lineHeight": "18px"
+      }
+    }
+  },
+  "spacing": {
+    "basePx": 4,
+    "containerPx": 1280,
+    "gutterPx": 20,
+    "sectionPx": 24,
+    "density": "default"
+  },
+  "radius": {
+    "selector": "0px",
+    "field": "0px",
+    "box": "0px",
+    "full": "circles-only"
+  },
+  "elevation": {
+    "model": "flat",
+    "borderWidthPx": 1,
+    "depth": 0,
+    "noise": 0
+  },
+  "motion": {
+    "profile": "standard",
+    "durationMs": 150,
+    "easing": "ease-out",
+    "scaleOnPress": false
+  },
+  "motifs": {
+    "hudBrackets": {
+      "css": "linear-gradient(var(--sp-bracket), var(--sp-bracket)) top left/8px 1px no-repeat, linear-gradient(var(--sp-bracket), var(--sp-bracket)) top left/1px 8px no-repeat, linear-gradient(var(--sp-bracket), var(--sp-bracket)) top right/8px 1px no-repeat, linear-gradient(var(--sp-bracket), var(--sp-bracket)) top right/1px 8px no-repeat, linear-gradient(var(--sp-bracket), var(--sp-bracket)) bottom left/8px 1px no-repeat, linear-gradient(var(--sp-bracket), var(--sp-bracket)) bottom left/1px 8px no-repeat, linear-gradient(var(--sp-bracket), var(--sp-bracket)) bottom right/8px 1px no-repeat, linear-gradient(var(--sp-bracket), var(--sp-bracket)) bottom right/1px 8px no-repeat",
+      "appliesTo": [
+        "cards",
+        "panels",
+        "modules"
+      ]
+    }
+  },
+  "assets": {
+    "logos": "assets/brand/synthetic-precision/",
+    "favicon": "assets/brand/synthetic-precision/mark-dark.svg"
+  },
+  "radiusRoles": {
+    "box": {
+      "token": "--radius-box"
+    },
+    "field": {
+      "token": "--radius-field"
+    },
+    "selector": {
+      "token": "--radius-selector"
+    },
+    "mark": {
+      "token": "--sp-radius-mark",
+      "value": "4px"
+    },
+    "specimen": {
+      "token": "--sp-radius-specimen",
+      "value": "12px"
+    }
+  }
+}

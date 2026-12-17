@@ -1,0 +1,80 @@
+{
+  "id": "urn:synthetic-precision:component:Rating",
+  "name": "Rating",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:rating",
+  "supportStatus": "pass-through",
+  "description": "Star or shape rating built from a native radio group; shapes come from mask classes.",
+  "classes": [
+    "l1",
+    "l2",
+    "l3",
+    "lg",
+    "md",
+    "rating",
+    "rating-half",
+    "rating-hidden",
+    "rating-lg",
+    "rating-md",
+    "rating-sm",
+    "rating-xl",
+    "rating-xs",
+    "sm",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "div",
+      "classes": [
+        "rating"
+      ],
+      "children": [
+        {
+          "slot": "items"
+        }
+      ]
+    },
+    "slots": {
+      "items": {
+        "description": "One radio input per step, each mask-shaped and carrying an aria-label; an optional rating-hidden radio clears the value.",
+        "required": true,
+        "permittedChildren": [
+          "input"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "per-step-label",
+        "description": "Every radio step carries an aria-label such as 2 stars; the group shares one name attribute."
+      },
+      {
+        "rule": "clearable",
+        "description": "When a rating is optional, include the rating-hidden radio so keyboard users can clear it."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "native-html"
+  },
+  "tokenMapping": [
+    "d.base-content"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/rating/dark.html"
+    ],
+    "light": [
+      "fixtures/rating/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/rating/",
+      "date": "2026-08-11"
+    }
+  ]
+}

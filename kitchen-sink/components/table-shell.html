@@ -1,0 +1,116 @@
+<div class="space-y-6">
+  <div>
+    <p class="ks-caption">Loaded, with paging</p>
+    <div class="border-base-300 rounded-box bg-base-100 border">
+      <div class="overflow-x-auto">
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">Invoice</th>
+              <th scope="col">Workspace</th>
+              <th scope="col">Issued</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-hover"><th scope="row">2041</th><td>Marketing launch</td><td>2026-11-01</td><td><span class="badge badge-success badge-sm">Paid</span></td></tr>
+            <tr class="row-hover"><th scope="row">2042</th><td>Design team</td><td>2026-11-01</td><td><span class="badge badge-warning badge-sm">Due</span></td></tr>
+            <tr class="row-hover"><th scope="row">2043</th><td>Finance team</td><td>2026-11-03</td><td><span class="badge badge-error badge-sm">Overdue</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="border-base-300 flex flex-wrap items-center justify-between gap-2 border-t p-3">
+        <p class="text-base-content/70 text-sm">Showing 1 to 3 of 42 invoices</p>
+        <div role="group" aria-label="Invoice table pagination" class="flex gap-2">
+          <button type="button" class="btn btn-sm" disabled>Previous</button>
+          <button type="button" class="btn btn-sm">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <p class="ks-caption">Loading</p>
+    <div class="border-base-300 rounded-box bg-base-100 border" aria-busy="true">
+      <div class="overflow-x-auto">
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">Invoice</th>
+              <th scope="col">Workspace</th>
+              <th scope="col">Issued</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="space-y-3 p-4">
+        <div class="skeleton h-5 w-full" aria-hidden="true"></div>
+        <div class="skeleton h-5 w-full" aria-hidden="true"></div>
+        <div class="skeleton h-5 w-2/3" aria-hidden="true"></div>
+        <p class="sr-only">Loading invoices</p>
+      </div>
+      <div class="border-base-300 flex justify-end border-t p-3">
+        <div role="group" aria-label="Loading table pagination" class="flex gap-2">
+          <button type="button" class="btn btn-sm" disabled>Previous</button>
+          <button type="button" class="btn btn-sm" disabled>Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <p class="ks-caption">Empty</p>
+    <div class="border-base-300 rounded-box bg-base-100 border">
+      <div class="overflow-x-auto">
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">Invoice</th>
+              <th scope="col">Workspace</th>
+              <th scope="col">Issued</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="space-y-3 p-8 text-center">
+        <p class="font-medium">No invoices match the current filters.</p>
+        <p class="text-base-content/70 text-sm">Clear the status filter to see every invoice for this billing period.</p>
+        <button type="button" class="btn btn-outline btn-sm">Clear filters</button>
+      </div>
+      <div class="border-base-300 flex justify-end border-t p-3">
+        <div role="group" aria-label="Empty table pagination" class="flex gap-2">
+          <button type="button" class="btn btn-sm" disabled>Previous</button>
+          <button type="button" class="btn btn-sm" disabled>Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <p class="ks-caption">Compact, zebra rows, last page</p>
+    <div class="border-base-300 rounded-box bg-base-100 border">
+      <div class="overflow-x-auto">
+        <table class="table table-sm table-zebra">
+          <thead>
+            <tr>
+              <th scope="col">Meeting</th>
+              <th scope="col">Room</th>
+              <th scope="col">Starts</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Launch review</th><td>Planning room</td><td>Thursday, 14:00</td></tr>
+            <tr><th scope="row">Pricing sign-off</th><td>Board room</td><td>Friday, 09:30</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="border-base-300 flex justify-end border-t p-2">
+        <div role="group" aria-label="Meeting table pagination" class="flex gap-2">
+          <button type="button" class="btn btn-xs">Previous</button>
+          <button type="button" class="btn btn-xs" disabled>Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

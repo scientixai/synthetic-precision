@@ -1,0 +1,67 @@
+<div class="space-y-6">
+  <div>
+    <p class="ks-caption">Browser</p>
+    <div class="grid gap-6 lg:grid-cols-2">
+      <div class="mockup-browser border-base-300 border">
+        <div class="mockup-browser-toolbar">
+          <div class="input">{{brand}}.example/launch</div>
+        </div>
+        <div class="border-base-300 grid h-40 place-items-center border-t px-6 text-center">The launch plan has 14 tasks, and 9 are complete.</div>
+      </div>
+      <div class="mockup-browser bg-base-300 border-base-300 border">
+        <div class="mockup-browser-toolbar">
+          <div class="input">{{brand}}.example/billing</div>
+        </div>
+        <div class="bg-base-200 grid h-40 place-items-center px-6 text-center">Next invoice is due on the first of the month.</div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <p class="ks-caption">Code</p>
+    <div class="grid gap-6 lg:grid-cols-2">
+      <div class="mockup-code w-full">
+        <pre data-prefix="$"><code>launch status --workspace marketing</code></pre>
+        <pre data-prefix=">" class="text-warning"><code>checking 14 tasks</code></pre>
+        <pre data-prefix=">" class="text-success"><code>9 complete, 5 open</code></pre>
+        <pre data-prefix=">" class="bg-warning text-warning-content"><code>2 tasks are due today</code></pre>
+      </div>
+      <div class="mockup-code bg-primary text-primary-content w-full">
+        <pre data-prefix="1"><code>plan: team</code></pre>
+        <pre data-prefix="2"><code>seats: 12</code></pre>
+        <pre data-prefix="3"><code>renewal: monthly</code></pre>
+        <pre><code>A line without a prefix</code></pre>
+      </div>
+    </div>
+  </div>
+  <div>
+    <p class="ks-caption">Window</p>
+    <div class="grid gap-6 lg:grid-cols-2">
+      <div class="mockup-window border-base-300 border">
+        <div class="border-base-300 grid h-40 place-items-center border-t px-6 text-center">Team calendar: three meetings scheduled this week.</div>
+      </div>
+      <div class="mockup-window bg-base-300 border-base-300 border">
+        <div class="bg-base-200 grid h-40 place-items-center px-6 text-center">Workspace settings saved.</div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <p class="ks-caption">Phone</p>
+    <div class="flex flex-wrap items-start gap-10">
+      <div class="mockup-phone">
+        <div class="mockup-phone-camera"></div>
+        <div class="mockup-phone-display bg-base-200 text-base-content grid place-content-center gap-3 p-6 text-center">
+          <p class="text-lg font-semibold">{{brand}}</p>
+          <p class="text-sm">Your next meeting starts at 10:00 in the planning room.</p>
+          <button type="button" class="btn btn-primary btn-sm">View agenda</button>
+        </div>
+      </div>
+      <div class="mockup-phone border-primary">
+        <div class="mockup-phone-camera"></div>
+        <div class="mockup-phone-display bg-neutral text-neutral-content grid place-content-center p-6 text-center">
+          <p class="font-semibold">Invoice paid</p>
+          <p class="text-sm">Receipt sent to the billing contact.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,41 @@
+<div class="space-y-6">
+  <div class="space-y-2">
+    <p class="ks-caption">Label inside an input</p>
+    <div class="flex flex-wrap items-center gap-3">
+      <label class="input"><span class="label">Site address</span><input type="text" name="ks-label-site" placeholder="launch.example.com"></label>
+      <label class="input"><input type="text" name="ks-label-domain" placeholder="workspace name"><span class="label">.example.com</span></label>
+      <label class="input"><span class="label">Kickoff date</span><input type="date" name="ks-label-date" value="2026-11-24"></label>
+    </div>
+  </div>
+  <div class="space-y-2">
+    <p class="ks-caption">Label inside a select</p>
+    <div class="flex flex-wrap items-center gap-3">
+      <label class="select"><span class="label">Billing cycle</span><select name="ks-label-cycle"><option>Monthly</option><option>Yearly</option></select></label>
+    </div>
+  </div>
+  <div class="space-y-2">
+    <p class="ks-caption">Label above a control</p>
+    <div class="flex flex-wrap items-end gap-3">
+      <div class="flex flex-col gap-1"><label class="label" for="ks-label-team">Team name</label><input id="ks-label-team" name="ks-label-team" type="text" class="input" placeholder="Growth"></div>
+      <label class="label text-base-content"><input type="checkbox" name="ks-label-remember" class="checkbox" checked>Keep me signed in</label>
+    </div>
+  </div>
+  <div class="space-y-2">
+    <p class="ks-caption">Floating label</p>
+    <div class="flex flex-wrap items-center gap-3">
+      <label class="floating-label"><span>Work email</span><input type="email" name="ks-label-email" class="input" placeholder="Work email"></label>
+      <label class="floating-label"><span>Invoice note</span><input type="text" name="ks-label-note" class="input" placeholder="Invoice note" value="Paid by transfer"></label>
+      <label class="floating-label"><span>Locked field</span><input type="text" name="ks-label-locked" class="input" placeholder="Locked field" disabled></label>
+    </div>
+  </div>
+  <div class="space-y-2">
+    <p class="ks-caption">Floating label sizes</p>
+    <div class="flex flex-wrap items-end gap-3">
+      <label class="floating-label"><span>Extra small</span><input type="text" name="ks-label-size-xs" class="input input-xs" placeholder="Extra small"></label>
+      <label class="floating-label"><span>Small</span><input type="text" name="ks-label-size-sm" class="input input-sm" placeholder="Small"></label>
+      <label class="floating-label"><span>Medium</span><input type="text" name="ks-label-size-md" class="input input-md" placeholder="Medium"></label>
+      <label class="floating-label"><span>Large</span><input type="text" name="ks-label-size-lg" class="input input-lg" placeholder="Large"></label>
+      <label class="floating-label"><span>Extra large</span><input type="text" name="ks-label-size-xl" class="input input-xl" placeholder="Extra large"></label>
+    </div>
+  </div>
+</div>

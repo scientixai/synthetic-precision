@@ -1,0 +1,74 @@
+{
+  "id": "urn:synthetic-precision:component:List",
+  "name": "List",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:list",
+  "supportStatus": "pass-through",
+  "description": "Vertical rows for information-dense items, with grow and wrap column helpers. Upstream daisyUI list restyled entirely by theme variables.",
+  "classes": [
+    "l1",
+    "l2",
+    "l3",
+    "lg",
+    "list",
+    "list-col-grow",
+    "list-col-wrap",
+    "list-row",
+    "md",
+    "sm",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "ul",
+      "classes": [
+        "list"
+      ],
+      "children": [
+        {
+          "slot": "rows"
+        }
+      ]
+    },
+    "slots": {
+      "rows": {
+        "description": "The list rows; each li carries list-row and its own column content.",
+        "required": true,
+        "permittedChildren": [
+          "li"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "native-list",
+        "description": "Use ul and li so row count and position are announced; when rows are interactive, the interactive element lives inside the row."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "css-only"
+  },
+  "tokenMapping": [
+    "d.base-100",
+    "d.base-content",
+    "s.border-subtle"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/list/dark.html"
+    ],
+    "light": [
+      "fixtures/list/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/list/",
+      "date": "2026-08-11"
+    }
+  ]
+}

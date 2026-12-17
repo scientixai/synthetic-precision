@@ -1,0 +1,139 @@
+{
+  "id": "urn:synthetic-precision:component:LabeledField",
+  "name": "LabeledField",
+  "version": 1,
+  "layer": "sp-overlay",
+  "source": [
+    "daisyui:label",
+    "daisyui:input",
+    "daisyui:validator"
+  ],
+  "supportStatus": "brand-governed",
+  "description": "Recipe: a label bound to a single input with an optional validation message region.",
+  "classes": [
+    "floating-label",
+    "input",
+    "input-accent",
+    "input-error",
+    "input-ghost",
+    "input-info",
+    "input-lg",
+    "input-md",
+    "input-neutral",
+    "input-primary",
+    "input-secondary",
+    "input-sm",
+    "input-success",
+    "input-warning",
+    "input-xl",
+    "input-xs",
+    "l1",
+    "l2",
+    "l3",
+    "label",
+    "lg",
+    "md",
+    "select",
+    "sm",
+    "validator",
+    "validator-hint",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "div",
+      "children": [
+        {
+          "tag": "label",
+          "classes": [
+            "label"
+          ],
+          "children": [
+            {
+              "slot": "label-text"
+            }
+          ]
+        },
+        {
+          "slot": "control"
+        },
+        {
+          "tag": "p",
+          "classes": [
+            "validator-hint"
+          ],
+          "children": [
+            {
+              "slot": "hint"
+            }
+          ]
+        }
+      ]
+    },
+    "slots": {
+      "label-text": {
+        "description": "The field's visible label text.",
+        "required": true,
+        "permittedChildren": [
+          "text"
+        ]
+      },
+      "control": {
+        "description": "Exactly one form control bound to the label via for/id.",
+        "required": true,
+        "permittedChildren": [
+          "input",
+          "select",
+          "textarea"
+        ]
+      },
+      "hint": {
+        "description": "Validation or help text announced with the field.",
+        "required": false,
+        "permittedChildren": [
+          "text"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "label-binding",
+        "description": "The label element must reference the control's id via the for attribute."
+      },
+      {
+        "rule": "error-association",
+        "description": "When the hint carries an error it must be linked to the control with aria-describedby."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "native-html",
+    "wiring": "Consumer assigns matching for/id and aria-describedby values."
+  },
+  "tokenMapping": [
+    "s.text-body",
+    "s.border",
+    "s.text-muted",
+    "d.error"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/labeled-field/dark.html"
+    ],
+    "light": [
+      "fixtures/labeled-field/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/input/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "reviewer: Bo Lora, Gate 1 recipe approval",
+      "date": "2026-08-11"
+    }
+  ]
+}

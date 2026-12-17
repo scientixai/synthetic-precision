@@ -1,0 +1,6 @@
+{
+  "name": "fx-unknown",
+  "dependencies": {
+    "left-pad": "1.3.0"
+  }
+}

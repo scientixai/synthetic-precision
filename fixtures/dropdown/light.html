@@ -1,0 +1,19 @@
+<!-- Derived from catalog-parts/dropdown.entry.json canonical examples (fan-out, task 5.1). -->
+<!doctype html>
+<html lang="en" data-theme="default" data-mode="light">
+<head>
+<meta charset="utf-8">
+<title>Dropdown (light)</title>
+<link rel="stylesheet" href="../../dist/synthetic-precision.css">
+</head>
+<body style="background: var(--background); color: var(--text-primary); padding: 24px;">
+<div class="dropdown">
+  <button type="button" class="btn" aria-expanded="false">Export visit data</button>
+  <ul class="dropdown-content menu" tabindex="-1" style="background: var(--surface-raised); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); width: 240px; padding: 8px; z-index: 1;">
+    <li><a href="#csv">Download as CSV</a></li>
+    <li><a href="#sdtm">Map to SDTM domains</a></li>
+    <li><a href="#etmf">File to eTMF</a></li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,126 @@
+/* ============================================================
+   Synthetic Precision engine base layer. Brand neutral, tokens
+   only. Imported by BOTH build entries so they cannot drift:
+     app.css     -> dist/synthetic-precision.css        (engine + this repository's themes)
+     engine.css  -> dist/synthetic-precision-engine.css (engine only, no theme)
+   ============================================================ */
+
+@layer base {
+  html { font-family: var(--font-sans); }
+
+  /* Native select fallback (engine law, brand-neutral, tokens only).
+     daisyUI draws the select arrow only on .select. A bare single-line
+     <select> otherwise falls back to the browser's own arrow, which the
+     Tailwind preflight leaves flush against the end edge with zero end
+     padding. This gives every bare select the same inset arrow and field
+     geometry as .select, so the arrow position never depends on a
+     consumer remembering the class. Elements that carry .select, or sit
+     inside a .select wrapper, are left entirely to daisyUI. The arrow is
+     drawn with longhand background properties only, because the
+     background shorthand on any select resets the arrow image and
+     position (the select-background-shorthand lint rule flags it). */
+  select:not(.select, .select *, [multiple], [size]) {
+    appearance: none;
+    box-sizing: border-box;
+    min-height: calc(var(--size-field, 0.25rem) * 10);
+    padding-block: 0;
+    padding-inline: 0.75rem 1.75rem;
+    border: var(--border, 1px) solid color-mix(in oklab, var(--color-base-content) 20%, transparent);
+    border-radius: var(--radius-field);
+    background-color: var(--color-base-100);
+    color: var(--color-base-content);
+    background-image:
+      linear-gradient(45deg, transparent 50%, currentColor 50%),
+      linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position:
+      calc(100% - 20px) calc(1px + 50%),
+      calc(100% - 16.1px) calc(1px + 50%);
+    background-size: 4px 4px, 4px 4px;
+    background-repeat: no-repeat;
+    text-overflow: ellipsis;
+  }
+  select:not(.select, .select *, [multiple], [size]):dir(rtl) {
+    padding-inline: 0.75rem 1.75rem;
+    background-position: 12px calc(1px + 50%), 16px calc(1px + 50%);
+  }
+  @media (forced-colors: active) {
+    /* Forced colors drop gradient images; hand the arrow back to the
+       platform so the control stays recognizable. */
+    select:not(.select, .select *, [multiple], [size]) { appearance: auto; }
+  }
+}
+
+/* ============================================================
+   Engine law (Bo Lora, 2026-12-15): a standard button and a
+   standard input field always share the same height, 34px on
+   desktop and 44px on mobile (viewports narrower than 640px, the
+   Tailwind sm breakpoint the kitchen sink uses as its mobile
+   boundary). daisyUI sizes both from one token:
+     height = var(--size-field) * 10
+   daisyUI's stock --size-field is 0.25rem, which gives 40px.
+
+   The override sits outside every cascade layer. The generated
+   theme bindings set --size-field: 0.25rem unlayered on
+   [data-theme="<id>"], and a brand-intake theme stylesheet loads
+   after the engine, so the selector :root:root (specificity
+   0,2,0) wins on specificity whatever the load order. A nested
+   [data-theme] element sets the token on itself, so it is matched
+   too. Size
+   variants (btn-sm, input-lg, and so on) keep their proportions,
+   because they multiply the same token.
+   ============================================================ */
+:root:root,
+:root:root [data-theme] {
+  --size-field: 3.4px; /* 10 * 3.4px = 34px */
+}
+@media (width < 640px) {
+  :root:root,
+  :root:root [data-theme] {
+    --size-field: 4.4px; /* 10 * 4.4px = 44px */
+  }
+}
+
+/* ============================================================
+   Reduced motion (engine law): prefers-reduced-motion is always
+   honored, whatever the theme's motion profile. Every motion
+   duration and delay token drops to 0ms, and every transition and
+   animation finishes at once, so each element lands on its final
+   state and nothing loops. Entrance transforms are removed.
+   Content never depends on motion to be readable.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  :root [data-theme],
+  [data-theme] {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+    --sp-state-change-duration: 0ms;
+    --sp-surface-enter-duration: 0ms;
+    --sp-surface-exit-duration: 0ms;
+    --sp-reveal-duration: 0ms;
+    --sp-reveal-distance: 0px;
+    --sp-draw-duration: 0ms;
+    --sp-stagger-step: 0ms;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+  .sp-reveal,
+  [data-sp-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    translate: none !important;
+  }
+  .sp-draw,
+  [data-sp-draw] {
+    stroke-dashoffset: 0 !important;
+  }
+}

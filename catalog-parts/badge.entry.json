@@ -1,0 +1,93 @@
+{
+  "id": "urn:synthetic-precision:component:Badge",
+  "name": "Badge",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:badge",
+  "supportStatus": "pass-through",
+  "description": "Compact status or count label. Restyled entirely by theme variables.",
+  "classes": [
+    "badge",
+    "badge-accent",
+    "badge-dash",
+    "badge-error",
+    "badge-ghost",
+    "badge-info",
+    "badge-lg",
+    "badge-md",
+    "badge-neutral",
+    "badge-outline",
+    "badge-primary",
+    "badge-secondary",
+    "badge-sm",
+    "badge-soft",
+    "badge-success",
+    "badge-warning",
+    "badge-xl",
+    "badge-xs",
+    "l1",
+    "l2",
+    "l3",
+    "lg",
+    "md",
+    "sm",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "span",
+      "classes": [
+        "badge"
+      ],
+      "children": [
+        {
+          "slot": "label"
+        }
+      ]
+    },
+    "slots": {
+      "label": {
+        "description": "The badge text; short and self-explanatory.",
+        "required": true,
+        "permittedChildren": [
+          "text",
+          "span",
+          "svg"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "not-color-only",
+        "description": "The badge meaning must be readable from its text; color variants only reinforce it."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "css-only"
+  },
+  "tokenMapping": [
+    "d.base-200",
+    "d.base-content",
+    "d.primary",
+    "d.primary-content",
+    "d.error",
+    "d.error-content"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/badge/dark.html"
+    ],
+    "light": [
+      "fixtures/badge/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/badge/",
+      "date": "2026-08-11"
+    }
+  ]
+}

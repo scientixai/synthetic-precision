@@ -1,0 +1,102 @@
+{
+  "note": "Page blueprints: section-by-section outlines built only from catalog entries. A blueprint is a starting structure, not a template: choose it by intent, fill it with the brand's own content, then validate and inspect. Component names are catalog entry names.",
+  "blueprints": [
+    {
+      "id": "product-landing",
+      "intent": "Introduce one product to a first-time visitor and get one action from them.",
+      "sections": [
+        { "role": "header", "components": ["ApplicationHeader"], "notes": "Brand at the start, three to five links, one primary action at the end." },
+        { "role": "hero", "components": ["Hero", "Button", "Badge"], "notes": "One headline, one supporting sentence, one primary and one quiet action. The primary action appears once above the fold." },
+        { "role": "proof", "components": ["Stat"], "notes": "Three or four numbers the reader can check. No number without a unit." },
+        { "role": "features", "components": ["Card"], "notes": "Three to six cards, each one capability stated as what the reader can now do." },
+        { "role": "how-it-works", "components": ["Steps", "Timeline"], "notes": "Three to five steps. Use Steps for a sequence the reader performs, Timeline for one that happens over time." },
+        { "role": "questions", "components": ["Collapse"], "notes": "Accordion of the real objections, in the reader's words." },
+        { "role": "closing-action", "components": ["Hero", "Button"], "notes": "Repeat the single primary action." },
+        { "role": "footer", "components": ["Footer", "Link"], "notes": "Navigation, legal, contact." }
+      ]
+    },
+    {
+      "id": "pricing",
+      "intent": "Let a buyer compare plans and choose one.",
+      "sections": [
+        { "role": "header", "components": ["ApplicationHeader"], "notes": "Same header as the rest of the site." },
+        { "role": "intro", "components": ["Hero", "Toggle"], "notes": "One sentence, then a monthly or yearly switch with a bound label." },
+        { "role": "plans", "components": ["Card", "Badge", "Button", "List"], "notes": "Two to four plan cards. Exactly one is marked recommended. Each card has one action." },
+        { "role": "comparison", "components": ["TableShell", "Table"], "notes": "Feature rows, plan columns, column headers scoped." },
+        { "role": "questions", "components": ["Collapse"], "notes": "Billing, cancellation, seats." },
+        { "role": "footer", "components": ["Footer"], "notes": "" }
+      ]
+    },
+    {
+      "id": "dashboard",
+      "intent": "Show a signed-in person the current state of their work and the next thing to do.",
+      "sections": [
+        { "role": "shell", "components": ["SidePanel", "Drawer", "Menu", "ApplicationHeader"], "notes": "Persistent navigation at the side on wide screens, a drawer on narrow ones." },
+        { "role": "summary", "components": ["Stat", "StatusWithLabel"], "notes": "Four numbers at most, each with its trend or state in words, never color alone." },
+        { "role": "attention", "components": ["Alert"], "notes": "Only what needs action now. No alert that cannot be acted on." },
+        { "role": "work-list", "components": ["TableShell", "Table", "FilterControl", "Badge"], "notes": "The main list, with filters above and loading and empty states defined." },
+        { "role": "activity", "components": ["Timeline", "List"], "notes": "Recent events, newest first." }
+      ]
+    },
+    {
+      "id": "settings",
+      "intent": "Let a person change account or workspace settings without losing their place.",
+      "sections": [
+        { "role": "shell", "components": ["ApplicationHeader", "Breadcrumbs"], "notes": "" },
+        { "role": "sections-nav", "components": ["Tab", "Menu"], "notes": "Tabs for up to five sections, a side menu beyond that." },
+        { "role": "form", "components": ["Fieldset", "LabeledField", "Input", "Select", "Toggle", "Checkbox", "Radio", "Textarea"], "notes": "One fieldset per topic with a legend. Every control has a bound label and, where it helps, a hint." },
+        { "role": "actions", "components": ["CompactActionRow", "Button"], "notes": "Save is primary, cancel is quiet, destructive actions sit apart." },
+        { "role": "confirmation", "components": ["Modal", "Toast"], "notes": "Confirm destructive changes in a modal; confirm saves with a toast that does not steal focus." }
+      ]
+    },
+    {
+      "id": "sign-in",
+      "intent": "Get a returning person into their account with the fewest fields.",
+      "sections": [
+        { "role": "brand", "components": ["Link"], "notes": "The approved logo file, linked home." },
+        { "role": "form", "components": ["Card", "LabeledField", "Input", "Validator", "Checkbox", "Button", "Link"], "notes": "Email and password with autocomplete attributes, an error message tied to its field, one primary action." },
+        { "role": "second-factor", "components": ["Otp"], "notes": "Only when the account uses one." },
+        { "role": "help", "components": ["Alert", "Link"], "notes": "Recovery and contact." }
+      ]
+    },
+    {
+      "id": "article",
+      "intent": "Present long-form reading: documentation, a report, or a post.",
+      "sections": [
+        { "role": "header", "components": ["ApplicationHeader", "Breadcrumbs"], "notes": "" },
+        { "role": "title", "components": ["Badge", "MetadataPair"], "notes": "Title, one-sentence summary, author and date as metadata pairs." },
+        { "role": "body", "components": ["Link", "Kbd", "Mockup", "Table", "Alert", "Divider"], "notes": "Hold the text to the theme's measure. Code goes in a code mockup; callouts are alerts used sparingly." },
+        { "role": "next", "components": ["Card", "Link"], "notes": "One or two related pages." },
+        { "role": "footer", "components": ["Footer"], "notes": "" }
+      ]
+    },
+    {
+      "id": "list-and-detail",
+      "intent": "Let a person find one record in a list and review or act on it.",
+      "sections": [
+        { "role": "shell", "components": ["ApplicationHeader", "Breadcrumbs"], "notes": "" },
+        { "role": "filters", "components": ["FilterControl", "Filter", "Input", "Select"], "notes": "Filters above the list, with a visible way to clear them." },
+        { "role": "list", "components": ["TableShell", "Table", "StatusWithLabel", "Skeleton", "EmptyState"], "notes": "Define loading, empty, and error states before the happy path." },
+        { "role": "detail", "components": ["ReviewLayout", "MetadataPair", "Card", "Badge", "Divider"], "notes": "Record on one side, decision and context on the other." },
+        { "role": "actions", "components": ["CompactActionRow", "Button", "Modal"], "notes": "One primary action per record." }
+      ]
+    },
+    {
+      "id": "guided-setup",
+      "intent": "Walk a new person through a short sequence that ends in a working account.",
+      "sections": [
+        { "role": "frame", "components": ["WizardFrame", "Steps"], "notes": "Three to five steps, the current one marked, progress stated in words." },
+        { "role": "step-form", "components": ["Fieldset", "LabeledField", "Input", "Select", "Radio", "Fileinput"], "notes": "A few fields per step. Ask only for what the next step needs." },
+        { "role": "progress", "components": ["Progress", "Loading"], "notes": "Show work in progress with a text equivalent." },
+        { "role": "finish", "components": ["EmptyState", "Button", "Alert"], "notes": "Say what was set up and offer the first real action." }
+      ]
+    },
+    {
+      "id": "brand-kitchen-sink",
+      "intent": "Show an entire brand on one page: palette, both modes, type, shape, logo, voice, and every component.",
+      "sections": [
+        { "role": "generated", "components": [], "notes": "Do not hand-author this page. build_brand_kit writes kitchen-sink.html from the theme manifest and the engine's own component fragments." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+<!-- Derived from catalog.json canonical examples (task 5.1). -->
+<!doctype html>
+<html lang="en" data-theme="default" data-mode="light">
+<head>
+<meta charset="utf-8">
+<title>Calendar (light)</title>
+<link rel="stylesheet" href="../../dist/synthetic-precision.css">
+</head>
+<body style="background: var(--background); color: var(--text-primary); padding: 24px;">
+<calendar-date class="cally" aria-label="Visit 4 window, August 2026" style="display: inline-block; border: 1px solid currentColor; border-radius: var(--radius-sm); padding: 16px;">
+  <table style="border-collapse: collapse; text-align: center;">
+    <caption style="padding-bottom: 8px;">August 2026</caption>
+    <thead>
+      <tr><th style="padding: 4px 8px;">Mo</th><th style="padding: 4px 8px;">Tu</th><th style="padding: 4px 8px;">We</th><th style="padding: 4px 8px;">Th</th><th style="padding: 4px 8px;">Fr</th><th style="padding: 4px 8px;">Sa</th><th style="padding: 4px 8px;">Su</th></tr>
+    </thead>
+    <tbody>
+      <tr><td style="padding: 4px 8px;">10</td><td style="padding: 4px 8px;">11</td><td style="padding: 4px 8px;">12</td><td style="padding: 4px 8px;">13</td><td style="padding: 4px 8px;">14</td><td style="padding: 4px 8px;">15</td><td style="padding: 4px 8px;">16</td></tr>
+      <tr><td style="padding: 4px 8px;">17</td><td style="padding: 4px 8px; border: 2px solid currentColor; border-radius: var(--radius-sm);" aria-selected="true">18</td><td style="padding: 4px 8px;">19</td><td style="padding: 4px 8px;">20</td><td style="padding: 4px 8px;">21</td><td style="padding: 4px 8px;">22</td><td style="padding: 4px 8px;">23</td></tr>
+    </tbody>
+  </table>
+</calendar-date>
+<p style="max-width: 480px;">Static representation: 18 August 2026 selected as the visit 4 target date. In product, a third-party calendar library (Cally, Pikaday, or React Day Picker) renders and operates this grid.</p>
+</body>
+</html>

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://syntheticprecision.design/schemas/record.schema.json",
+  "recordVersion": 1,
+  "interface": {
+    "id": "sign-in",
+    "title": "Sign-in page",
+    "files": [
+      "src/pages/sign-in.html",
+      "src/styles/sign-in.css"
+    ]
+  },
+  "theme": {
+    "id": "synthetic-precision",
+    "themeVersion": 1,
+    "modes": [
+      "dark",
+      "light"
+    ]
+  },
+  "versions": {
+    "package": "1.0.0",
+    "engine": "2.0.0",
+    "catalog": 2,
+    "daisyui": "5.7.16"
+  },
+  "recordedBy": {
+    "kind": "agent",
+    "name": "Example agent"
+  },
+  "checks": [
+    {
+      "tool": "check_compliance",
+      "result": "pass",
+      "findings": []
+    },
+    {
+      "tool": "inspect_page",
+      "mode": "dark",
+      "result": "pass",
+      "findings": [
+        {
+          "rule": "theme-radius-token",
+          "level": "derived",
+          "severity": "warning",
+          "message": "Example of a derived warning that was fixed.",
+          "status": "fixed"
+        }
+      ]
+    },
+    {
+      "tool": "inspect_page",
+      "mode": "light",
+      "result": "pass",
+      "findings": []
+    }
+  ],
+  "notChecked": [
+    {
+      "id": "static-source-only",
+      "what": "The rendered page",
+      "why": "check_compliance reads source text only, so the rendered page was also looked at in both modes."
+    }
+  ]
+}

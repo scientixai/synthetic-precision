@@ -1,0 +1,66 @@
+<div class="space-y-6">
+  <div>
+    <p class="ks-caption">Toggled from the start edge</p>
+    <div class="ks-stage">
+      <div class="drawer">
+        <input id="ks-drawer-start-toggle" type="checkbox" class="drawer-toggle" aria-label="Toggle workspace navigation">
+        <div class="drawer-content space-y-4 p-6">
+          <label for="ks-drawer-start-toggle" class="btn btn-primary drawer-button">Open workspace navigation</label>
+          <p class="text-base-content/70 max-w-md">The panel slides over this content. Select the dimmed area to close it.</p>
+        </div>
+        <div class="drawer-side">
+          <label for="ks-drawer-start-toggle" class="drawer-overlay" aria-label="Close workspace navigation"></label>
+          <ul class="menu bg-base-200 text-base-content min-h-full w-64 p-4">
+            <li class="menu-title">{{brand}} workspace</li>
+            <li><a href="#" class="menu-active" aria-current="page">Launch plan</a></li>
+            <li><a href="#">Team calendar</a></li>
+            <li><a href="#">Billing</a></li>
+            <li><a href="#">Settings</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <p class="ks-caption">Toggled from the end edge</p>
+    <div class="ks-stage">
+      <div class="drawer drawer-end">
+        <input id="ks-drawer-end-toggle" type="checkbox" class="drawer-toggle" aria-label="Toggle activity panel">
+        <div class="drawer-content space-y-4 p-6">
+          <label for="ks-drawer-end-toggle" class="btn btn-outline drawer-button">Open activity panel</label>
+          <p class="text-base-content/70 max-w-md">The same pattern, anchored to the opposite edge.</p>
+        </div>
+        <div class="drawer-side">
+          <label for="ks-drawer-end-toggle" class="drawer-overlay" aria-label="Close activity panel"></label>
+          <div class="bg-base-200 text-base-content min-h-full w-72 space-y-3 p-4">
+            <h3 class="font-semibold">Recent activity</h3>
+            <p class="text-sm">Pricing page approved by the marketing lead.</p>
+            <p class="text-sm">Invoice 2041 sent to the finance contact.</p>
+            <p class="text-sm">Kickoff meeting moved to Thursday at 10:00.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <p class="ks-caption">Always open</p>
+    <div class="ks-stage">
+      <div class="drawer drawer-open">
+        <input id="ks-drawer-open-toggle" type="checkbox" class="drawer-toggle" aria-label="Toggle project navigation">
+        <div class="drawer-content space-y-2 p-6">
+          <h3 class="text-lg font-semibold">Launch plan</h3>
+          <p class="text-base-content/70 max-w-md">With the open modifier the panel sits beside the content and no overlay is drawn.</p>
+        </div>
+        <div class="drawer-side">
+          <label for="ks-drawer-open-toggle" class="drawer-overlay" aria-label="Close project navigation"></label>
+          <ul class="menu bg-base-200 text-base-content min-h-full w-56 p-4">
+            <li class="menu-title">Project</li>
+            <li><a href="#">Overview</a></li>
+            <li><a href="#">Tasks</a></li>
+            <li><a href="#">Files</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

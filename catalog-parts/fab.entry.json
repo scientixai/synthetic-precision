@@ -1,0 +1,108 @@
+{
+  "id": "urn:synthetic-precision:component:Fab",
+  "name": "Fab",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:fab",
+  "supportStatus": "brand-governed",
+  "description": "Floating action button cluster. Governed dimensions: action count, placement, labeling, and action priority (Gate 1 table).",
+  "classes": [
+    "fab",
+    "fab-close",
+    "fab-flower",
+    "fab-main-action",
+    "l1",
+    "l2",
+    "l3",
+    "lg",
+    "md",
+    "sm",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "div",
+      "classes": [
+        "fab"
+      ],
+      "children": [
+        {
+          "tag": "button",
+          "classes": [
+            "btn",
+            "btn-circle",
+            "btn-primary"
+          ],
+          "attrs": {
+            "type": "button"
+          },
+          "children": [
+            {
+              "slot": "primary-action"
+            }
+          ]
+        },
+        {
+          "slot": "secondary-actions"
+        }
+      ]
+    },
+    "slots": {
+      "primary-action": {
+        "description": "The single primary action's icon and accessible name.",
+        "required": true,
+        "permittedChildren": [
+          "svg",
+          "span",
+          "text"
+        ]
+      },
+      "secondary-actions": {
+        "description": "Optional additional actions, each a labeled button.",
+        "required": false,
+        "permittedChildren": [
+          "button"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "accessible-name",
+        "description": "Every action must have an accessible name; icon-only actions require aria-label."
+      },
+      {
+        "rule": "single-primary",
+        "description": "Exactly one primary action per surface; secondary actions must be reachable by keyboard."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "app-js",
+    "wiring": "Consumer wires open/close state and focus management for the action cluster."
+  },
+  "tokenMapping": [
+    "d.primary",
+    "d.primary-content",
+    "s.ring"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/fab/dark.html"
+    ],
+    "light": [
+      "fixtures/fab/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/fab/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "reviewer: Gate 1 brand-governed table (Bo Lora)",
+      "date": "2026-08-11"
+    }
+  ]
+}

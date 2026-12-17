@@ -1,0 +1,30 @@
+<!-- Derived from catalog.json canonical examples (recipes, task 5.1). -->
+<!doctype html>
+<html lang="en" data-theme="default" data-mode="light">
+<head>
+<meta charset="utf-8">
+<title>SidePanel (light)</title>
+<link rel="stylesheet" href="../../dist/synthetic-precision.css">
+</head>
+<body style="background: var(--background); color: var(--text-primary); padding: 24px;">
+<div class="drawer drawer-open" style="min-height: 360px; border: 1px solid var(--border);">
+  <input id="panel-toggle" type="checkbox" class="drawer-toggle" checked>
+  <div class="drawer-content" style="padding: 16px;">
+    <label for="panel-toggle" class="btn btn-sm drawer-button">Toggle panel</label>
+    <p style="margin-top: 16px;">Visit schedule for site AUS-014, week of 2026-08-17.</p>
+  </div>
+  <div class="drawer-side">
+    <label for="panel-toggle" class="drawer-overlay" aria-label="Close panel"></label>
+    <aside aria-label="Site sections" style="background: var(--surface); min-height: 100%; width: 220px; display: flex; flex-direction: column;">
+      <h2 style="font-size: 14px; font-weight: 600; padding: 16px 16px 0;">Site AUS-014</h2>
+      <ul class="menu" style="flex: 1;">
+        <li><a class="menu-active" href="#schedule">Schedule</a></li>
+        <li><a href="#participants">Participants</a></li>
+        <li><a href="#supplies">Supplies</a></li>
+      </ul>
+      <p style="padding: 16px; color: var(--text-muted); font-size: 12px;">Coordinator on duty until 17:00 CT.</p>
+    </aside>
+  </div>
+</div>
+</body>
+</html>

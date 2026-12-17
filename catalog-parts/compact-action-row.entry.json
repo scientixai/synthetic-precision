@@ -1,0 +1,110 @@
+{
+  "id": "urn:synthetic-precision:component:CompactActionRow",
+  "name": "CompactActionRow",
+  "version": 1,
+  "layer": "sp-overlay",
+  "source": [
+    "daisyui:button"
+  ],
+  "supportStatus": "brand-governed",
+  "description": "Recipe: a right-aligned cluster of related actions, primary action last, composed from buttons. (Deviation logged: the pinned daisyUI build ships no join component, so grouping is layout-level, not join-based.)",
+  "classes": [
+    "btn",
+    "btn-accent",
+    "btn-active",
+    "btn-block",
+    "btn-circle",
+    "btn-dash",
+    "btn-disabled",
+    "btn-error",
+    "btn-ghost",
+    "btn-info",
+    "btn-lg",
+    "btn-link",
+    "btn-md",
+    "btn-neutral",
+    "btn-outline",
+    "btn-primary",
+    "btn-secondary",
+    "btn-sm",
+    "btn-soft",
+    "btn-square",
+    "btn-success",
+    "btn-warning",
+    "btn-wide",
+    "btn-xl",
+    "btn-xs",
+    "filter",
+    "l1",
+    "l2",
+    "l3",
+    "lg",
+    "md",
+    "prose",
+    "sm",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "div",
+      "attrs": {
+        "role": "group"
+      },
+      "children": [
+        {
+          "slot": "actions"
+        }
+      ]
+    },
+    "slots": {
+      "actions": {
+        "description": "Two or more buttons ordered least to most prominent; the primary action is last in DOM and visual order.",
+        "required": true,
+        "permittedChildren": [
+          "button",
+          "a"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "group-label",
+        "description": "The group container must carry an aria-label naming the action cluster when more than one cluster appears in a view."
+      },
+      {
+        "rule": "order-parity",
+        "description": "DOM order must match visual order so keyboard traversal reaches the primary action last."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "native-html",
+    "wiring": "Consumer wires each button's action; buttons are native button elements with accessible names."
+  },
+  "tokenMapping": [
+    "s.accent",
+    "s.text-on-accent",
+    "s.text-body",
+    "s.border"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/compact-action-row/dark.html"
+    ],
+    "light": [
+      "fixtures/compact-action-row/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/button/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "reviewer: Gate 1 recipe approval (Bo Lora)",
+      "date": "2026-08-11"
+    }
+  ]
+}

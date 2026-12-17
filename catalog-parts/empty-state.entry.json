@@ -1,0 +1,191 @@
+{
+  "id": "urn:synthetic-precision:component:EmptyState",
+  "name": "EmptyState",
+  "version": 1,
+  "layer": "sp-overlay",
+  "source": [
+    "daisyui:card",
+    "daisyui:button"
+  ],
+  "supportStatus": "brand-governed",
+  "description": "Recipe: an icon, message, and optional action shown inside an otherwise empty container, composed from a card and a button.",
+  "classes": [
+    "btn",
+    "btn-accent",
+    "btn-active",
+    "btn-block",
+    "btn-circle",
+    "btn-dash",
+    "btn-disabled",
+    "btn-error",
+    "btn-ghost",
+    "btn-info",
+    "btn-lg",
+    "btn-link",
+    "btn-md",
+    "btn-neutral",
+    "btn-outline",
+    "btn-primary",
+    "btn-secondary",
+    "btn-sm",
+    "btn-soft",
+    "btn-square",
+    "btn-success",
+    "btn-warning",
+    "btn-wide",
+    "btn-xl",
+    "btn-xs",
+    "card",
+    "card-actions",
+    "card-body",
+    "card-border",
+    "card-dash",
+    "card-lg",
+    "card-md",
+    "card-side",
+    "card-sm",
+    "card-title",
+    "card-xl",
+    "card-xs",
+    "filter",
+    "image-full",
+    "l1",
+    "l2",
+    "l3",
+    "l4",
+    "lg",
+    "md",
+    "prose",
+    "sm",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "div",
+      "classes": [
+        "card",
+        "card-border"
+      ],
+      "children": [
+        {
+          "tag": "div",
+          "classes": [
+            "card-body"
+          ],
+          "children": [
+            {
+              "slot": "icon"
+            },
+            {
+              "tag": "h2",
+              "classes": [
+                "card-title"
+              ],
+              "children": [
+                {
+                  "slot": "heading"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "children": [
+                {
+                  "slot": "message"
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "classes": [
+                "card-actions"
+              ],
+              "children": [
+                {
+                  "slot": "action"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "slots": {
+      "icon": {
+        "description": "Decorative illustration or inline SVG, always aria-hidden.",
+        "required": false,
+        "permittedChildren": [
+          "svg",
+          "img"
+        ]
+      },
+      "heading": {
+        "description": "One-line statement of what is empty.",
+        "required": true,
+        "permittedChildren": [
+          "text"
+        ]
+      },
+      "message": {
+        "description": "One or two sentences explaining how content arrives here.",
+        "required": true,
+        "permittedChildren": [
+          "text"
+        ]
+      },
+      "action": {
+        "description": "Optional single primary action that resolves the empty state.",
+        "required": false,
+        "permittedChildren": [
+          "button",
+          "a"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "decorative-icon",
+        "description": "The icon slot is decorative and must carry aria-hidden=\"true\"; meaning lives in the heading and message."
+      },
+      {
+        "rule": "heading-level",
+        "description": "The heading must use a heading element at the level that fits the surrounding document outline."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "native-html",
+    "wiring": "Consumer wires the optional action button; the rest is static content."
+  },
+  "tokenMapping": [
+    "s.surface",
+    "s.text-strong",
+    "s.text-muted",
+    "s.accent",
+    "s.text-on-accent"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/empty-state/dark.html"
+    ],
+    "light": [
+      "fixtures/empty-state/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/card/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "https://daisyui.com/components/button/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "reviewer: Gate 1 recipe approval (Bo Lora)",
+      "date": "2026-08-11"
+    }
+  ]
+}

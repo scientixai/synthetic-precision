@@ -1,0 +1,126 @@
+<div class="space-y-6">
+  <p class="ks-caption">Each stage holds one cluster. Focus or click the round button to open the cluster.</p>
+  <div class="grid gap-4 md:grid-cols-2">
+    <div class="space-y-2">
+      <p class="ks-caption">Single action</p>
+      <div class="ks-stage">
+        <p class="p-4 text-base-content/70">Project board with one primary action.</p>
+        <div class="fab">
+          <button type="button" class="btn btn-lg btn-circle btn-primary" aria-label="New task">
+            <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="space-y-2">
+      <p class="ks-caption">Speed dial</p>
+      <div class="ks-stage">
+        <p class="p-4 text-base-content/70">Icon actions stack above the trigger.</p>
+        <div class="fab">
+          <div tabindex="0" role="button" class="btn btn-lg btn-circle btn-primary" aria-label="Open create actions">
+            <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </div>
+          <button type="button" class="btn btn-lg btn-circle" aria-label="New task">
+            <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+          </button>
+          <button type="button" class="btn btn-lg btn-circle" aria-label="New meeting">
+            <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16v13H4zM4 11h16M8 4v4M16 4v4"/></svg>
+          </button>
+          <button type="button" class="btn btn-lg btn-circle" aria-label="New invoice">
+            <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="space-y-2">
+      <p class="ks-caption">Labels with a close control</p>
+      <div class="ks-stage">
+        <p class="p-4 text-base-content/70">Labeled actions and a close placeholder.</p>
+        <div class="fab">
+          <div tabindex="0" role="button" class="btn btn-lg btn-circle btn-primary" aria-label="Open create actions">
+            <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </div>
+          <div class="fab-close">
+            Close
+            <span class="btn btn-lg btn-circle btn-error">
+              <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </span>
+          </div>
+          <div>
+            <span id="ks-fab-close-task">New task</span>
+            <button type="button" class="btn btn-lg btn-circle" aria-labelledby="ks-fab-close-task">
+              <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+            </button>
+          </div>
+          <div>
+            <span id="ks-fab-close-meeting">Schedule meeting</span>
+            <button type="button" class="btn btn-lg btn-circle" aria-labelledby="ks-fab-close-meeting">
+              <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16v13H4zM4 11h16M8 4v4M16 4v4"/></svg>
+            </button>
+          </div>
+          <div>
+            <span id="ks-fab-close-invoice">Send invoice</span>
+            <button type="button" class="btn btn-lg btn-circle" aria-labelledby="ks-fab-close-invoice">
+              <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="space-y-2">
+      <p class="ks-caption">Labels with a main action</p>
+      <div class="ks-stage">
+        <p class="p-4 text-base-content/70">The main action replaces the trigger when open.</p>
+        <div class="fab">
+          <div tabindex="0" role="button" class="btn btn-lg btn-circle btn-primary" aria-label="Open create actions">
+            <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </div>
+          <div class="fab-main-action">
+            <span id="ks-fab-main-project">New project</span>
+            <button type="button" class="btn btn-lg btn-circle btn-secondary" aria-labelledby="ks-fab-main-project">
+              <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h7l2 2h9v10H3z"/></svg>
+            </button>
+          </div>
+          <div>
+            <span id="ks-fab-main-task">New task</span>
+            <button type="button" class="btn btn-lg btn-circle" aria-labelledby="ks-fab-main-task">
+              <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+            </button>
+          </div>
+          <div>
+            <span id="ks-fab-main-meeting">Schedule meeting</span>
+            <button type="button" class="btn btn-lg btn-circle" aria-labelledby="ks-fab-main-meeting">
+              <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16v13H4zM4 11h16M8 4v4M16 4v4"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="space-y-2 md:col-span-2">
+      <p class="ks-caption">Flower</p>
+      <div class="ks-stage">
+        <p class="p-4 text-base-content/70">Actions fan out in a quarter circle around the main action.</p>
+        <div class="fab fab-flower">
+          <div tabindex="0" role="button" class="btn btn-lg btn-circle btn-primary" aria-label="Open create actions">
+            <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </div>
+          <button type="button" class="fab-main-action btn btn-lg btn-circle btn-secondary" aria-label="New project">
+            <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h7l2 2h9v10H3z"/></svg>
+          </button>
+          <button type="button" class="btn btn-lg btn-circle" aria-label="New task">
+            <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+          </button>
+          <button type="button" class="btn btn-lg btn-circle" aria-label="New meeting">
+            <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16v13H4zM4 11h16M8 4v4M16 4v4"/></svg>
+          </button>
+          <button type="button" class="btn btn-lg btn-circle" aria-label="New invoice">
+            <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>
+          </button>
+          <button type="button" class="btn btn-lg btn-circle" aria-label="New note">
+            <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

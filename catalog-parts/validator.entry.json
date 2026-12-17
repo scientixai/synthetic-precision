@@ -1,0 +1,64 @@
+{
+  "id": "urn:synthetic-precision:component:Validator",
+  "name": "Validator",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:validator",
+  "supportStatus": "pass-through",
+  "description": "CSS-only validation styling driven by native :valid and :invalid states on form controls, with a validator-hint message.",
+  "classes": [
+    "l1",
+    "l2",
+    "l3",
+    "validator",
+    "validator-hint"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "input",
+      "classes": [
+        "input",
+        "validator"
+      ],
+      "attrs": {
+        "type": "email",
+        "required": ""
+      },
+      "children": []
+    },
+    "slots": {}
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "programmatic-error",
+        "description": "Color styling from :invalid is not sufficient; the hint text must be programmatically associated with the control (aria-describedby) when it conveys the error."
+      },
+      {
+        "rule": "label-association",
+        "description": "The validated control still requires its own programmatically associated label."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "native-html"
+  },
+  "tokenMapping": [
+    "d.success",
+    "d.error"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/validator/dark.html"
+    ],
+    "light": [
+      "fixtures/validator/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/validator/",
+      "date": "2026-08-11"
+    }
+  ]
+}

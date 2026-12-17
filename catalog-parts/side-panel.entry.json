@@ -1,0 +1,189 @@
+{
+  "id": "urn:synthetic-precision:component:SidePanel",
+  "name": "SidePanel",
+  "version": 1,
+  "layer": "sp-overlay",
+  "source": [
+    "daisyui:drawer",
+    "daisyui:menu"
+  ],
+  "supportStatus": "brand-governed",
+  "description": "Recipe: a drawer-based side region with header, content, and footer slots, toggled by the drawer's native checkbox.",
+  "classes": [
+    "badge",
+    "btn",
+    "disabled",
+    "drawer",
+    "drawer-button",
+    "drawer-content",
+    "drawer-end",
+    "drawer-open",
+    "drawer-overlay",
+    "drawer-side",
+    "drawer-toggle",
+    "dropdown",
+    "dropdown-content",
+    "l1",
+    "l2",
+    "l3",
+    "lg",
+    "md",
+    "menu",
+    "menu-active",
+    "menu-disabled",
+    "menu-dropdown",
+    "menu-dropdown-show",
+    "menu-dropdown-toggle",
+    "menu-focus",
+    "menu-horizontal",
+    "menu-lg",
+    "menu-md",
+    "menu-paged",
+    "menu-sm",
+    "menu-title",
+    "menu-vertical",
+    "menu-xl",
+    "menu-xs",
+    "sm",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "div",
+      "classes": [
+        "drawer"
+      ],
+      "children": [
+        {
+          "tag": "input",
+          "classes": [
+            "drawer-toggle"
+          ],
+          "attrs": {
+            "type": "checkbox"
+          }
+        },
+        {
+          "tag": "div",
+          "classes": [
+            "drawer-content"
+          ],
+          "children": [
+            {
+              "slot": "main"
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "classes": [
+            "drawer-side"
+          ],
+          "children": [
+            {
+              "tag": "label",
+              "classes": [
+                "drawer-overlay"
+              ]
+            },
+            {
+              "tag": "aside",
+              "children": [
+                {
+                  "slot": "panel-header"
+                },
+                {
+                  "slot": "panel-content"
+                },
+                {
+                  "slot": "panel-footer"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "slots": {
+      "main": {
+        "description": "The page content beside the panel, including the drawer-button label that opens it.",
+        "required": true,
+        "permittedChildren": [
+          "text",
+          "div",
+          "label"
+        ]
+      },
+      "panel-header": {
+        "description": "Panel title region.",
+        "required": false,
+        "permittedChildren": [
+          "text",
+          "h2",
+          "h3"
+        ]
+      },
+      "panel-content": {
+        "description": "The panel body, typically a menu list.",
+        "required": true,
+        "permittedChildren": [
+          "menu",
+          "ul",
+          "div"
+        ]
+      },
+      "panel-footer": {
+        "description": "Secondary information pinned to the panel's end.",
+        "required": false,
+        "permittedChildren": [
+          "text",
+          "div"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "panel-landmark",
+        "description": "The panel region must be an aside (complementary landmark) or nav with an aria-label naming its purpose."
+      },
+      {
+        "rule": "toggle-binding",
+        "description": "Every drawer-button and drawer-overlay label must reference the drawer-toggle checkbox id via for, and the overlay must carry an accessible name such as \"Close panel\"."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "native-html",
+    "wiring": "Open and close state rides the drawer-toggle checkbox; consumer assigns matching for/id pairs and decides drawer-open for persistent layouts."
+  },
+  "tokenMapping": [
+    "s.surface",
+    "s.border",
+    "s.text-body",
+    "s.text-muted"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/side-panel/dark.html"
+    ],
+    "light": [
+      "fixtures/side-panel/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/drawer/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "https://daisyui.com/components/menu/",
+      "date": "2026-08-11"
+    },
+    {
+      "source": "reviewer: Gate 1 recipe approval (Bo Lora)",
+      "date": "2026-08-11"
+    }
+  ]
+}

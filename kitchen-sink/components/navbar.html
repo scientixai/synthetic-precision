@@ -1,0 +1,109 @@
+<div class="space-y-6">
+  <div class="space-y-2">
+    <p class="ks-caption">Base, title only</p>
+    <nav class="navbar bg-base-100 border border-base-300 rounded-box" aria-label="Title only navbar">
+      <a href="#" class="btn btn-ghost text-xl">{{brand}}</a>
+    </nav>
+  </div>
+  <div class="space-y-2">
+    <p class="ks-caption">Start, center, and end regions</p>
+    <nav class="navbar bg-base-100 border border-base-300 rounded-box" aria-label="Three region navbar">
+      <div class="navbar-start">
+        <details class="dropdown">
+          <summary class="btn btn-ghost btn-square" aria-label="Open navigation">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </summary>
+          <ul class="dropdown-content menu bg-base-100 border border-base-300 rounded-box z-1 mt-2 w-52 p-2">
+            <li><a href="#">Projects</a></li>
+            <li><a href="#">Calendar</a></li>
+            <li><a href="#">Billing</a></li>
+          </ul>
+        </details>
+      </div>
+      <div class="navbar-center">
+        <a href="#" class="btn btn-ghost text-xl">{{brand}}</a>
+      </div>
+      <div class="navbar-end gap-1">
+        <button type="button" class="btn btn-ghost btn-circle" aria-label="Search">
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>
+        </button>
+        <button type="button" class="btn btn-ghost btn-circle" aria-label="Notifications, 3 unread">
+          <span class="indicator">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg>
+            <span class="badge badge-xs badge-primary indicator-item" aria-hidden="true"></span>
+          </span>
+        </button>
+      </div>
+    </nav>
+  </div>
+  <div class="space-y-2">
+    <p class="ks-caption">Horizontal menu with a submenu and a call to action</p>
+    <nav class="navbar bg-base-100 border border-base-300 rounded-box" aria-label="Menu navbar">
+      <div class="navbar-start">
+        <a href="#" class="btn btn-ghost text-xl">{{brand}}</a>
+      </div>
+      <div class="navbar-center hidden lg:flex">
+        <ul class="menu menu-horizontal px-1">
+          <li><a href="#" class="menu-active" aria-current="page">Projects</a></li>
+          <li>
+            <details>
+              <summary>Scheduling</summary>
+              <ul class="bg-base-100 border border-base-300 rounded-box z-1 w-48 p-2">
+                <li><a href="#">Team calendar</a></li>
+                <li><a href="#">Meeting rooms</a></li>
+              </ul>
+            </details>
+          </li>
+          <li><a href="#">Billing</a></li>
+        </ul>
+      </div>
+      <div class="navbar-end gap-2">
+        <a href="#" class="btn btn-ghost btn-sm">Sign in</a>
+        <a href="#" class="btn btn-primary btn-sm">Start free trial</a>
+      </div>
+    </nav>
+  </div>
+  <div class="space-y-2">
+    <p class="ks-caption">Search field and account menu</p>
+    <nav class="navbar bg-base-200 rounded-box" aria-label="Search navbar">
+      <div class="flex-1">
+        <a href="#" class="btn btn-ghost text-xl">{{brand}}</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <label class="input w-32 md:w-64">
+          <svg class="size-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>
+          <input type="search" name="ks-navbar-search" placeholder="Search projects" aria-label="Search projects">
+        </label>
+        <details class="dropdown dropdown-end">
+          <summary class="btn btn-ghost btn-circle avatar avatar-placeholder" aria-label="Open account menu">
+            <span class="bg-neutral text-neutral-content w-10 rounded-full"><span class="text-sm">AK</span></span>
+          </summary>
+          <ul class="dropdown-content menu bg-base-100 border border-base-300 rounded-box z-1 mt-2 w-52 p-2">
+            <li><a href="#">Profile</a></li>
+            <li><a href="#">Plan and billing</a></li>
+            <li><a href="#">Sign out</a></li>
+          </ul>
+        </details>
+      </div>
+    </nav>
+  </div>
+  <div class="space-y-2">
+    <p class="ks-caption">Filled surfaces</p>
+    <nav class="navbar bg-neutral text-neutral-content rounded-box" aria-label="Neutral navbar">
+      <div class="navbar-start"><a href="#" class="btn btn-ghost text-xl">{{brand}}</a></div>
+      <div class="navbar-end"><a href="#" class="btn btn-sm">Open workspace</a></div>
+    </nav>
+    <nav class="navbar bg-primary text-primary-content rounded-box" aria-label="Primary navbar">
+      <div class="navbar-start"><a href="#" class="btn btn-ghost text-xl">{{brand}}</a></div>
+      <div class="navbar-end"><a href="#" class="btn btn-sm">Open workspace</a></div>
+    </nav>
+    <nav class="navbar bg-secondary text-secondary-content rounded-box" aria-label="Secondary navbar">
+      <div class="navbar-start"><a href="#" class="btn btn-ghost text-xl">{{brand}}</a></div>
+      <div class="navbar-end"><a href="#" class="btn btn-sm">Open workspace</a></div>
+    </nav>
+    <nav class="navbar bg-accent text-accent-content rounded-box" aria-label="Accent navbar">
+      <div class="navbar-start"><a href="#" class="btn btn-ghost text-xl">{{brand}}</a></div>
+      <div class="navbar-end"><a href="#" class="btn btn-sm">Open workspace</a></div>
+    </nav>
+  </div>
+</div>

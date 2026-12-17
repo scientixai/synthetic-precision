@@ -1,0 +1,76 @@
+{
+  "id": "urn:synthetic-precision:component:Kbd",
+  "name": "Kbd",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:kbd",
+  "supportStatus": "pass-through",
+  "description": "Keyboard-key token for documenting shortcuts. Upstream daisyUI kbd restyled entirely by theme variables.",
+  "classes": [
+    "kbd",
+    "kbd-lg",
+    "kbd-md",
+    "kbd-sm",
+    "kbd-xl",
+    "kbd-xs",
+    "l1",
+    "l2",
+    "l3",
+    "lg",
+    "md",
+    "sm",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "kbd",
+      "classes": [
+        "kbd"
+      ],
+      "children": [
+        {
+          "slot": "key"
+        }
+      ]
+    },
+    "slots": {
+      "key": {
+        "description": "The key legend, one key per element.",
+        "required": true,
+        "permittedChildren": [
+          "text"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "native-element",
+        "description": "Use the native kbd element so assistive technology announces keyboard input semantics."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "css-only"
+  },
+  "tokenMapping": [
+    "d.base-200",
+    "d.base-content",
+    "s.border-subtle"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/kbd/dark.html"
+    ],
+    "light": [
+      "fixtures/kbd/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/kbd/",
+      "date": "2026-08-11"
+    }
+  ]
+}

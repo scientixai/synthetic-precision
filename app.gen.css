@@ -1,0 +1,5 @@
+/* GENERATED from themes/*.theme.json v1+1, do not edit. Run: npm run generate */
+@import "./tokens/colors.gen.css";
+@import "./daisyui/default.gen.css";
+@import "./daisyui/synthetic-precision.gen.css";
+@import "./tokens/synthetic-precision.css";

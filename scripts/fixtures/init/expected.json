@@ -1,0 +1,54 @@
+{
+  "next": {
+    "id": "next",
+    "guide": "https://daisyui.com/docs/install/nextjs/"
+  },
+  "nuxt": {
+    "id": "nuxt",
+    "guide": "https://daisyui.com/docs/install/nuxt/"
+  },
+  "sveltekit": {
+    "id": "sveltekit",
+    "guide": "https://daisyui.com/docs/install/sveltekit/"
+  },
+  "astro": {
+    "id": "astro",
+    "guide": "https://daisyui.com/docs/install/astro/"
+  },
+  "remix": {
+    "id": "remix",
+    "guide": "https://daisyui.com/docs/install/reactrouter/"
+  },
+  "react-router": {
+    "id": "react-router",
+    "guide": "https://daisyui.com/docs/install/reactrouter/"
+  },
+  "vite-react": {
+    "id": "vite-react",
+    "guide": "https://daisyui.com/docs/install/vite/"
+  },
+  "vite-vue": {
+    "id": "vite-vue",
+    "guide": "https://daisyui.com/docs/install/vue/"
+  },
+  "vite-svelte": {
+    "id": "vite-svelte",
+    "guide": "https://daisyui.com/docs/install/vite/"
+  },
+  "angular": {
+    "id": "angular",
+    "guide": "https://daisyui.com/docs/install/angular/"
+  },
+  "html": {
+    "id": "html",
+    "guide": "https://daisyui.com/docs/install/cli/"
+  },
+  "config-only-next": {
+    "id": "next",
+    "guide": "https://daisyui.com/docs/install/nextjs/"
+  },
+  "unknown": {
+    "id": "unknown",
+    "guide": "https://daisyui.com/docs/install/"
+  }
+}

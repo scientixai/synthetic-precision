@@ -1,0 +1,56 @@
+<div class="space-y-6">
+  <div class="space-y-2">
+    <p class="ks-caption">Invalid state shown (aria-invalid)</p>
+    <div class="flex flex-wrap items-start gap-6">
+      <div class="w-full max-w-xs text-sm">
+        <label for="ks-validator-email">Work email</label>
+        <input id="ks-validator-email" name="ks-validator-email" type="email" class="input validator" required value="sam at example" aria-invalid="true" aria-describedby="ks-validator-email-hint">
+        <p id="ks-validator-email-hint" class="validator-hint">Enter a valid email address, such as sam@example.com.</p>
+      </div>
+      <div class="w-full max-w-xs text-sm">
+        <label for="ks-validator-seats">Seats (1 to 50)</label>
+        <input id="ks-validator-seats" name="ks-validator-seats" type="number" class="input validator" required min="1" max="50" value="80" aria-invalid="true" aria-describedby="ks-validator-seats-hint">
+        <p id="ks-validator-seats-hint" class="validator-hint">Choose between 1 and 50 seats.</p>
+      </div>
+    </div>
+  </div>
+  <div class="space-y-2">
+    <p class="ks-caption">Validates after you type or leave the field</p>
+    <div class="flex flex-wrap items-start gap-6">
+      <div class="w-full max-w-xs text-sm">
+        <label for="ks-validator-password">Password</label>
+        <input id="ks-validator-password" name="ks-validator-password" type="password" class="input validator" required minlength="8" pattern="(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z]).{8,}" placeholder="At least 8 characters" aria-describedby="ks-validator-password-hint">
+        <p id="ks-validator-password-hint" class="validator-hint">Use 8 or more characters with a number, a lowercase letter, and an uppercase letter.</p>
+      </div>
+      <div class="w-full max-w-xs text-sm">
+        <label for="ks-validator-site">Site address</label>
+        <input id="ks-validator-site" name="ks-validator-site" type="text" class="input validator" required pattern="[a-z0-9]+([.][a-z0-9]+)+" placeholder="launch.example.com" aria-describedby="ks-validator-site-hint">
+        <p id="ks-validator-site-hint" class="validator-hint">Enter a domain such as launch.example.com.</p>
+      </div>
+      <div class="w-full max-w-xs text-sm">
+        <label for="ks-validator-date">Kickoff date</label>
+        <input id="ks-validator-date" name="ks-validator-date" type="date" class="input validator" required min="2026-01-01" max="2026-12-31" aria-describedby="ks-validator-date-hint">
+        <p id="ks-validator-date-hint" class="validator-hint">Pick a date in 2026.</p>
+      </div>
+    </div>
+  </div>
+  <div class="space-y-2">
+    <p class="ks-caption">Other controls</p>
+    <div class="flex flex-wrap items-start gap-6">
+      <div class="w-full max-w-xs text-sm">
+        <label for="ks-validator-plan">Plan</label>
+        <select id="ks-validator-plan" name="ks-validator-plan" class="select validator" required aria-invalid="true" aria-describedby="ks-validator-plan-hint"><option value="" selected>No plan chosen</option><option>Starter</option><option>Team</option></select>
+        <p id="ks-validator-plan-hint" class="validator-hint">Choose a plan to continue.</p>
+      </div>
+      <div class="w-full max-w-xs text-sm">
+        <label for="ks-validator-notes">Reason for the refund</label>
+        <textarea id="ks-validator-notes" name="ks-validator-notes" class="textarea validator" required minlength="10" aria-invalid="true" aria-describedby="ks-validator-notes-hint"></textarea>
+        <p id="ks-validator-notes-hint" class="validator-hint">Describe the request in at least 10 characters.</p>
+      </div>
+      <div class="w-full max-w-xs text-sm">
+        <label class="flex items-center gap-2" for="ks-validator-terms"><input id="ks-validator-terms" name="ks-validator-terms" type="checkbox" class="checkbox validator" required aria-invalid="true" aria-describedby="ks-validator-terms-hint">I accept the {{brand}} billing terms</label>
+        <p id="ks-validator-terms-hint" class="validator-hint">Accept the terms to continue.</p>
+      </div>
+    </div>
+  </div>
+</div>

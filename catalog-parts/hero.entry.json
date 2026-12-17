@@ -1,0 +1,93 @@
+{
+  "id": "urn:synthetic-precision:component:Hero",
+  "name": "Hero",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:hero",
+  "supportStatus": "pass-through",
+  "description": "Full-width banner region centering its content, with an optional overlay layer over a background. Upstream daisyUI hero restyled entirely by theme variables.",
+  "classes": [
+    "hero",
+    "hero-content",
+    "hero-overlay",
+    "l1",
+    "l2",
+    "l3",
+    "lg",
+    "md",
+    "sm",
+    "xl"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "div",
+      "classes": [
+        "hero"
+      ],
+      "children": [
+        {
+          "tag": "div",
+          "classes": [
+            "hero-overlay"
+          ]
+        },
+        {
+          "tag": "div",
+          "classes": [
+            "hero-content"
+          ],
+          "children": [
+            {
+              "slot": "content"
+            }
+          ]
+        }
+      ]
+    },
+    "slots": {
+      "content": {
+        "description": "The banner content: heading, supporting copy, and calls to action.",
+        "required": true,
+        "permittedChildren": [
+          "div",
+          "h1",
+          "h2",
+          "p",
+          "button",
+          "img",
+          "text"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "text-contrast",
+        "description": "When a background image is used, the hero-overlay layer must keep text at theme contrast; text must never sit on a raw image."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "css-only"
+  },
+  "tokenMapping": [
+    "d.base-200",
+    "d.base-content",
+    "d.neutral"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/hero/dark.html"
+    ],
+    "light": [
+      "fixtures/hero/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/hero/",
+      "date": "2026-08-11"
+    }
+  ]
+}

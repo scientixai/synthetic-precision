@@ -1,0 +1,85 @@
+{
+  "id": "urn:synthetic-precision:component:Filter",
+  "name": "Filter",
+  "version": 1,
+  "layer": "daisyui-inventory",
+  "source": "daisyui:filter",
+  "supportStatus": "pass-through",
+  "description": "Radio-group filter where choosing one option hides the others and reveals a reset control. Selection state is native radio inputs; hiding is CSS.",
+  "classes": [
+    "filter",
+    "filter-reset",
+    "l1",
+    "l2",
+    "l3"
+  ],
+  "markup": {
+    "skeleton": {
+      "tag": "form",
+      "classes": [
+        "filter"
+      ],
+      "children": [
+        {
+          "tag": "input",
+          "classes": [
+            "btn",
+            "btn-square",
+            "filter-reset"
+          ],
+          "attrs": {
+            "type": "reset",
+            "value": "×",
+            "aria-label": "Reset filter"
+          }
+        },
+        {
+          "slot": "options"
+        }
+      ]
+    },
+    "slots": {
+      "options": {
+        "description": "The filter options: radio inputs sharing one name, each styled as a button with aria-label duplicated in value.",
+        "required": true,
+        "permittedChildren": [
+          "input"
+        ]
+      }
+    }
+  },
+  "a11y": {
+    "obligations": [
+      {
+        "rule": "radio-group-name",
+        "description": "All options share a single radio name and each option carries a visible value label."
+      },
+      {
+        "rule": "reset-reachable",
+        "description": "The reset control must remain keyboard reachable; the CSS keeps it visible under focus-visible and consumers must not override that."
+      }
+    ]
+  },
+  "behaviorBoundary": {
+    "kind": "native-html"
+  },
+  "tokenMapping": [
+    "d.base-content",
+    "s.ring",
+    "--radius-field"
+  ],
+  "examples": {
+    "dark": [
+      "fixtures/filter/dark.html"
+    ],
+    "light": [
+      "fixtures/filter/light.html"
+    ]
+  },
+  "auditBasis": [
+    {
+      "source": "https://daisyui.com/components/filter/",
+      "date": "2026-08-11"
+    }
+  ]
+}

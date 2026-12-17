@@ -1,0 +1,79 @@
+<div class="space-y-6">
+  <div>
+    <p class="ks-caption">Label, control, and help text</p>
+    <div class="max-w-sm space-y-1">
+      <label class="label" for="ks-labeled-field-workspace">Workspace name</label>
+      <input class="input w-full" id="ks-labeled-field-workspace" name="ks-labeled-field-workspace" type="text" aria-describedby="ks-labeled-field-workspace-hint" placeholder="Marketing launch">
+      <p class="validator-hint visible" id="ks-labeled-field-workspace-hint">Shown to everyone you invite. You can change it later.</p>
+    </div>
+  </div>
+  <div>
+    <p class="ks-caption">Error</p>
+    <div class="max-w-sm space-y-1">
+      <label class="label" for="ks-labeled-field-seats">Seats</label>
+      <input class="input validator w-full" id="ks-labeled-field-seats" name="ks-labeled-field-seats" type="number" value="0" aria-invalid="true" aria-describedby="ks-labeled-field-seats-hint">
+      <p class="validator-hint text-error visible" id="ks-labeled-field-seats-hint">Enter at least 1 seat.</p>
+    </div>
+  </div>
+  <div>
+    <p class="ks-caption">Validated as you type</p>
+    <div class="max-w-sm space-y-1">
+      <label class="label" for="ks-labeled-field-email">Billing email</label>
+      <input class="input validator w-full" id="ks-labeled-field-email" name="ks-labeled-field-email" type="email" required aria-describedby="ks-labeled-field-email-hint" placeholder="billing@company.example">
+      <p class="validator-hint" id="ks-labeled-field-email-hint">Enter a valid email address. The hint appears once the field is invalid.</p>
+    </div>
+  </div>
+  <div>
+    <p class="ks-caption">Other controls</p>
+    <div class="grid max-w-2xl gap-6 sm:grid-cols-2">
+      <div class="space-y-1">
+        <label class="label" for="ks-labeled-field-plan">Plan</label>
+        <select class="select w-full" id="ks-labeled-field-plan" name="ks-labeled-field-plan" aria-describedby="ks-labeled-field-plan-hint">
+          <option>Starter</option>
+          <option selected>Team</option>
+          <option>Business</option>
+        </select>
+        <p class="validator-hint visible" id="ks-labeled-field-plan-hint">Changes apply at the next renewal.</p>
+      </div>
+      <div class="space-y-1">
+        <label class="label" for="ks-labeled-field-date">Launch date</label>
+        <input class="input w-full" id="ks-labeled-field-date" name="ks-labeled-field-date" type="date" aria-describedby="ks-labeled-field-date-hint">
+        <p class="validator-hint visible" id="ks-labeled-field-date-hint">Reminders go out one week before.</p>
+      </div>
+    </div>
+  </div>
+  <div>
+    <p class="ks-caption">Sizes</p>
+    <div class="grid max-w-2xl gap-6 sm:grid-cols-3">
+      <div class="space-y-1">
+        <label class="label text-xs" for="ks-labeled-field-small">Room</label>
+        <input class="input input-sm w-full" id="ks-labeled-field-small" name="ks-labeled-field-small" type="text" placeholder="Small">
+      </div>
+      <div class="space-y-1">
+        <label class="label" for="ks-labeled-field-medium">Room</label>
+        <input class="input input-md w-full" id="ks-labeled-field-medium" name="ks-labeled-field-medium" type="text" placeholder="Medium">
+      </div>
+      <div class="space-y-1">
+        <label class="label text-base" for="ks-labeled-field-large">Room</label>
+        <input class="input input-lg w-full" id="ks-labeled-field-large" name="ks-labeled-field-large" type="text" placeholder="Large">
+      </div>
+    </div>
+  </div>
+  <div>
+    <p class="ks-caption">Disabled and floating label</p>
+    <div class="grid max-w-2xl gap-6 sm:grid-cols-2">
+      <div class="space-y-1">
+        <label class="label" for="ks-labeled-field-owner">Account owner</label>
+        <input class="input w-full" id="ks-labeled-field-owner" name="ks-labeled-field-owner" type="text" value="Workspace administrator" disabled aria-describedby="ks-labeled-field-owner-hint">
+        <p class="validator-hint visible" id="ks-labeled-field-owner-hint">Only the current owner can transfer the account.</p>
+      </div>
+      <div class="space-y-1">
+        <label class="floating-label" for="ks-labeled-field-company">
+          <span>Company name</span>
+          <input class="input w-full" id="ks-labeled-field-company" name="ks-labeled-field-company" type="text" placeholder="Company name" aria-describedby="ks-labeled-field-company-hint">
+        </label>
+        <p class="validator-hint visible" id="ks-labeled-field-company-hint">Printed on every invoice.</p>
+      </div>
+    </div>
+  </div>
+</div>
