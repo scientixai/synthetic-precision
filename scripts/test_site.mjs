@@ -99,6 +99,16 @@ for (const rel of ["llms.txt", "agents.md", "index.html"]) {
 }
 check("every syntheticprecision.design URL on the pages is served", abs.length === 0, abs.join("; "));
 check("social card image exists at site/static/og-image.png", existsSync(join(ROOT, "site/static/og-image.png")));
+
+/* ---------- launch video: 16:9 from 768px up, vertical 9:16 below 768px ---------- */
+for (const f of ["synthetic-precision-launch.mp4", "synthetic-precision-launch.jpg", "synthetic-precision-launch-9x16.mp4", "synthetic-precision-launch-9x16.jpg"]) {
+  check("launch video asset exists at site/static/media/" + f, existsSync(join(ROOT, "site/static/media/" + f)));
+}
+check("the human page has a 16:9 desktop launch video player", /<video class="hp-video-desktop"[^>]*poster="media\/synthetic-precision-launch\.jpg"/.test(human) && human.includes('<source src="media/synthetic-precision-launch.mp4" type="video/mp4">'));
+check("the human page has a vertical 9:16 mobile launch video player", /<video class="hp-video-mobile"[^>]*poster="media\/synthetic-precision-launch-9x16\.jpg"/.test(human) && human.includes('<source src="media/synthetic-precision-launch-9x16.mp4" type="video/mp4">'));
+check("both launch video players keep controls, playsinline and preload metadata", (human.match(/<video class="hp-video-(?:desktop|mobile)" controls playsinline preload="metadata"/g) ?? []).length === 2);
+check("the human page shows the vertical player only below 768px", /\.hp-video \.hp-video-mobile \{ display: none;/.test(human) && /@media \(max-width: 767px\) \{[^}]*\.hp-video \{ max-width: 420px; margin-inline: auto; \}[^}]*\.hp-video \.hp-video-desktop \{ display: none; \}[^}]*\.hp-video \.hp-video-mobile \{ display: block; \}/.test(human));
+check("the mobile launch video player is 9:16", /\.hp-video \.hp-video-mobile \{ display: none; aspect-ratio: 9 \/ 16; \}/.test(human));
 for (const [rel, html] of Object.entries(pages)) {
   check(rel + " carries Open Graph and Twitter card meta tags",
     html.includes('property="og:image" content="' + ORIGIN + '/og-image.png"')
