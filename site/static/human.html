@@ -36,6 +36,14 @@
   .hp-section { padding-block: 56px; border-top: 1px solid var(--color-base-300); }
   .hp-video { margin: 28px 0 0; border: 1px solid var(--color-base-300); background: var(--color-base-200); }
   .hp-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--color-base-200); }
+  /* The vertical 9:16 cut plays on phones and small tablets (below 768px); the 16:9 cut plays from 768px up.
+     Two separate players, toggled by CSS: Safari on iOS ignores the media attribute on <source>. */
+  .hp-video .hp-video-mobile { display: none; aspect-ratio: 9 / 16; }
+  @media (max-width: 767px) {
+    .hp-video { max-width: 420px; margin-inline: auto; }
+    .hp-video .hp-video-desktop { display: none; }
+    .hp-video .hp-video-mobile { display: block; }
+  }
   .hp-hero { display: grid; gap: 40px; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; padding-block: 72px; }
   .hp-action { border: 1px solid var(--color-base-300); border-left: 3px solid var(--color-primary); padding: 28px; }
   .hp-copy-row { display: flex; gap: 8px; align-items: stretch; margin-top: 12px; }
@@ -143,9 +151,13 @@
       <p class="hp-eyebrow">Watch the launch video</p>
       <h2 id="launch-video-title" class="hp-display hp-h2 mt-2">See Synthetic Precision in less than 90 seconds</h2>
       <figure class="hp-video">
-        <video controls playsinline preload="metadata" poster="media/synthetic-precision-launch.jpg" width="1920" height="1080" aria-label="Synthetic Precision launch video: your AI agents build fast, but they are blind to your brand book">
+        <video class="hp-video-desktop" controls playsinline preload="metadata" poster="media/synthetic-precision-launch.jpg" width="1920" height="1080" aria-label="Synthetic Precision launch video: your AI agents build fast, but they are blind to your brand book">
           <source src="media/synthetic-precision-launch.mp4" type="video/mp4">
           Your browser does not support embedded video. <a href="media/synthetic-precision-launch.mp4">Download the launch video</a>.
+        </video>
+        <video class="hp-video-mobile" controls playsinline preload="metadata" poster="media/synthetic-precision-launch-9x16.jpg" width="1080" height="1920" aria-label="Synthetic Precision launch video, vertical cut: your AI agents build fast, but they are blind to your brand book">
+          <source src="media/synthetic-precision-launch-9x16.mp4" type="video/mp4">
+          Your browser does not support embedded video. <a href="media/synthetic-precision-launch-9x16.mp4">Download the launch video</a>.
         </video>
       </figure>
     </div>
@@ -328,6 +340,17 @@
     <a class="link link-hover" href="mailto:hello@syntheticprecision.design">hello@syntheticprecision.design</a>
   </nav>
 </footer>
+
+<script>
+  (function () {
+    var wide = window.matchMedia('(min-width: 768px)');
+    var pauseHidden = function () {
+      var hidden = document.querySelector(wide.matches ? '.hp-video-mobile' : '.hp-video-desktop');
+      if (hidden && !hidden.paused) hidden.pause();
+    };
+    wide.addEventListener('change', pauseHidden);
+  })();
+</script>
 
 <script>
   const root = document.documentElement;
