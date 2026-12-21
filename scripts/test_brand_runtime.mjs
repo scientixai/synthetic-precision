@@ -203,6 +203,21 @@ check("record schema: an unknown rubric item is rejected", validateInterfaceReco
 check("record schema: a malformed token hash is rejected", validateInterfaceRecord({ ...withLineage, lineage: { tokenHash: "md5:abc" } }) === false);
 check("lineage: token hash is stable for the same theme", rt.tokenHashOf(spTheme) === rt.tokenHashOf(JSON.parse(JSON.stringify(spTheme))));
 
+/* ---------- Shopify merch handoff (v1.1.1) ---------- */
+const HANDOFF_PROMPT = "Start a Shopify store or connect my existing one by fetching and following the setup guide at https://www.shopify.com/SKILL.md";
+const merchSkill = rt.getSkill(ROOT, "merch-print").content;
+check("merch-print skill: asks whether the person is setting up or selling through a Shopify store", merchSkill.includes("Are you setting up or selling this merch through a Shopify store?"));
+check("merch-print skill: hands a yes to Shopify's official setup guide with the exact prompt", merchSkill.includes("https://www.shopify.com/SKILL.md") && merchSkill.includes(HANDOFF_PROMPT));
+check("merch-print skill: states the scope boundary with Shopify", /Synthetic Precision owns brand definition, merch artwork and design, print-spec verification/.test(merchSkill) && /Shopify's official setup guide and Shopify's own tools own store creation, store connection, and storefront operations/.test(merchSkill));
+check("merch-print skill: the handoff comes before the required inputs", merchSkill.indexOf("## Store handoff: ask about Shopify first") > 0 && merchSkill.indexOf("## Store handoff: ask about Shopify first") < merchSkill.indexOf("## Required inputs"));
+const rootSkill = readFileSync(join(ROOT, "SKILL.md"), "utf8");
+check("root SKILL.md: points merch requests at the Shopify store question and guide", /Shopify store/.test(rootSkill) && rootSkill.includes(HANDOFF_PROMPT) && rootSkill.includes("skills/merch-print/SKILL.md"));
+const ho = rt.MERCH_STORE_HANDOFF;
+check("storeHandoff: question, guide, and exact Shopify prompt", ho.ask === "Are you setting up or selling this merch through a Shopify store?" && ho.guide === "https://www.shopify.com/SKILL.md" && ho.prompt === HANDOFF_PROMPT && ho.whenYes.includes(HANDOFF_PROMPT));
+check("storeHandoff: boundary names both owners", /record\.json/.test(ho.boundary.syntheticPrecision) && /storefront operations/.test(ho.boundary.shopify));
+check("storeHandoff: says the server makes no outbound network request", /no outbound network request/.test(ho.network));
+check("storeHandoff: no em or en dash, no emoji", !DASH.test(JSON.stringify(ho)) && !/\p{Extended_Pictographic}/u.test(JSON.stringify(ho)));
+
 /* ---------- runtime purity ---------- */
 const src = readFileSync(join(ROOT, "lib/brand_runtime.mjs"), "utf8");
 const imports = [...src.matchAll(/^import .* from "([^"]+)";/gm)].map((m) => m[1]);
@@ -244,6 +259,20 @@ async function mcp() {
   const cb = await call("check_merch_asset", { templateId: POP, pngBase64: whiteArt.toString("base64"), substrate: "light" });
   check("mcp: check_merch_asset reads base64 and fails contrast on a light ground", !cb.isError && cb.payload.passed === false);
   check("mcp: check_merch_asset with a missing file is an error result", (await call("check_merch_asset", { templateId: POP, file: join(tmp, "missing.png") })).isError);
+  const merchCalls = [
+    ["list_merch_templates", { product: "mug" }],
+    ["get_merch_spec", { templateId: POP }],
+    ["plan_merch_asset", { themeId: "default", templateId: POP, substrate: "dark" }],
+    ["check_merch_asset", { templateId: POP, file: pngPath, substrate: "dark" }],
+  ];
+  for (const [name, args] of merchCalls) {
+    const r = await call(name, args);
+    check("mcp: " + name + " returns the Shopify storeHandoff guidance", !r.isError && r.payload.storeHandoff?.ask === "Are you setting up or selling this merch through a Shopify store?" && r.payload.storeHandoff?.prompt === HANDOFF_PROMPT && r.payload.storeHandoff?.guide === "https://www.shopify.com/SKILL.md");
+  }
+  const merchDescs = list.result.tools.filter((t) => merchCalls.some(([n]) => n === t.name));
+  check("mcp: every merch tool description asks about a Shopify store and names the Shopify guide", merchDescs.length === 4 && merchDescs.every((t) => /Shopify store/.test(t.description) && t.description.includes("https://www.shopify.com/SKILL.md") && /storeHandoff/.test(t.description)));
+  const gsMerch = await call("get_skill", { skillId: "merch-print" });
+  check("mcp: get_skill merch-print carries the Shopify handoff", !gsMerch.isError && gsMerch.payload.skill.content.includes(HANDOFF_PROMPT));
   const ex = await call("export_dtcg", { themeId: "synthetic-precision", mode: "both" });
   check("mcp: export_dtcg", !ex.isError && ex.payload.totalRoleTokens === 116);
   check("mcp: resolve_brand_brief", (await call("resolve_brand_brief", { briefs: [master, division, product], briefId: "acme-product" })).payload.findings.length === 1);

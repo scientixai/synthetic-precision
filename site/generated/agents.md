@@ -1,6 +1,6 @@
 # Synthetic Precision: instructions for agents
 
-Written for an AI agent that a person pointed at syntheticprecision.design. Version 1.1.0 (engine v2.0.0). A Scientix.ai Inc. product.
+Written for an AI agent that a person pointed at syntheticprecision.design. Version 1.1.1 (engine v2.0.0). A Scientix.ai Inc. product.
 
 ## What Synthetic Precision is
 

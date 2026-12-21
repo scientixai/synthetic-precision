@@ -4,11 +4,12 @@
 >
 > Framework-agnostic, built on daisyUI markup (plain HTML or any framework's templates). License: Apache-2.0. A Scientix.ai Inc. product.
 >
-> Version: 1.1.0 (engine v2.0.0). npm package: synthetic-precision.
+> Version: 1.1.1 (engine v2.0.0). npm package: synthetic-precision.
 >
 
 ## Start here
 
+- [Setup guide](https://syntheticprecision.design/SKILL.md): set up Synthetic Precision in an AI assistant in four steps, then continue the request.
 - [Agent instructions](https://syntheticprecision.design/agents): how to install SP, apply a theme, build, check, and record. Read this first.
 - Install command: `npx synthetic-precision init` (npm package `synthetic-precision`)
 - Checker: the SP MCP server, `synthetic-precision-mcp` (mcp/server.mjs), runs locally over stdio and is registered by init. It returns the rule behind each answer, with a stable rule code, severity, JSON Pointer and repair on findings.

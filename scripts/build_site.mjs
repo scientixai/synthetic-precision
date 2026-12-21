@@ -308,6 +308,7 @@ export function buildLlms(f) {
     "",
     "## Start here",
     "",
+    "- [Setup guide](" + f.origin + "/SKILL.md): set up Synthetic Precision in an AI assistant in four steps, then continue the request.",
     "- [Agent instructions](" + f.origin + "/agents): how to install SP, apply a theme, build, check, and record. Read this first.",
     "- Install command: " + code(f.install) + " (npm package " + code(f.name) + ")",
     "- Checker: the SP MCP server, " + code(f.mcpBin) + " (mcp/server.mjs), runs locally over stdio and is registered by init. It returns the rule behind each answer, with a stable rule code, severity, JSON Pointer and repair on findings.",
@@ -781,6 +782,54 @@ export function buildView(body, url, type, canonicalUrl) {
 `;
 }
 
+/* ---------------- SKILL.md: the setup router for agents ---------------- */
+
+export const SETUP_PROMPT = "Set up or audit a brand system with Synthetic Precision by fetching and following https://syntheticprecision.design/SKILL.md";
+
+export function buildSkillMd(f) {
+  const c = (t) => "`" + t + "`";
+  const mcpCmd = "npx -y -p " + f.name + " " + f.mcpBin;
+  const L = [];
+  L.push("---", "name: setup-synthetic-precision",
+    "description: Set up the current AI assistant with the Synthetic Precision MCP server, a local stdio server from the npm package " + f.name + ", then continue the user's brand request.",
+    "maintainer: " + f.site.publisher, "---", "");
+  L.push("# Synthetic Precision setup guide", "");
+  L.push("Maintained by " + f.site.publisher.replace(/\.$/, "") + ". This guide sets up the current AI assistant with Synthetic Precision (SP), a machine-first brand-expression engine. Its MCP server, " + c(f.mcpBin) + ", runs locally over stdio from the npm package " + c(f.name) + ". Then it hands the user's request to the matching SP skill. It holds no brand workflow: the skills and the server own that.", "");
+  L.push("Version " + f.version + " (engine v" + f.engine + ").", "");
+  L.push("Keep the user's original request throughout. Do not ask them to restate a goal they have already given.", "");
+  L.push("## 1. Use what is already available", "");
+  L.push("If Synthetic Precision MCP tools are already available in this session, use them under the server's instructions and go to step 4. Install nothing.", "");
+  L.push("- The server names itself " + c("synthetic-precision") + ". Its tools include " + c("get_setup") + ", " + c("list_skills") + ", " + c("get_skill") + ", " + c("derive_theme") + ", " + c("build_brand_kit") + ", " + c("list_merch_templates") + ", and " + c("get_merch_spec") + ".", "");
+  L.push("## 2. Connect one way", "");
+  L.push("Choose the first route that fits this environment. Once one works, do not try the others.", "");
+  L.push("**Local workspace.** In the project root, run:", "", "```" + "sh", "npx " + f.name + " init", "```", "");
+  L.push("It writes the SP stylesheet (" + c("sp/synthetic-precision.css") + ") and the agent guide (" + c("sp/AGENTS.md") + ") into " + c("sp/") + ", and registers the MCP server in " + c(".mcp.json") + " when the project has none. Clients that read a project " + c(".mcp.json") + " start the server from it.", "");
+  L.push("**Local client, stdio server.** If this is a local client that can add MCP servers, such as a coding agent or an IDE, add the SP server. It is a local stdio process started with " + c(mcpCmd) + ".", "");
+  L.push("| Client | Add Synthetic Precision |", "| --- | --- |");
+  L.push("| Claude Code | " + c("claude mcp add synthetic-precision -- " + mcpCmd) + " |");
+  L.push("| Codex | " + c("codex mcp add synthetic-precision -- " + mcpCmd) + " |");
+  L.push("| Cursor | Add the " + c("mcpServers") + " entry below to " + c("~/.cursor/mcp.json") + ", or to " + c(".cursor/mcp.json") + " for this project only |");
+  L.push("| VS Code | Add the " + c("servers") + " entry below to " + c(".vscode/mcp.json") + ", or run **MCP: Add Server**, choose **stdio**, and enter the command " + c(mcpCmd) + " |", "");
+  L.push("Cursor and other clients that read an " + c("mcpServers") + " file. Add the entry beside the servers the file already has; do not replace the file.", "");
+  L.push("```" + "json", "{", '  "mcpServers": {', '    "synthetic-precision": {', '      "command": "npx",', '      "args": ["-y", "-p", "' + f.name + '", "' + f.mcpBin + '"]', "    }", "  }", "}", "```", "");
+  L.push("VS Code:", "");
+  L.push("```" + "json", "{", '  "servers": {', '    "synthetic-precision": {', '      "type": "stdio",', '      "command": "npx",', '      "args": ["-y", "-p", "' + f.name + '", "' + f.mcpBin + '"]', "    }", "  }", "}", "```", "");
+  L.push("For another MCP client, add a local stdio server named " + c("synthetic-precision") + " with the command " + c("npx") + " and the arguments " + c("-y") + ", " + c("-p") + ", " + c(f.name) + ", " + c(f.mcpBin) + ".", "");
+  L.push("If this client cannot add a local MCP server, say so and ask the user to continue in a client that can.", "");
+  L.push("Do not retry in a loop or work around permission prompts. If nothing works, say exactly what failed and give one next step.", "");
+  L.push("## 3. Confirm it is ready", "");
+  L.push("Added is not ready. Continue only when the Synthetic Precision tools are available in this session, such as " + c("get_setup") + " and " + c("list_skills") + ". Do not change project files just to test the setup.", "");
+  L.push("If the server was added but this session cannot see its tools, the client needs a new session or a reload, because many clients load MCP servers only when a session starts. Tell the user to restart or reload, and give them a prompt that keeps their goal, for example: " + c(SETUP_PROMPT) + " Leave out tokens, passwords, and other credentials. Then stop.", "");
+  L.push("Report only what the tools return. Do not invent results.", "");
+  L.push("## 4. Continue the user's request", "");
+  L.push("- Read the root skill, " + c("SKILL.md") + " in the package, for the engine workflow.");
+  L.push("- Call " + c("list_skills") + ", then " + c("get_skill") + " with the id of the modular skill that matches the request (" + c("skills/<id>/SKILL.md") + "), and follow that skill.");
+  L.push("- When the request is about merch, ask whether the person is setting up or selling through a Shopify store. If yes, fetch and follow Shopify's official setup guide at https://www.shopify.com/SKILL.md (\"Start a Shopify store or connect my existing one by fetching and following the setup guide at https://www.shopify.com/SKILL.md\"). Synthetic Precision owns brand definition, merch artwork and design, print-spec verification, and brand governance through " + c("record.json") + ". Shopify's guide and tools own store creation, store connection, and storefront operations.", "");
+  L.push("Carry out the request under those instructions. Report what actually happened, including partial or blocked results. Never invent results.", "");
+  L.push("More: <" + f.origin + "/agents> and <" + f.origin + "/llms.txt>", "");
+  return L.join("\n");
+}
+
 /* ---------------- all generated files ---------------- */
 
 export async function generate(root = ROOT) {
@@ -793,6 +842,7 @@ export async function generate(root = ROOT) {
     "index.html": buildIndex(f, llms, root),
     "views/llms.html": buildView(llms, "syntheticprecision.design/llms.txt", "text/plain", f.origin + "/views/llms"),
     "views/agents.html": buildView(agents, "syntheticprecision.design/agents", "text/markdown", f.origin + "/views/agents"),
+    "SKILL.md": buildSkillMd(f),
   };
   return { facts: f, files };
 }
@@ -827,6 +877,7 @@ export async function assemble(outDir, generated, root = ROOT) {
 
   for (const [rel, text] of Object.entries(generated.files)) write(rel, text);
   write("agents", generated.files["agents.md"]);
+  write("skill.md", generated.files["SKILL.md"]);
   for (const e of readdirSync(join(root, "site/static"))) copy("site/static/" + e, e);
   for (const s of f.schemas) copy(s.src, "schemas/" + s.file);
   for (const d of f.docs) copy(d.src, d.path);

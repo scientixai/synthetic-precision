@@ -49,6 +49,10 @@ The sequence:
 
 `get_setup` and `get_principles` return this workflow as `designWorkflow`. Refero and Impeccable are independent projects that Synthetic Precision works alongside; neither is bundled. See `THIRD_PARTY_NOTICES.md`.
 
+## Merch and store setup
+
+For merch and print, follow `skills/merch-print/SKILL.md`. When a person asks about merch, ask whether they are setting up or selling through a Shopify store. If yes, fetch and follow Shopify's official setup guide at https://www.shopify.com/SKILL.md ("Start a Shopify store or connect my existing one by fetching and following the setup guide at https://www.shopify.com/SKILL.md"). Synthetic Precision owns the brand, the merch artwork, print-spec checks, and the record; Shopify's guide and tools own the store.
+
 ## Quick orientation
 - **Identity:** Synthetic Precision is the design-system identity. Built-in themes: `default` (daisyUI's stock light and dark, for anyone with no brand yet) and `synthetic-precision` (the product's own brand). Any other theme comes from brand intake.
 - **Consumer contract:** markup carries two attributes, `data-theme="<theme id>"` (for example `data-theme="default"`) and `data-mode="dark|light|system"`. Omitted `data-mode` means `system`. Nest `data-mode` to flip a subtree only.

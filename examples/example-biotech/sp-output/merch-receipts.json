@@ -109,7 +109,19 @@
           "id": "artwork-rights",
           "reason": "Whether the art and any marks in it are licensed is a human check."
         }
-      ]
+      ],
+      "storeHandoff": {
+        "ask": "Are you setting up or selling this merch through a Shopify store?",
+        "whenYes": "If yes, fetch and follow Shopify's official setup guide at https://www.shopify.com/SKILL.md, for example with the prompt: \"Start a Shopify store or connect my existing one by fetching and following the setup guide at https://www.shopify.com/SKILL.md\". Follow that guide for the store, and keep using the merch-print skill and the merch tools for the artwork.",
+        "whenNo": "Continue with the merch-print skill and the merch tools. Do not raise the store question again for this request.",
+        "prompt": "Start a Shopify store or connect my existing one by fetching and following the setup guide at https://www.shopify.com/SKILL.md",
+        "guide": "https://www.shopify.com/SKILL.md",
+        "boundary": {
+          "syntheticPrecision": "Brand definition, merch artwork and design, print-spec verification (19 Amazon Merch template groups, 20 templates, with PNG, DPI, and alpha checks), and brand governance through record.json.",
+          "shopify": "Store creation, store connection, and storefront operations, through Shopify's official setup guide and Shopify's own tools."
+        },
+        "network": "This field is guidance for the agent. The Synthetic Precision MCP server makes no outbound network request and does not fetch the guide; the agent fetches it only after the person says yes."
+      }
     }
   },
   {
@@ -217,7 +229,19 @@
           "id": "artwork-rights",
           "reason": "Whether the art and any marks in it are licensed is a human check."
         }
-      ]
+      ],
+      "storeHandoff": {
+        "ask": "Are you setting up or selling this merch through a Shopify store?",
+        "whenYes": "If yes, fetch and follow Shopify's official setup guide at https://www.shopify.com/SKILL.md, for example with the prompt: \"Start a Shopify store or connect my existing one by fetching and following the setup guide at https://www.shopify.com/SKILL.md\". Follow that guide for the store, and keep using the merch-print skill and the merch tools for the artwork.",
+        "whenNo": "Continue with the merch-print skill and the merch tools. Do not raise the store question again for this request.",
+        "prompt": "Start a Shopify store or connect my existing one by fetching and following the setup guide at https://www.shopify.com/SKILL.md",
+        "guide": "https://www.shopify.com/SKILL.md",
+        "boundary": {
+          "syntheticPrecision": "Brand definition, merch artwork and design, print-spec verification (19 Amazon Merch template groups, 20 templates, with PNG, DPI, and alpha checks), and brand governance through record.json.",
+          "shopify": "Store creation, store connection, and storefront operations, through Shopify's official setup guide and Shopify's own tools."
+        },
+        "network": "This field is guidance for the agent. The Synthetic Precision MCP server makes no outbound network request and does not fetch the guide; the agent fetches it only after the person says yes."
+      }
     }
   },
   {
@@ -325,7 +349,19 @@
           "id": "artwork-rights",
           "reason": "Whether the art and any marks in it are licensed is a human check."
         }
-      ]
+      ],
+      "storeHandoff": {
+        "ask": "Are you setting up or selling this merch through a Shopify store?",
+        "whenYes": "If yes, fetch and follow Shopify's official setup guide at https://www.shopify.com/SKILL.md, for example with the prompt: \"Start a Shopify store or connect my existing one by fetching and following the setup guide at https://www.shopify.com/SKILL.md\". Follow that guide for the store, and keep using the merch-print skill and the merch tools for the artwork.",
+        "whenNo": "Continue with the merch-print skill and the merch tools. Do not raise the store question again for this request.",
+        "prompt": "Start a Shopify store or connect my existing one by fetching and following the setup guide at https://www.shopify.com/SKILL.md",
+        "guide": "https://www.shopify.com/SKILL.md",
+        "boundary": {
+          "syntheticPrecision": "Brand definition, merch artwork and design, print-spec verification (19 Amazon Merch template groups, 20 templates, with PNG, DPI, and alpha checks), and brand governance through record.json.",
+          "shopify": "Store creation, store connection, and storefront operations, through Shopify's official setup guide and Shopify's own tools."
+        },
+        "network": "This field is guidance for the agent. The Synthetic Precision MCP server makes no outbound network request and does not fetch the guide; the agent fetches it only after the person says yes."
+      }
     }
   }
 ]
