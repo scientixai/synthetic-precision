@@ -37,7 +37,7 @@
 &gt;
 &gt; Framework-agnostic, built on daisyUI markup (plain HTML or any framework's templates). License: Apache-2.0. A Scientix.ai Inc. product.
 &gt;
-&gt; Version: 1.0.0 (engine v2.0.0). npm package: synthetic-precision.
+&gt; Version: 1.1.0 (engine v2.0.0). npm package: synthetic-precision.
 &gt;
 
 ## Start here
@@ -96,18 +96,18 @@ These daisyUI resources teach daisyUI components and usage, and they work alongs
 
 The `brand-intake` skill (`skills/brand-intake/SKILL.md`) turns a brand source into a complete Synthetic Precision theme and brand kit in the current project.
 
-**When to use it.** Your human supplies brand guidelines (a PDF, an agency deck, an image or screenshot), names a website to match, or hands over a daisyUI theme, and wants the design tokens, a page showing every component in that brand, and a design.md. Also use it for a second or third brand in the same project, such as a product brand beside a corporate brand.
+**When to use it.** Your human supplies brand guidelines (a PDF, an agency deck, an image or screenshot), names a website to match, hands over a daisyUI theme, or supplies a DESIGN.md (including one from Refero Styles), and wants the design tokens, a page showing every component in that brand, and a design.md. Also use it for a second or third brand in the same project, such as a product brand beside a corporate brand.
 
 **Requirement.** The skill needs the `synthetic-precision` MCP server. If its tools are not available, say so and stop; do not imitate the procedure from memory.
 
 **Who does what.** You are the reader: record what the source says in a BrandBrief, exactly. The engine derives both display modes and every color role, repairs contrast by moving lightness only, and writes the kit. A person owns the brand. You never choose a brand color, never redraw a logo, and never call the result approved.
 
-**Inputs.** A brand guidelines PDF, an agency deck, an image or screenshot, a website URL, or a daisyUI theme.
+**Inputs.** A brand guidelines PDF, an agency deck, an image or screenshot, a website URL, a daisyUI theme, or a DESIGN.md (including one from Refero Styles, https://styles.refero.design/). A DESIGN.md maps into the brief field by field; see designMdMapping in get_brand_intake_guide.
 
 **Sequence.**
 
 1. Call `get_brand_intake_guide` first. It returns the procedure, the extraction rules, and the BrandBrief schema.
-2. Read the source. For a PDF, deck, or image, read every page that shows color, typography, logo, spacing, or voice, take values exactly, and note the page each value came from. For a website, call `extract_css_signals` with the URL, read `signals.frameworks` first, and treat `framework-default` values as stock palette, not brand colors, unless the site overrode them. For a daisyUI theme, call `import_daisyui_theme` with the theme block; it returns a brief, so go to step 4.
+2. Read the source. For a PDF, deck, or image, read every page that shows color, typography, logo, spacing, or voice, take values exactly, and note the page each value came from. For a website, call `extract_css_signals` with the URL, read `signals.frameworks` first, and treat `framework-default` values as stock palette, not brand colors, unless the site overrode them. For a daisyUI theme, call `import_daisyui_theme` with the theme block; it returns a brief, so go to step 4. For a DESIGN.md, read the whole file and map it field by field into the brief.
 3. Write the brief. Fill only what the source states. `id` is the brand name in kebab case and never names a mode. Several brands are several briefs.
 4. Call `derive_theme` with the brief. Read `adjustments` (brand values the engine moved to meet contrast) and `gaps` (what the source did not say, and what stood in). If an adjustment exists because you misread the source, fix the brief and derive again. Do not edit the manifest by hand.
 5. Call `build_brand_kit` with the brief and the absolute path of the project.
@@ -190,6 +190,12 @@ Stock daisyUI examples, imported through brand intake (relative to this site):
 
 - [Source repository](https://github.com/scientixai/synthetic-precision): public repository, Apache-2.0
 - Contact: hello@syntheticprecision.design
+
+## Credits
+
+- [Refero Styles](https://styles.refero.design/) and [Refero](https://refero.design/): DESIGN.md style references, and real product screens and flows through [Refero MCP](https://refero.design/mcp). Used for taste. A DESIGN.md is a brand intake source.
+- [Impeccable](https://impeccable.style) by Paul Bakaus ([pbakaus/impeccable](https://github.com/pbakaus/impeccable), Apache-2.0): design critique, audits, and polish. Used for craft, when installed.
+- Neither is bundled in Synthetic Precision. When advice disagrees, the approved brand and Synthetic Precision law win.
 
 ## Contribute
 

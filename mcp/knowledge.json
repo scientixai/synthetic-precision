@@ -77,6 +77,36 @@
       }
     ]
   },
+  "designWorkflow": {
+    "note": "Point an agent at Synthetic Precision and it works as a designer and a brand manager. Three layers, each optional except the last: taste, craft, and brand law. Precedence when they disagree: the person's approved brand and Synthetic Precision law win over any reference or critique.",
+    "layers": [
+      {
+        "layer": "taste",
+        "source": "Refero: Refero Styles (https://styles.refero.design/) DESIGN.md files, and Refero (https://refero.design/) with Refero MCP (https://refero.design/mcp, server https://api.refero.design/mcp, paid plan) when it is connected",
+        "use": "Before designing, study real product styles, screens, and flows for layout rhythm, hierarchy, and component feel. A DESIGN.md the person supplies is a brand intake source: map it with get_brand_intake_guide designMdMapping. A DESIGN.md for another company's product is a reference for taste, not the person's brand, unless the person says to adopt it."
+      },
+      {
+        "layer": "craft",
+        "source": "Impeccable by Paul Bakaus (https://impeccable.style, https://github.com/pbakaus/impeccable, Apache-2.0)",
+        "use": "When Impeccable is installed, use its review and finish commands (critique, audit, typeset, layout, polish) and its slop detector to raise typography, spacing, hierarchy, and motion. Apply its advice only inside the brand's law."
+      },
+      {
+        "layer": "brand law",
+        "source": "Synthetic Precision",
+        "use": "BrandBrief, derive_theme, and build_brand_kit define the brand. validate_composition, check_compliance, and inspect_page check the work, and the per-interface record names the rule behind each choice. The brand manager approves."
+      }
+    ],
+    "sequence": [
+      "1 Brand: if the person supplies a brand source (guidelines, deck, image, website, daisyUI theme, or DESIGN.md), run brand intake and read the theme's design.md. If there is no brand, use default.",
+      "2 Taste: if the person wants a direction or the brief is open, look at reference styles (a supplied DESIGN.md, Refero Styles, or Refero MCP when connected) for layout and rhythm. Take structure and rhythm, never another company's colors, logo, or name.",
+      "3 Plan: choose page structure with list_page_blueprints and get_page_blueprint, get markup with get_component, and submit the plan to validate_composition.",
+      "4 Build: render only a valid plan, with semantic tokens and daisyUI classes, in both modes.",
+      "5 Craft: review hierarchy, type, spacing, and motion, with Impeccable when it is installed. Fix what does not break brand law.",
+      "6 Check: check_compliance on written markup and CSS, then inspect_page on the built HTML, once per mode.",
+      "7 Record and return: write the record, show both modes, and hand the result to the brand manager for approval."
+    ],
+    "attribution": "Refero and Impeccable are independent projects that Synthetic Precision works alongside. Neither is bundled in Synthetic Precision. See THIRD_PARTY_NOTICES.md."
+  },
   "setup": {
     "install": "npx synthetic-precision init, run in the project root. It detects the project's framework and names the daisyUI install guide for it, writes sp/synthetic-precision.css (the SP stylesheet) and sp/AGENTS.md (the agent guide) plus sp/init.json, and registers this MCP server in .mcp.json when the project has none. It installs and fetches nothing, never overwrites a file you changed unless --force is given, and is safe to run twice; --dry-run reports the plan and writes nothing.",
     "themes": {

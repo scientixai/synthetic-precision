@@ -1,0 +1,469 @@
+{
+  "briefVersion": 1,
+  "themeId": "example-biotech",
+  "summary": {
+    "fromBrief": 14,
+    "derived": 36,
+    "adjusted": 0,
+    "gaps": 4
+  },
+  "adjustments": [],
+  "gaps": [
+    {
+      "field": "colors.accent",
+      "note": "No accent color in the source; accent mirrors primary."
+    },
+    {
+      "field": "typography.fontFiles",
+      "note": "No self-hosted .woff2 files for \"IBM Plex Sans\". The engine forbids remote font calls, so the page falls back to the system stack until licensed font files are added."
+    },
+    {
+      "field": "typography.display",
+      "note": "Display face \"Instrument Sans\" is recorded in DESIGN.md and applied by the theme stylesheet, but the theme manifest carries one sans family for every role until per-role font families are supported."
+    },
+    {
+      "field": "spacing",
+      "note": "The source states no basePx, containerPx, containerWidePx, measurePx, gutterPx, sectionPx. The engine's generic layout scale stands in (basePx 4, containerPx 1152, containerWidePx 1280, measurePx 672, gutterPx 16, sectionPx 64); it is not the brand's."
+    }
+  ],
+  "decisions": [
+    {
+      "mode": "light",
+      "ns": "s",
+      "role": "text-primary",
+      "value": "#0b1f3a",
+      "source": "brief",
+      "from": "/colors/text/light",
+      "ratio": 11.49
+    },
+    {
+      "mode": "light",
+      "ns": "d",
+      "role": "base-100",
+      "value": "#f5f3ef",
+      "source": "brief",
+      "from": "/colors/background/light",
+      "ratio": 14.91
+    },
+    {
+      "mode": "light",
+      "ns": "d",
+      "role": "base-200",
+      "value": "#eeece8",
+      "source": "derived",
+      "ratio": 14,
+      "reason": "An elevation step from the page tone."
+    },
+    {
+      "mode": "light",
+      "ns": "d",
+      "role": "base-300",
+      "value": "#e8e6e2",
+      "source": "derived",
+      "ratio": 13.25,
+      "reason": "An elevation step from the page tone."
+    },
+    {
+      "mode": "light",
+      "ns": "s",
+      "role": "text-strong",
+      "value": "#04070f",
+      "source": "derived",
+      "ratio": 18.18,
+      "reason": "Neutral text tone for this mode."
+    },
+    {
+      "mode": "light",
+      "ns": "s",
+      "role": "text-body",
+      "value": "#39404a",
+      "source": "derived",
+      "ratio": 9.45,
+      "reason": "Neutral text tone for this mode."
+    },
+    {
+      "mode": "light",
+      "ns": "s",
+      "role": "text-muted",
+      "value": "#5c646f",
+      "source": "derived",
+      "ratio": 5.4,
+      "reason": "Neutral text tone for this mode."
+    },
+    {
+      "mode": "light",
+      "ns": "d",
+      "role": "primary",
+      "value": "#1e40af",
+      "source": "brief",
+      "from": "/colors/primary/light",
+      "ratio": 7.87
+    },
+    {
+      "mode": "light",
+      "ns": "d",
+      "role": "primary-content",
+      "value": "#ffffff",
+      "source": "derived",
+      "ratio": 8.72,
+      "reason": "Readable content color for this fill."
+    },
+    {
+      "mode": "light",
+      "ns": "d",
+      "role": "secondary",
+      "value": "#b4441c",
+      "source": "brief",
+      "from": "/colors/secondary/light"
+    },
+    {
+      "mode": "light",
+      "ns": "d",
+      "role": "secondary-content",
+      "value": "#ffffff",
+      "source": "derived",
+      "ratio": 5.55,
+      "reason": "Readable content color for this fill."
+    },
+    {
+      "mode": "light",
+      "ns": "d",
+      "role": "accent",
+      "value": "#1e40af",
+      "source": "derived",
+      "reason": "No accent color in the source; accent mirrors primary."
+    },
+    {
+      "mode": "light",
+      "ns": "d",
+      "role": "accent-content",
+      "value": "#ffffff",
+      "source": "derived",
+      "ratio": 8.72,
+      "reason": "Readable content color for this fill."
+    },
+    {
+      "mode": "light",
+      "ns": "d",
+      "role": "neutral",
+      "value": "#0b1f3a",
+      "source": "brief",
+      "from": "/colors/neutral"
+    },
+    {
+      "mode": "light",
+      "ns": "d",
+      "role": "neutral-content",
+      "value": "#ffffff",
+      "source": "derived",
+      "ratio": 16.52,
+      "reason": "Readable content color for this fill."
+    },
+    {
+      "mode": "light",
+      "ns": "d",
+      "role": "info",
+      "value": "#1c7abb",
+      "source": "derived",
+      "reason": "No info color in the source; conventional info hue at this mode's tone."
+    },
+    {
+      "mode": "light",
+      "ns": "d",
+      "role": "info-content",
+      "value": "#ffffff",
+      "source": "derived",
+      "ratio": 4.61,
+      "reason": "Readable content color for this fill."
+    },
+    {
+      "mode": "light",
+      "ns": "d",
+      "role": "success",
+      "value": "#168b49",
+      "source": "derived",
+      "reason": "No success color in the source; conventional success hue at this mode's tone."
+    },
+    {
+      "mode": "light",
+      "ns": "d",
+      "role": "success-content",
+      "value": "#000f03",
+      "source": "derived",
+      "ratio": 4.51,
+      "reason": "Readable content color for this fill."
+    },
+    {
+      "mode": "light",
+      "ns": "d",
+      "role": "warning",
+      "value": "#f2b036",
+      "source": "derived",
+      "reason": "No warning color in the source; conventional warning hue at this mode's tone."
+    },
+    {
+      "mode": "light",
+      "ns": "d",
+      "role": "warning-content",
+      "value": "#201300",
+      "source": "derived",
+      "ratio": 9.56,
+      "reason": "Readable content color for this fill."
+    },
+    {
+      "mode": "light",
+      "ns": "d",
+      "role": "error",
+      "value": "#cc3336",
+      "source": "derived",
+      "reason": "No error color in the source; conventional error hue at this mode's tone."
+    },
+    {
+      "mode": "light",
+      "ns": "d",
+      "role": "error-content",
+      "value": "#ffffff",
+      "source": "derived",
+      "ratio": 5.13,
+      "reason": "Readable content color for this fill."
+    },
+    {
+      "mode": "light",
+      "ns": "s",
+      "role": "text-accent",
+      "value": "#1e40af",
+      "source": "brief",
+      "ratio": 7.87
+    },
+    {
+      "mode": "light",
+      "ns": "s",
+      "role": "text-secondary",
+      "value": "#b4441c",
+      "source": "brief",
+      "ratio": 5.01
+    },
+    {
+      "mode": "dark",
+      "ns": "s",
+      "role": "text-primary",
+      "value": "#f5f3ef",
+      "source": "brief",
+      "from": "/colors/text/dark",
+      "ratio": 9.82
+    },
+    {
+      "mode": "dark",
+      "ns": "d",
+      "role": "base-100",
+      "value": "#0b1f3a",
+      "source": "brief",
+      "from": "/colors/background/dark",
+      "ratio": 14.91
+    },
+    {
+      "mode": "dark",
+      "ns": "d",
+      "role": "base-200",
+      "value": "#102440",
+      "source": "derived",
+      "ratio": 14.05,
+      "reason": "An elevation step from the page tone."
+    },
+    {
+      "mode": "dark",
+      "ns": "d",
+      "role": "base-300",
+      "value": "#152945",
+      "source": "derived",
+      "ratio": 13.21,
+      "reason": "An elevation step from the page tone."
+    },
+    {
+      "mode": "dark",
+      "ns": "s",
+      "role": "text-strong",
+      "value": "#fafcff",
+      "source": "derived",
+      "ratio": 16.07,
+      "reason": "Neutral text tone for this mode."
+    },
+    {
+      "mode": "dark",
+      "ns": "s",
+      "role": "text-body",
+      "value": "#bfc8d5",
+      "source": "derived",
+      "ratio": 8.67,
+      "reason": "Neutral text tone for this mode."
+    },
+    {
+      "mode": "dark",
+      "ns": "s",
+      "role": "text-muted",
+      "value": "#979fab",
+      "source": "derived",
+      "ratio": 6.19,
+      "reason": "Neutral text tone for this mode."
+    },
+    {
+      "mode": "dark",
+      "ns": "d",
+      "role": "primary",
+      "value": "#7da2ff",
+      "source": "brief",
+      "from": "/colors/primary/dark",
+      "ratio": 6.67
+    },
+    {
+      "mode": "dark",
+      "ns": "d",
+      "role": "primary-content",
+      "value": "#091431",
+      "source": "derived",
+      "ratio": 7.34,
+      "reason": "Readable content color for this fill."
+    },
+    {
+      "mode": "dark",
+      "ns": "d",
+      "role": "secondary",
+      "value": "#f59e6b",
+      "source": "brief",
+      "from": "/colors/secondary/dark"
+    },
+    {
+      "mode": "dark",
+      "ns": "d",
+      "role": "secondary-content",
+      "value": "#280d00",
+      "source": "derived",
+      "ratio": 8.7,
+      "reason": "Readable content color for this fill."
+    },
+    {
+      "mode": "dark",
+      "ns": "d",
+      "role": "accent",
+      "value": "#7da2ff",
+      "source": "derived",
+      "reason": "No accent color in the source; accent mirrors primary."
+    },
+    {
+      "mode": "dark",
+      "ns": "d",
+      "role": "accent-content",
+      "value": "#091431",
+      "source": "derived",
+      "ratio": 7.34,
+      "reason": "Readable content color for this fill."
+    },
+    {
+      "mode": "dark",
+      "ns": "d",
+      "role": "neutral",
+      "value": "#0b1f3a",
+      "source": "brief",
+      "from": "/colors/neutral"
+    },
+    {
+      "mode": "dark",
+      "ns": "d",
+      "role": "neutral-content",
+      "value": "#ffffff",
+      "source": "derived",
+      "ratio": 16.52,
+      "reason": "Readable content color for this fill."
+    },
+    {
+      "mode": "dark",
+      "ns": "d",
+      "role": "info",
+      "value": "#71bfff",
+      "source": "derived",
+      "reason": "No info color in the source; conventional info hue at this mode's tone."
+    },
+    {
+      "mode": "dark",
+      "ns": "d",
+      "role": "info-content",
+      "value": "#00182b",
+      "source": "derived",
+      "ratio": 9.09,
+      "reason": "Readable content color for this fill."
+    },
+    {
+      "mode": "dark",
+      "ns": "d",
+      "role": "success",
+      "value": "#6ad18a",
+      "source": "derived",
+      "reason": "No success color in the source; conventional success hue at this mode's tone."
+    },
+    {
+      "mode": "dark",
+      "ns": "d",
+      "role": "success-content",
+      "value": "#001d09",
+      "source": "derived",
+      "ratio": 9.41,
+      "reason": "Readable content color for this fill."
+    },
+    {
+      "mode": "dark",
+      "ns": "d",
+      "role": "warning",
+      "value": "#ffbd4a",
+      "source": "derived",
+      "reason": "No warning color in the source; conventional warning hue at this mode's tone."
+    },
+    {
+      "mode": "dark",
+      "ns": "d",
+      "role": "warning-content",
+      "value": "#201300",
+      "source": "derived",
+      "ratio": 10.94,
+      "reason": "Readable content color for this fill."
+    },
+    {
+      "mode": "dark",
+      "ns": "d",
+      "role": "error",
+      "value": "#ff958d",
+      "source": "derived",
+      "reason": "No error color in the source; conventional error hue at this mode's tone."
+    },
+    {
+      "mode": "dark",
+      "ns": "d",
+      "role": "error-content",
+      "value": "#2c0807",
+      "source": "derived",
+      "ratio": 8.68,
+      "reason": "Readable content color for this fill."
+    },
+    {
+      "mode": "dark",
+      "ns": "s",
+      "role": "text-accent",
+      "value": "#7da2ff",
+      "source": "brief",
+      "ratio": 6.67
+    },
+    {
+      "mode": "dark",
+      "ns": "s",
+      "role": "text-secondary",
+      "value": "#f59e6b",
+      "source": "brief",
+      "ratio": 7.85
+    }
+  ],
+  "humanReview": [
+    "colors.accent: No accent color in the source; accent mirrors primary.",
+    "typography.fontFiles: No self-hosted .woff2 files for \"IBM Plex Sans\". The engine forbids remote font calls, so the page falls back to the system stack until licensed font files are added.",
+    "typography.display: Display face \"Instrument Sans\" is recorded in DESIGN.md and applied by the theme stylesheet, but the theme manifest carries one sans family for every role until per-role font families are supported.",
+    "spacing: The source states no basePx, containerPx, containerWidePx, measurePx, gutterPx, sectionPx. The engine's generic layout scale stands in (basePx 4, containerPx 1152, containerWidePx 1280, measurePx 672, gutterPx 16, sectionPx 64); it is not the brand's."
+  ]
+}

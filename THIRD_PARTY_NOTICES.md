@@ -488,6 +488,27 @@ The MCP server and the command line have no runtime dependencies.
 
 `scripts/fixtures/css-signals/tailwind4.css` and `daisyui5.css` are CSS built in this repository with Tailwind CSS and daisyUI, and carry the Tailwind CSS license banner. The other files in that folder are invented for the tests and copy no third-party CSS.
 
+## External companions and references
+
+These are independent projects that Synthetic Precision works alongside and documents as companions. No code, content, style, or asset from them is included in this repository or in the npm package. They are listed here for credit only, and each remains under its own terms.
+
+### Refero and Refero Styles
+
+- Refero Styles: https://styles.refero.design/
+- Refero: https://refero.design/
+- Refero MCP: https://refero.design/mcp
+
+Refero Styles publishes AI-readable DESIGN.md files for real product website styles. Synthetic Precision accepts a DESIGN.md, including one from Refero Styles, as a user-supplied brand intake source (see `skills/brand-intake/SKILL.md`). Synthetic Precision ships no Refero Styles content and mirrors no part of its catalog. Refero is a name of its owner and is used here only to credit and identify it.
+
+### Impeccable
+
+- Author: Paul Bakaus
+- Source: https://github.com/pbakaus/impeccable
+- Site: https://impeccable.style
+- License: Apache License 2.0
+
+Impeccable is a design skill for coding agents, with review commands such as critique, audit, and polish, and a detector for common AI design tells. Synthetic Precision names it as an optional craft companion in its agent workflow. No Impeccable code or text is included in this repository.
+
 ## Trademarks
 
 daisyUI and Tailwind CSS are names of their respective owners. They are used here only to describe what Synthetic Precision is built on. See `TRADEMARKS.md` for the Synthetic Precision names and marks.

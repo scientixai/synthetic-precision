@@ -1,0 +1,952 @@
+{
+  "$schema": "./templates.schema.json",
+  "catalogVersion": 1,
+  "description": "Print and merch template catalog for the merch-print skill. Factual dimensions, file rules, and guide values only. No vendor template, mockup, or image file is bundled.",
+  "sources": [
+    {
+      "vendor": "amazon-merch",
+      "title": "Amazon Merch on Demand: download product templates",
+      "url": "https://merch.amazon.com/resource/Y28FFE5NLRYJG4V",
+      "retrievedAt": "2026-12-21",
+      "method": "Read the public template page and inspected the linked template files for dimensions, resolution tags, color profile, and labeled guide layers. Nothing from those files is redistributed.",
+      "templateGroups": 19
+    }
+  ],
+  "spDefaults": {
+    "substrateContrastMin": 3,
+    "safeInsetRatio": 0.05,
+    "minLogoWidthIn": 1,
+    "minTextHeightIn": 0.25,
+    "recommendedDpi": 300,
+    "note": "Synthetic Precision defaults, not vendor requirements. A brand print profile may tighten them."
+  },
+  "substrateReference": {
+    "light": "#ffffff",
+    "dark": "#000000",
+    "heather": "#9e9e9e",
+    "note": "Reference colors for a substrate class when no exact colorway hex is given. A colored substrate needs an exact hex."
+  },
+  "templates": [
+    {
+      "id": "amazon-merch-4500x5400",
+      "vendor": "amazon-merch",
+      "title": "Standard apparel and hoodie back",
+      "section": "https://merch.amazon.com/resource/Y28FFE5NLRYJG4V#4500x5400-section",
+      "widthPx": 4500,
+      "heightPx": 5400,
+      "templateFileDpi": 300,
+      "printSizeIn": {
+        "width": 15,
+        "height": 18
+      },
+      "products": [
+        {
+          "id": "classic-t-shirt",
+          "title": "T-shirts",
+          "sides": {
+            "front": {
+              "collarGapIn": 1.5
+            },
+            "back": {
+              "collarGapIn": 3
+            }
+          }
+        },
+        {
+          "id": "womens-classic-t-shirt",
+          "title": "Women's t-shirts",
+          "sides": {
+            "front": {
+              "collarGapIn": 1.5
+            },
+            "back": {
+              "collarGapIn": 3
+            }
+          }
+        },
+        {
+          "id": "womens-v-neck",
+          "title": "Women's v-neck t-shirts",
+          "sides": {
+            "front": {
+              "collarGapIn": 1.5
+            },
+            "back": {
+              "collarGapIn": 3
+            }
+          }
+        },
+        {
+          "id": "mens-raglan",
+          "title": "Raglans, men's",
+          "sides": {
+            "front": {
+              "collarGapIn": 1.5
+            },
+            "back": {
+              "collarGapIn": 5
+            }
+          }
+        },
+        {
+          "id": "womens-raglan",
+          "title": "Raglans, women's",
+          "sides": {
+            "front": {
+              "collarGapIn": 1.5
+            },
+            "back": {
+              "collarGapIn": 5
+            }
+          }
+        },
+        {
+          "id": "mens-tank",
+          "title": "Tank tops, men's",
+          "sides": {
+            "front": {
+              "collarGapIn": 1.5
+            },
+            "back": {
+              "collarGapIn": 3
+            }
+          }
+        },
+        {
+          "id": "womens-tank",
+          "title": "Tank tops, women's",
+          "sides": {
+            "front": {
+              "collarGapIn": 1.5
+            },
+            "back": {
+              "collarGapIn": 3
+            }
+          }
+        },
+        {
+          "id": "long-sleeve-t-shirt",
+          "title": "Long sleeve t-shirts",
+          "sides": {
+            "front": {
+              "collarGapIn": 1.5
+            },
+            "back": {
+              "collarGapIn": 3
+            }
+          }
+        },
+        {
+          "id": "boxy-tee",
+          "title": "Boxy tees",
+          "sides": {
+            "front": {
+              "collarGapIn": 1.5
+            },
+            "back": {
+              "collarGapIn": 1.5
+            }
+          }
+        },
+        {
+          "id": "value-t-shirt",
+          "title": "Value t-shirts",
+          "sides": {
+            "front": {
+              "collarGapIn": null
+            },
+            "back": {
+              "collarGapIn": null
+            }
+          }
+        },
+        {
+          "id": "crewneck-sweatshirt",
+          "title": "Crewneck sweatshirts",
+          "sides": {
+            "front": {
+              "collarGapIn": 1
+            },
+            "back": {
+              "collarGapIn": 3
+            }
+          }
+        },
+        {
+          "id": "hoodie-back",
+          "title": "Pullover and zip hoodies, back only",
+          "sides": {
+            "back": {
+              "collarGapIn": null
+            }
+          }
+        }
+      ],
+      "substrateClasses": [
+        "light",
+        "dark",
+        "heather",
+        "colored"
+      ],
+      "colorwaysObserved": [
+        "black",
+        "navy",
+        "royal blue",
+        "heather grey",
+        "dark heather grey",
+        "red",
+        "pink",
+        "white"
+      ],
+      "fileRules": {
+        "format": "png",
+        "transparency": "required",
+        "colorSpace": "sRGB",
+        "embedColorProfile": true,
+        "maxBytes": 26214400
+      },
+      "keepOuts": []
+    },
+    {
+      "id": "amazon-merch-4500x4050",
+      "vendor": "amazon-merch",
+      "title": "Crop tops and hoodie fronts",
+      "section": "https://merch.amazon.com/resource/Y28FFE5NLRYJG4V#4500x4050-section",
+      "widthPx": 4500,
+      "heightPx": 4050,
+      "templateFileDpi": 300,
+      "printSizeIn": {
+        "width": 15,
+        "height": 13.5
+      },
+      "products": [
+        {
+          "id": "crop-top",
+          "title": "Crop tops",
+          "sides": {
+            "front": {
+              "collarGapIn": null
+            },
+            "back": {
+              "collarGapIn": null
+            }
+          }
+        },
+        {
+          "id": "crop-sweatshirt",
+          "title": "Crop sweatshirts",
+          "sides": {
+            "front": {
+              "collarGapIn": null
+            },
+            "back": {
+              "collarGapIn": null
+            }
+          }
+        },
+        {
+          "id": "pullover-hoodie-front",
+          "title": "Pullover hoodies, front only",
+          "sides": {
+            "front": {
+              "collarGapIn": null
+            }
+          }
+        },
+        {
+          "id": "zip-hoodie-front",
+          "title": "Zip hoodies, front only",
+          "sides": {
+            "front": {
+              "collarGapIn": null
+            }
+          }
+        }
+      ],
+      "substrateClasses": [
+        "light",
+        "dark",
+        "heather",
+        "colored"
+      ],
+      "fileRules": {
+        "format": "png",
+        "transparency": "required",
+        "colorSpace": "sRGB",
+        "embedColorProfile": true,
+        "maxBytes": 26214400
+      },
+      "keepOuts": []
+    },
+    {
+      "id": "amazon-merch-3330x2997",
+      "vendor": "amazon-merch",
+      "title": "Youth hoodie front",
+      "section": "https://merch.amazon.com/resource/Y28FFE5NLRYJG4V#3330x2997-3450x4140-section",
+      "widthPx": 3330,
+      "heightPx": 2997,
+      "templateFileDpi": 300,
+      "printSizeIn": {
+        "width": 11.1,
+        "height": 9.99
+      },
+      "products": [
+        {
+          "id": "youth-hoodie-front",
+          "title": "Youth hoodies, front",
+          "sides": {
+            "front": {
+              "collarGapIn": 1.5
+            }
+          }
+        }
+      ],
+      "substrateClasses": [
+        "light",
+        "dark",
+        "heather",
+        "colored"
+      ],
+      "colorwaysObserved": [
+        "black",
+        "dark heather grey",
+        "heather grey",
+        "light blue",
+        "navy blue",
+        "pink",
+        "red",
+        "royal blue",
+        "white"
+      ],
+      "fileRules": {
+        "format": "png",
+        "transparency": "required",
+        "colorSpace": "sRGB",
+        "embedColorProfile": true,
+        "maxBytes": 26214400
+      },
+      "keepOuts": []
+    },
+    {
+      "id": "amazon-merch-3450x4140",
+      "vendor": "amazon-merch",
+      "title": "Youth hoodie back",
+      "section": "https://merch.amazon.com/resource/Y28FFE5NLRYJG4V#3330x2997-3450x4140-section",
+      "widthPx": 3450,
+      "heightPx": 4140,
+      "templateFileDpi": 300,
+      "printSizeIn": {
+        "width": 11.5,
+        "height": 13.8
+      },
+      "products": [
+        {
+          "id": "youth-hoodie-back",
+          "title": "Youth hoodies, back",
+          "sides": {
+            "back": {
+              "collarGapIn": 1.5
+            }
+          }
+        }
+      ],
+      "substrateClasses": [
+        "light",
+        "dark",
+        "heather",
+        "colored"
+      ],
+      "colorwaysObserved": [
+        "black",
+        "dark heather grey",
+        "heather grey",
+        "light blue",
+        "navy blue",
+        "pink",
+        "red",
+        "royal blue",
+        "white"
+      ],
+      "fileRules": {
+        "format": "png",
+        "transparency": "required",
+        "colorSpace": "sRGB",
+        "embedColorProfile": true,
+        "maxBytes": 26214400
+      },
+      "keepOuts": []
+    },
+    {
+      "id": "amazon-merch-1200x1200",
+      "vendor": "amazon-merch",
+      "title": "Performance apparel and sport backpacks",
+      "section": "https://merch.amazon.com/resource/Y28FFE5NLRYJG4V#1200x1200-section",
+      "widthPx": 1200,
+      "heightPx": 1200,
+      "templateFileDpi": 300,
+      "printSizeIn": {
+        "width": 4,
+        "height": 4
+      },
+      "products": [
+        {
+          "id": "performance-polo",
+          "title": "Performance polos"
+        },
+        {
+          "id": "performance-quarter-zip",
+          "title": "Performance quarter-zips"
+        },
+        {
+          "id": "soft-shell-jacket",
+          "title": "Soft shell jackets"
+        },
+        {
+          "id": "sport-backpack",
+          "title": "Sport backpacks",
+          "sides": {
+            "front-panel": {},
+            "front-pocket": {}
+          }
+        }
+      ],
+      "substrateClasses": [
+        "dark",
+        "colored"
+      ],
+      "colorwaysObserved": [
+        "black",
+        "navy",
+        "asphalt"
+      ],
+      "fileRules": {
+        "format": "png",
+        "transparency": "required",
+        "colorSpace": "sRGB",
+        "embedColorProfile": true,
+        "maxBytes": 26214400
+      },
+      "keepOuts": []
+    },
+    {
+      "id": "amazon-merch-1200x750",
+      "vendor": "amazon-merch",
+      "title": "Crossbody bags",
+      "section": "https://merch.amazon.com/resource/Y28FFE5NLRYJG4V#1200x750-section",
+      "widthPx": 1200,
+      "heightPx": 750,
+      "templateFileDpi": 300,
+      "printSizeIn": {
+        "width": 4,
+        "height": 2.5
+      },
+      "products": [
+        {
+          "id": "crossbody-bag",
+          "title": "Crossbody bags"
+        }
+      ],
+      "substrateClasses": [
+        "light",
+        "dark"
+      ],
+      "colorwaysObserved": [
+        "black",
+        "stone"
+      ],
+      "templateNotes": [
+        "The art-size template carries a layer named Safety Area that extends past the canvas edge on every side."
+      ],
+      "fileRules": {
+        "format": "png",
+        "transparency": "required",
+        "colorSpace": "sRGB",
+        "embedColorProfile": true,
+        "maxBytes": 26214400
+      },
+      "keepOuts": []
+    },
+    {
+      "id": "amazon-merch-1500x675",
+      "vendor": "amazon-merch",
+      "title": "Printed hats and visors",
+      "section": "https://merch.amazon.com/resource/Y28FFE5NLRYJG4V#1500x675-section",
+      "widthPx": 1500,
+      "heightPx": 675,
+      "templateFileDpi": 300,
+      "printSizeIn": {
+        "width": 5,
+        "height": 2.25
+      },
+      "products": [
+        {
+          "id": "baseball-hat",
+          "title": "Printed baseball hats"
+        },
+        {
+          "id": "trucker-hat",
+          "title": "Printed trucker hats"
+        },
+        {
+          "id": "sport-sun-visor",
+          "title": "Sport sun visors"
+        }
+      ],
+      "fileRules": {
+        "format": "png",
+        "transparency": "required",
+        "colorSpace": "sRGB",
+        "embedColorProfile": true,
+        "maxBytes": 26214400
+      },
+      "substrateClasses": [
+        "light",
+        "dark",
+        "colored"
+      ],
+      "keepOuts": []
+    },
+    {
+      "id": "amazon-merch-485x485",
+      "vendor": "amazon-merch",
+      "title": "PopSockets grips",
+      "section": "https://merch.amazon.com/resource/Y28FFE5NLRYJG4V#485x485-section",
+      "widthPx": 485,
+      "heightPx": 485,
+      "templateFileDpi": 300,
+      "printSizeIn": {
+        "width": 1.62,
+        "height": 1.62
+      },
+      "products": [
+        {
+          "id": "popsockets-grip",
+          "title": "PopSockets grips"
+        }
+      ],
+      "fileRules": {
+        "format": "png",
+        "transparency": "required",
+        "colorSpace": "sRGB",
+        "embedColorProfile": true,
+        "maxBytes": 26214400
+      },
+      "substrateClasses": [
+        "light",
+        "dark",
+        "colored"
+      ],
+      "keepOuts": []
+    },
+    {
+      "id": "amazon-merch-1800x3200",
+      "vendor": "amazon-merch",
+      "title": "iPhone cases",
+      "section": "https://merch.amazon.com/resource/Y28FFE5NLRYJG4V#1800x3200-section",
+      "widthPx": 1800,
+      "heightPx": 3200,
+      "templateFileDpi": 72,
+      "printSizeIn": {
+        "width": 25,
+        "height": 44.44
+      },
+      "products": [
+        {
+          "id": "iphone-case",
+          "title": "iPhone cases"
+        }
+      ],
+      "keepOuts": [
+        {
+          "id": "camera-opening",
+          "description": "Case camera opening shown in the template preview.",
+          "region": null,
+          "status": "not-published-numerically"
+        }
+      ],
+      "fileRules": {
+        "format": "png",
+        "transparency": "required",
+        "colorSpace": "sRGB",
+        "embedColorProfile": true,
+        "maxBytes": 26214400
+      },
+      "substrateClasses": [
+        "light",
+        "dark",
+        "colored"
+      ]
+    },
+    {
+      "id": "amazon-merch-2925x2925",
+      "vendor": "amazon-merch",
+      "title": "Tote bags and throw pillows",
+      "section": "https://merch.amazon.com/resource/Y28FFE5NLRYJG4V#2925x2925-section",
+      "widthPx": 2925,
+      "heightPx": 2925,
+      "templateFileDpi": 72,
+      "printSizeIn": {
+        "width": 40.63,
+        "height": 40.63
+      },
+      "products": [
+        {
+          "id": "tote-bag",
+          "title": "Tote bags"
+        },
+        {
+          "id": "throw-pillow",
+          "title": "Throw pillows, 16 in and 18 in"
+        }
+      ],
+      "fileRules": {
+        "format": "png",
+        "transparency": "required",
+        "colorSpace": "sRGB",
+        "embedColorProfile": true,
+        "maxBytes": 26214400
+      },
+      "substrateClasses": [
+        "light",
+        "dark",
+        "colored"
+      ],
+      "keepOuts": []
+    },
+    {
+      "id": "amazon-merch-7950x9450-throw",
+      "vendor": "amazon-merch",
+      "title": "Throw blankets",
+      "section": "https://merch.amazon.com/resource/Y28FFE5NLRYJG4V#7950x9450-1-section",
+      "widthPx": 7950,
+      "heightPx": 9450,
+      "templateFileDpi": 300,
+      "printSizeIn": {
+        "width": 26.5,
+        "height": 31.5
+      },
+      "products": [
+        {
+          "id": "throw-blanket",
+          "title": "Throw blankets, 45 in by 55 in and 55 in by 45 in"
+        }
+      ],
+      "fileRules": {
+        "format": "png",
+        "transparency": "required",
+        "colorSpace": "sRGB",
+        "embedColorProfile": true,
+        "maxBytes": 26214400
+      },
+      "substrateClasses": [
+        "light",
+        "dark",
+        "colored"
+      ],
+      "keepOuts": []
+    },
+    {
+      "id": "amazon-merch-7950x9450-sherpa",
+      "vendor": "amazon-merch",
+      "title": "Sherpa blankets",
+      "section": "https://merch.amazon.com/resource/Y28FFE5NLRYJG4V#7950x9450-2-section",
+      "widthPx": 7950,
+      "heightPx": 9450,
+      "templateFileDpi": 300,
+      "printSizeIn": {
+        "width": 26.5,
+        "height": 31.5
+      },
+      "products": [
+        {
+          "id": "sherpa-blanket",
+          "title": "Sherpa blankets, 45 in by 55 in and 55 in by 45 in"
+        }
+      ],
+      "fileRules": {
+        "format": "png",
+        "transparency": "required",
+        "colorSpace": "sRGB",
+        "embedColorProfile": true,
+        "maxBytes": 26214400
+      },
+      "substrateClasses": [
+        "light",
+        "dark",
+        "colored"
+      ],
+      "keepOuts": []
+    },
+    {
+      "id": "amazon-merch-3000x1400",
+      "vendor": "amazon-merch",
+      "title": "Tumblers and water bottles",
+      "section": "https://merch.amazon.com/resource/Y28FFE5NLRYJG4V#3000x1400-section",
+      "widthPx": 3000,
+      "heightPx": 1400,
+      "templateFileDpi": 300,
+      "printSizeIn": {
+        "width": 10,
+        "height": 4.67
+      },
+      "products": [
+        {
+          "id": "tumbler",
+          "title": "Tumblers"
+        },
+        {
+          "id": "water-bottle",
+          "title": "Water bottles"
+        }
+      ],
+      "fileRules": {
+        "format": "png",
+        "transparency": "required",
+        "colorSpace": "sRGB",
+        "embedColorProfile": true,
+        "maxBytes": 26214400
+      },
+      "substrateClasses": [
+        "light",
+        "dark",
+        "colored"
+      ],
+      "keepOuts": []
+    },
+    {
+      "id": "amazon-merch-3213x1571",
+      "vendor": "amazon-merch",
+      "title": "Travel tumblers, 40 oz",
+      "section": "https://merch.amazon.com/resource/Y28FFE5NLRYJG4V#3213x1571-section",
+      "widthPx": 3213,
+      "heightPx": 1571,
+      "templateFileDpi": 300,
+      "printSizeIn": {
+        "width": 10.71,
+        "height": 5.24
+      },
+      "products": [
+        {
+          "id": "travel-tumbler-40oz",
+          "title": "Travel tumblers, 40 oz"
+        }
+      ],
+      "fileRules": {
+        "format": "png",
+        "transparency": "required",
+        "colorSpace": "sRGB",
+        "embedColorProfile": true,
+        "maxBytes": 26214400
+      },
+      "substrateClasses": [
+        "light",
+        "dark",
+        "colored"
+      ],
+      "keepOuts": []
+    },
+    {
+      "id": "amazon-merch-2700x1050",
+      "vendor": "amazon-merch",
+      "title": "Mugs",
+      "section": "https://merch.amazon.com/resource/Y28FFE5NLRYJG4V#2700x1050-section",
+      "widthPx": 2700,
+      "heightPx": 1050,
+      "templateFileDpi": 300,
+      "printSizeIn": {
+        "width": 9,
+        "height": 3.5
+      },
+      "products": [
+        {
+          "id": "mug",
+          "title": "Mugs",
+          "sides": {
+            "front": {},
+            "back": {}
+          }
+        }
+      ],
+      "keepOuts": [
+        {
+          "id": "handle",
+          "description": "Front and back art share one 2700 by 1050 wrap file that meets the mug handle.",
+          "region": null,
+          "status": "not-published-numerically"
+        }
+      ],
+      "fileRules": {
+        "format": "png",
+        "transparency": "required",
+        "colorSpace": "sRGB",
+        "embedColorProfile": true,
+        "maxBytes": 26214400
+      },
+      "substrateClasses": [
+        "light",
+        "dark",
+        "colored"
+      ]
+    },
+    {
+      "id": "amazon-merch-1050x1950",
+      "vendor": "amazon-merch",
+      "title": "Hardcover journals",
+      "section": "https://merch.amazon.com/resource/Y28FFE5NLRYJG4V#1050x1950-section",
+      "widthPx": 1050,
+      "heightPx": 1950,
+      "templateFileDpi": 300,
+      "printSizeIn": {
+        "width": 3.5,
+        "height": 6.5
+      },
+      "products": [
+        {
+          "id": "hardcover-journal",
+          "title": "Hardcover journals"
+        }
+      ],
+      "fileRules": {
+        "format": "png",
+        "transparency": "required",
+        "colorSpace": "sRGB",
+        "embedColorProfile": true,
+        "maxBytes": 26214400
+      },
+      "substrateClasses": [
+        "light",
+        "dark",
+        "colored"
+      ],
+      "keepOuts": []
+    },
+    {
+      "id": "amazon-merch-850x75",
+      "vendor": "amazon-merch",
+      "title": "Retractable pens, 12 pack",
+      "section": "https://merch.amazon.com/resource/Y28FFE5NLRYJG4V#850x75-section",
+      "widthPx": 850,
+      "heightPx": 75,
+      "templateFileDpi": 300,
+      "printSizeIn": {
+        "width": 2.83,
+        "height": 0.25
+      },
+      "products": [
+        {
+          "id": "retractable-pen",
+          "title": "12-pack retractable pens"
+        }
+      ],
+      "fileRules": {
+        "format": "png",
+        "transparency": "required",
+        "colorSpace": "sRGB",
+        "embedColorProfile": true,
+        "maxBytes": 26214400
+      },
+      "substrateClasses": [
+        "light",
+        "dark",
+        "colored"
+      ],
+      "keepOuts": []
+    },
+    {
+      "id": "amazon-merch-2700x2250",
+      "vendor": "amazon-merch",
+      "title": "Mousepads",
+      "section": "https://merch.amazon.com/resource/Y28FFE5NLRYJG4V#2700x2250-section",
+      "widthPx": 2700,
+      "heightPx": 2250,
+      "templateFileDpi": 300,
+      "printSizeIn": {
+        "width": 9,
+        "height": 7.5
+      },
+      "products": [
+        {
+          "id": "mousepad",
+          "title": "Mousepads"
+        }
+      ],
+      "fileRules": {
+        "format": "png",
+        "transparency": "required",
+        "colorSpace": "sRGB",
+        "embedColorProfile": true,
+        "maxBytes": 26214400
+      },
+      "substrateClasses": [
+        "light",
+        "dark",
+        "colored"
+      ],
+      "keepOuts": []
+    },
+    {
+      "id": "amazon-merch-2325x1800",
+      "vendor": "amazon-merch",
+      "title": "Laptop sleeves",
+      "section": "https://merch.amazon.com/resource/Y28FFE5NLRYJG4V#2325x1800-section",
+      "widthPx": 2325,
+      "heightPx": 1800,
+      "templateFileDpi": 300,
+      "printSizeIn": {
+        "width": 7.75,
+        "height": 6
+      },
+      "products": [
+        {
+          "id": "laptop-sleeve",
+          "title": "Laptop sleeves, 13 in and 15 in"
+        }
+      ],
+      "fileRules": {
+        "format": "png",
+        "transparency": "required",
+        "colorSpace": "sRGB",
+        "embedColorProfile": true,
+        "maxBytes": 26214400
+      },
+      "substrateClasses": [
+        "light",
+        "dark",
+        "colored"
+      ],
+      "keepOuts": []
+    },
+    {
+      "id": "amazon-merch-4800x6000",
+      "vendor": "amazon-merch",
+      "title": "Posters",
+      "section": "https://merch.amazon.com/resource/Y28FFE5NLRYJG4V#4800x6000-section",
+      "widthPx": 4800,
+      "heightPx": 6000,
+      "templateFileDpi": 300,
+      "printSizeIn": {
+        "width": 16,
+        "height": 20
+      },
+      "products": [
+        {
+          "id": "poster",
+          "title": "Posters"
+        }
+      ],
+      "fileRules": {
+        "format": "png",
+        "transparency": "required",
+        "colorSpace": "sRGB",
+        "embedColorProfile": true,
+        "maxBytes": 26214400
+      },
+      "substrateClasses": [
+        "light",
+        "dark",
+        "colored"
+      ],
+      "keepOuts": []
+    }
+  ]
+}

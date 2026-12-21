@@ -55,6 +55,16 @@
         "$ref": "#/$defs/notChecked"
       },
       "description": "What was not checked for this interface and why. Carried over from the check responses, so nothing reads as a silent pass."
+    },
+    "lineage": {
+      "$ref": "#/$defs/lineage"
+    },
+    "humanReviewChecklist": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/humanReviewItem"
+      },
+      "description": "The five-point human review. Results start pending; only a human sets pass or fail."
     }
   },
   "$defs": {
@@ -414,6 +424,80 @@
         "why": {
           "type": "string",
           "minLength": 1
+        }
+      }
+    },
+    "lineage": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Optional lineage for audit and recall: which brand version, token set, and skill produced the interface, and for which locale, lifecycle mode, audience, and claims.",
+      "properties": {
+        "brandVersion": {
+          "type": "string"
+        },
+        "tokenHash": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "themeId": {
+          "type": "string"
+        },
+        "skillId": {
+          "type": "string"
+        },
+        "skillVersion": {
+          "type": "string"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "lifecycleMode": {
+          "type": "string"
+        },
+        "audience": {
+          "type": "string"
+        },
+        "claimIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "disclaimer": {
+          "type": "string"
+        }
+      }
+    },
+    "humanReviewItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "result"
+      ],
+      "properties": {
+        "id": {
+          "enum": [
+            "stylistic-integrity",
+            "compositional-balance",
+            "legal-claim-attribution",
+            "brand-alignment",
+            "design-system-drift"
+          ]
+        },
+        "result": {
+          "enum": [
+            "pending",
+            "pass",
+            "fail",
+            "not-applicable"
+          ]
+        },
+        "note": {
+          "type": "string"
+        },
+        "reviewer": {
+          "type": "string"
         }
       }
     }

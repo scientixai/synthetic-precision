@@ -81,6 +81,26 @@
 }
 
 /* ============================================================
+   Engine law: alert text is always readable. daisyUI's soft,
+   outline, and dash alerts paint their text in the status fill
+   itself (color: var(--alert-color)). A status fill is tuned as a
+   fill: dark content sits on it at 4.5:1, and in light mode the
+   warning fill is a bright amber, so as text on the page tone it
+   can measure under 2:1. These variants keep the status color on
+   the border and the tint, and take the page's own text color,
+   --color-base-content, which the contrast matrix holds at 4.5:1
+   on base-100 in both modes. Solid alerts keep daisyUI's
+   <status>-content on the fill, which the matrix also checks.
+   Unlayered, like the control height law, so it wins over the
+   daisyUI layers whatever the load order.
+   ============================================================ */
+.alert.alert-soft,
+.alert.alert-outline,
+.alert.alert-dash {
+  color: var(--color-base-content);
+}
+
+/* ============================================================
    Reduced motion (engine law): prefers-reduced-motion is always
    honored, whatever the theme's motion profile. Every motion
    duration and delay token drops to 0ms, and every transition and

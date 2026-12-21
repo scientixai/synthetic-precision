@@ -24,7 +24,7 @@
         "properties": {
           "id": { "type": "string", "pattern": "^S[0-9]+$" },
           "title": { "type": "string" },
-          "kind": { "enum": ["brand-guidelines-pdf", "website", "image", "daisyui-theme", "design-file", "other"] },
+          "kind": { "enum": ["brand-guidelines-pdf", "website", "image", "daisyui-theme", "design-md", "design-file", "other"], "description": "design-md is a DESIGN.md style reference, including one exported from Refero Styles or written by a person or an agent." },
           "uri": { "type": "string" },
           "path": { "type": "string", "description": "Local path, used only to record the file's sha256. The file is never copied." },
           "sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
@@ -139,7 +139,8 @@
             ]
           }
         },
-        "favicon": { "type": "string" }
+        "favicon": { "type": "string" },
+        "print": { "type": "object", "additionalProperties": false, "description": "Print lockups for merch and paper.", "properties": {"oneColorDark": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "description": "Single ink for light grounds."}, "oneColorReversed": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "description": "Single ink for dark grounds."}, "fullColor": {"type": "object", "additionalProperties": false, "properties": {"light": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"}, "dark": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"}}}, "clearSpace": {"type": "object", "additionalProperties": false, "required": ["value", "unit"], "properties": {"value": {"type": "number", "exclusiveMinimum": 0}, "unit": {"enum": ["mark-height", "px", "in", "mm"]}}}, "minSize": {"type": "object", "additionalProperties": false, "properties": {"widthIn": {"type": "number", "exclusiveMinimum": 0}, "widthPx": {"type": "integer", "minimum": 1}}}, "files": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["path", "variant"], "properties": {"path": {"type": "string"}, "variant": {"enum": ["full-color", "one-color-dark", "one-color-reversed", "mark", "app-icon", "favicon"]}}}}} }
       }
     },
     "voice": {
@@ -150,14 +151,23 @@
         "bannedWords": { "type": "array", "items": { "type": "string" } },
         "bannedCharacters": { "type": "array", "items": { "type": "string" } },
         "emoji": { "enum": ["forbidden", "allowed"] },
-        "notes": { "type": "string" }
+        "notes": { "type": "string" },
+        "registers": { "type": "object", "description": "Voice registers by context or audience, for example product, editorial, hcp, patient.", "additionalProperties": {"type": "object", "additionalProperties": false, "properties": {"description": {"type": "string"}, "tone": {"type": "array", "items": {"type": "string"}}, "bannedWords": {"type": "array", "items": {"type": "string"}}, "readingLevel": {"type": "string"}, "maxSentenceWords": {"type": "integer", "minimum": 1}, "imagery": {"type": "string"}}} }
       }
     },
     "rules": {
       "type": "array",
       "items": { "type": "object", "additionalProperties": false, "required": ["text"], "properties": { "text": { "type": "string" }, "source": { "type": "string" } } }
     },
-    "extraction": { "type": "object", "additionalProperties": false, "properties": { "model": { "type": "string" }, "notes": { "type": "string" } } }
+    "extraction": { "type": "object", "additionalProperties": false, "properties": { "model": { "type": "string" }, "notes": { "type": "string" } } },
+    "extends": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$", "description": "Parent brief id. Inheritance runs master, division, product, locale. Resolve with resolve_brand_brief." },
+    "locks": { "type": "array", "items": {"type": "string"}, "description": "JSON pointers into this brief that child briefs may not change, for example /colors/primary." },
+    "artDirection": { "type": "object", "additionalProperties": false, "description": "Generative and editorial art direction.", "properties": {"motifs": {"type": "array", "items": {"type": "string"}}, "diagramStyle": {"type": "string"}, "imageryRules": {"type": "array", "items": {"type": "string"}}, "bannedTropes": {"type": "array", "items": {"type": "string"}}, "notes": {"type": "string"}} },
+    "audiences": { "type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["id"], "properties": {"id": {"type": "string"}, "register": {"type": "string", "description": "Key in voice.registers."}, "description": {"type": "string"}}} },
+    "lifecycleMode": { "enum": ["non-promotional", "launch", "commercial", "mature", "sunset"], "description": "Workspace lifecycle. non-promotional blocks calls to action and claims. Only a human owner changes it." },
+    "requiredPairings": { "type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["when", "require"], "properties": {"when": {"type": "string"}, "require": {"type": "array", "items": {"type": "string"}}, "scope": {"enum": ["frame", "artifact"]}, "note": {"type": "string"}}} },
+    "locales": { "type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["id"], "properties": {"id": {"type": "string", "description": "BCP 47 tag."}, "scripts": {"type": "array", "items": {"type": "string"}}, "expansionTolerance": {"type": "number", "minimum": 0, "maximum": 2}, "footer": {"type": "string"}}} },
+    "merch": { "type": "object", "additionalProperties": false, "description": "Brand print profile for merch.", "properties": {"allowedSubstrates": {"type": "array", "items": {"enum": ["light", "dark", "heather", "colored"]}}, "printColors": {"type": "object", "additionalProperties": {"type": "string"}}, "minLogoWidthIn": {"type": "number", "exclusiveMinimum": 0}, "minTextHeightIn": {"type": "number", "exclusiveMinimum": 0}, "substrateContrastMin": {"type": "number", "minimum": 1}} }
   },
   "$defs": {
     "color": { "type": "string", "pattern": "^(#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?([0-9a-fA-F]{2})?|(rgba?|hsla?|oklch)\\([^()]+\\))$" },

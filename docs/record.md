@@ -80,6 +80,23 @@ A rule from the brand owner, such as a design rule stated in the agent guide, ha
 
 A finding's `status` is `fixed` (resolved before shipping), `open` (still present), or `accepted` (left as is on purpose). An `accepted` finding needs a `note` saying why.
 
+### Lineage and human review (optional, v1.1)
+
+Two optional fields make a record useful for audit and recall. A record without them stays valid.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `lineage` | object | Which brand version, token set, and skill produced the interface |
+| `lineage.brandVersion` | string | The theme version |
+| `lineage.tokenHash` | string | `sha256:` of the canonical theme, so a token change is visible |
+| `lineage.themeId`, `skillId`, `skillVersion` | string | The theme and the skill followed |
+| `lineage.locale`, `lifecycleMode`, `audience` | string | The context the interface was made for |
+| `lineage.claimIds` | array of strings | Claim ids used, so every interface that used a claim can be found when it changes |
+| `lineage.disclaimer` | string | A line a skill requires in every record |
+| `humanReviewChecklist` | array | The five-point review: `stylistic-integrity`, `compositional-balance`, `legal-claim-attribution`, `brand-alignment`, `design-system-drift`. Each `result` starts `pending`; only a human sets `pass`, `fail`, or `not-applicable` |
+
+A record approves nothing. It gives a human proof to approve.
+
 ## Rules for writing a record
 
 1. Record a choice when a rule drove it. Choices no rule speaks to need no entry.

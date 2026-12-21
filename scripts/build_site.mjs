@@ -183,24 +183,35 @@ const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "sev
 
 const initWrites = () => "It writes the SP stylesheet (" + code("sp/synthetic-precision.css") + ") and the agent guide (" + code("sp/AGENTS.md") + ") into " + code("sp/") + ", and registers the MCP server in " + code(".mcp.json") + " when the project has none";
 
+const CREDITS = `[credits]
+external companions, credited and not bundled:
+  refero: Refero Styles https://styles.refero.design/ and Refero https://refero.design/
+    taste: DESIGN.md style references, real product screens and flows (Refero MCP https://refero.design/mcp)
+    a DESIGN.md is a brand intake source; map it with get_brand_intake_guide designMdMapping
+  impeccable: by Paul Bakaus, https://impeccable.style, https://github.com/pbakaus/impeccable, Apache-2.0
+    craft: critique, audit, and polish, when installed
+brand law: synthetic precision (derive_theme, build_brand_kit, validate_composition, check_compliance, inspect_page, records)
+precedence: the approved brand and synthetic precision law win
+workflow: SKILL.md, designer and brand manager workflow; get_setup designWorkflow`;
+
 function brandSkillMd() {
   return [
     "## Brand skill: brand-intake",
     "",
     "The " + code("brand-intake") + " skill (" + code("skills/brand-intake/SKILL.md") + ") turns a brand source into a complete Synthetic Precision theme and brand kit in the current project.",
     "",
-    "**When to use it.** Your human supplies brand guidelines (a PDF, an agency deck, an image or screenshot), names a website to match, or hands over a daisyUI theme, and wants the design tokens, a page showing every component in that brand, and a design.md. Also use it for a second or third brand in the same project, such as a product brand beside a corporate brand.",
+    "**When to use it.** Your human supplies brand guidelines (a PDF, an agency deck, an image or screenshot), names a website to match, hands over a daisyUI theme, or supplies a DESIGN.md (including one from Refero Styles), and wants the design tokens, a page showing every component in that brand, and a design.md. Also use it for a second or third brand in the same project, such as a product brand beside a corporate brand.",
     "",
     "**Requirement.** The skill needs the " + code("synthetic-precision") + " MCP server. If its tools are not available, say so and stop; do not imitate the procedure from memory.",
     "",
     "**Who does what.** You are the reader: record what the source says in a BrandBrief, exactly. The engine derives both display modes and every color role, repairs contrast by moving lightness only, and writes the kit. A person owns the brand. You never choose a brand color, never redraw a logo, and never call the result approved.",
     "",
-    "**Inputs.** A brand guidelines PDF, an agency deck, an image or screenshot, a website URL, or a daisyUI theme.",
+    "**Inputs.** A brand guidelines PDF, an agency deck, an image or screenshot, a website URL, a daisyUI theme, or a DESIGN.md (including one from Refero Styles, https://styles.refero.design/). A DESIGN.md maps into the brief field by field; see designMdMapping in get_brand_intake_guide.",
     "",
     "**Sequence.**",
     "",
     "1. Call " + code("get_brand_intake_guide") + " first. It returns the procedure, the extraction rules, and the BrandBrief schema.",
-    "2. Read the source. For a PDF, deck, or image, read every page that shows color, typography, logo, spacing, or voice, take values exactly, and note the page each value came from. For a website, call " + code("extract_css_signals") + " with the URL, read " + code("signals.frameworks") + " first, and treat " + code("framework-default") + " values as stock palette, not brand colors, unless the site overrode them. For a daisyUI theme, call " + code("import_daisyui_theme") + " with the theme block; it returns a brief, so go to step 4.",
+    "2. Read the source. For a PDF, deck, or image, read every page that shows color, typography, logo, spacing, or voice, take values exactly, and note the page each value came from. For a website, call " + code("extract_css_signals") + " with the URL, read " + code("signals.frameworks") + " first, and treat " + code("framework-default") + " values as stock palette, not brand colors, unless the site overrode them. For a daisyUI theme, call " + code("import_daisyui_theme") + " with the theme block; it returns a brief, so go to step 4. For a DESIGN.md, read the whole file and map it field by field into the brief.",
     "3. Write the brief. Fill only what the source states. " + code("id") + " is the brand name in kebab case and never names a mode. Several brands are several briefs.",
     "4. Call " + code("derive_theme") + " with the brief. Read " + code("adjustments") + " (brand values the engine moved to meet contrast) and " + code("gaps") + " (what the source did not say, and what stood in). If an adjustment exists because you misread the source, fix the brief and derive again. Do not edit the manifest by hand.",
     "5. Call " + code("build_brand_kit") + " with the brief and the absolute path of the project.",
@@ -348,6 +359,12 @@ export function buildLlms(f) {
     "- [Source repository](https://github.com/scientixai/synthetic-precision): public repository, Apache-2.0",
     "- Contact: " + f.site.contact,
     "",
+    "## Credits",
+    "",
+    "- [Refero Styles](https://styles.refero.design/) and [Refero](https://refero.design/): DESIGN.md style references, and real product screens and flows through [Refero MCP](https://refero.design/mcp). Used for taste. A DESIGN.md is a brand intake source.",
+    "- [Impeccable](https://impeccable.style) by Paul Bakaus ([pbakaus/impeccable](https://github.com/pbakaus/impeccable), Apache-2.0): design critique, audits, and polish. Used for craft, when installed.",
+    "- Neither is bundled in Synthetic Precision. When advice disagrees, the approved brand and Synthetic Precision law win.",
+    "",
     "## Contribute",
     "",
     ...CONTRIBUTE_LLMS(f),
@@ -396,7 +413,7 @@ export function buildAgents(f) {
     "",
     "## 2. Define the brand",
     "",
-    "- If the person gives you brand guidelines, a deck, an image, a website, or a daisyUI theme, write a BrandBrief that follows brand-brief.schema.json. Required: " + code("id") + ", " + code("name") + ", " + code("colors.primary") + ". Leave out anything the source does not state.",
+    "- If the person gives you brand guidelines, a deck, an image, a website, a daisyUI theme, or a DESIGN.md, write a BrandBrief that follows brand-brief.schema.json. Required: " + code("id") + ", " + code("name") + ", " + code("colors.primary") + ". Leave out anything the source does not state.",
     "- Derive the theme from the brief. Derivation is deterministic and produces a manifest that meets the contrast matrix in both modes, plus a report of every role and every adjustment.",
     "- Build the brand kit into the project. It writes the theme, its CSS, the engine CSS, a kitchen sink page in both modes, the brief and the derivation report.",
     "- If there is no brand, use the built-in " + code("default") + " theme.",
@@ -465,6 +482,12 @@ export function buildAgents(f) {
     "## 7. Hand back to the person",
     "",
     "Show the rendered result in both modes. The brand manager reviews it and approves the result. Hold to a valid plan rather than a plausible one.",
+    "",
+    "## Credits",
+    "",
+    "- [Refero Styles](https://styles.refero.design/) and [Refero](https://refero.design/): DESIGN.md style references, and real product screens and flows through [Refero MCP](https://refero.design/mcp). Used for taste. A DESIGN.md is a brand intake source.",
+    "- [Impeccable](https://impeccable.style) by Paul Bakaus ([pbakaus/impeccable](https://github.com/pbakaus/impeccable), Apache-2.0): design critique, audits, and polish. Used for craft, when installed.",
+    "- Neither is bundled in Synthetic Precision. When advice disagrees, the approved brand and Synthetic Precision law win.",
     "",
     "## Contribute",
     "",
@@ -537,7 +560,7 @@ skill: brand-intake
 path: skills/brand-intake/SKILL.md
 does: turns a brand source into a complete Synthetic Precision theme and brand kit in the current project
 when:
-  your human supplies brand guidelines (a PDF, an agency deck, an image or screenshot), names a website to match, or hands over a daisyUI theme
+  your human supplies brand guidelines (a PDF, an agency deck, an image or screenshot), names a website to match, hands over a daisyUI theme, or supplies a DESIGN.md (including one from Refero Styles)
   and wants the design tokens, a page showing every component in that brand, and a design.md
   also for a second or third brand in the same project, such as a product brand beside a corporate brand
 requires: the synthetic-precision MCP server; if its tools are not available, say so and stop; do not imitate the procedure from memory
@@ -546,7 +569,7 @@ roles:
   engine (deriver): derives both display modes and every color role, repairs contrast by moving lightness only, writes the kit
   person: owns the brand, reviews the kitchen sink and the adjustments and gaps, approves or corrects
 never: choose a brand color, redraw a logo, or call the result approved
-inputs: brand guidelines PDF | agency deck | image or screenshot | website URL | daisyUI theme
+inputs: brand guidelines PDF | agency deck | image or screenshot | website URL | daisyUI theme | DESIGN.md (including Refero Styles)
 sequence:
   1 get_brand_intake_guide: procedure, extraction rules, BrandBrief schema
   2 read the source:
@@ -578,7 +601,7 @@ docs: /docs/brand-intake.md`;
    frameworks: if your human names a framework, see [frameworks] after setup
 
 02 define_brand
-   input: brand guidelines, deck, image, website, or daisyUI theme from your human
+   input: brand guidelines, deck, image, website, daisyUI theme, or DESIGN.md from your human
    brief: BrandBrief per brand-brief.schema.json; required: id, name, colors.primary
    omit: anything the source does not state
    derive: derive_theme -> manifest + derivation report (deterministic; meets contrast matrix in both modes)
@@ -702,6 +725,7 @@ reports: security and conduct reports to ${f.site.contact}`;
     <section class="mv-block mv-span2" id="frameworks"><pre>${esc(frameworks)}</pre></section>
     <section class="mv-block mv-span2"><h2>[endpoints]</h2><pre>${escPre(endpointRows(f))}</pre></section>
     <section class="mv-block mv-span2"><h2>[contribute]</h2><pre>${escPre(contribute)}</pre></section>
+    <section class="mv-block mv-span2" id="credits"><h2>[credits]</h2><pre>${escPre(CREDITS)}</pre></section>
     <section class="mv-block mv-span2"><h2>[llms.txt] <a href="llms.txt">raw</a></h2><pre>${esc(llms.trimEnd())}</pre></section>
   </div>
 </main>`;
