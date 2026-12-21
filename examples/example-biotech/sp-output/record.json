@@ -1,0 +1,376 @@
+{
+  "$schema": "https://syntheticprecision.design/schemas/record.schema.json",
+  "recordVersion": 1,
+  "interface": {
+    "id": "example-biotech-showcase",
+    "title": "Example Biotech brand showcase: website, flyer, brochure, business card, and merch from one BrandBrief",
+    "files": [
+      "artifacts/website/index.html",
+      "artifacts/print/example-biotech-flyer.html",
+      "artifacts/print/example-biotech-brochure.html",
+      "artifacts/print/example-biotech-business-card.html",
+      "artifacts/shared/eb-layout.css",
+      "artifacts/kitchen-sink.html",
+      "artifacts/merch/example-biotech-tee-front-4500x5400.png",
+      "artifacts/merch/example-biotech-tote-2925x2925.png",
+      "artifacts/merch/example-biotech-tumbler-3000x1400.png"
+    ]
+  },
+  "theme": {
+    "id": "example-biotech",
+    "themeVersion": 1,
+    "modes": [
+      "light",
+      "dark"
+    ]
+  },
+  "versions": {
+    "package": "1.1.0",
+    "engine": "2.0.0",
+    "catalog": 2,
+    "daisyui": "5.7.16"
+  },
+  "recordedBy": {
+    "kind": "agent",
+    "name": "Synthetic Precision brand teammate (examples/example-biotech/build/build.mjs)"
+  },
+  "choices": [
+    {
+      "id": "one-primary-action",
+      "target": {
+        "file": "artifacts/website/index.html",
+        "selector": ".hero .btn-primary",
+        "description": "The hero call to action"
+      },
+      "choice": "btn btn-primary on Request the EXB-104 data summary; Explore the pipeline is btn-outline, section and card actions are ghost or secondary",
+      "rules": [
+        {
+          "id": "one-primary-action",
+          "statement": "Each page has exactly one primary action. Section actions are secondary and repeated card actions are link-style.",
+          "origin": "brand-owner",
+          "source": "S1 p.2 Controls"
+        }
+      ],
+      "reason": "Requesting the data summary is the one action the page exists for."
+    },
+    {
+      "id": "control-height",
+      "target": {
+        "file": "artifacts/website/index.html",
+        "selector": ".btn, .input",
+        "description": "Every standard button and input across the web and print artifacts"
+      },
+      "choice": "Default daisyUI sizes on the engine's --size-field override, no height overrides",
+      "rules": [
+        {
+          "id": "control-height",
+          "statement": "A standard button and a standard input field share one height: 34px on desktop and 44px on mobile.",
+          "origin": "engine",
+          "level": "law",
+          "source": "check_compliance"
+        }
+      ],
+      "reason": "The engine stylesheet pins --size-field to 3.4px and 4.4px, so leaving sizes alone keeps fields and buttons matched."
+    },
+    {
+      "id": "highlight-card",
+      "target": {
+        "file": "artifacts/website/index.html",
+        "selector": ".ebcard.accent-edge",
+        "description": "Clinical trial readiness callout, flyer study design card, brochure platform card"
+      },
+      "choice": "4px left accent edge with square left corners, no corner bracket marks",
+      "rules": [
+        {
+          "id": "highlight-card-no-corner-brackets",
+          "statement": "A highlighted card, one with an accent edge such as a colored left border, never also gets corner bracket marks.",
+          "origin": "brand-owner",
+          "level": "law",
+          "source": "S1 p.2 Do and do not"
+        },
+        {
+          "id": "accent-edge-square-corners",
+          "statement": "The side that carries a bold highlight border has square corners so the line stays straight.",
+          "origin": "brand-owner",
+          "source": "S1 p.2 Do and do not"
+        }
+      ],
+      "reason": "The accent edge already marks the card; brackets would compete and a curled corner would bend the line."
+    },
+    {
+      "id": "no-eyebrow-bar",
+      "target": {
+        "file": "artifacts/website/index.html",
+        "selector": "h1, h2, .lab",
+        "description": "Every headline and section label"
+      },
+      "choice": "Section labels are plain mono text above headlines; no decorative dash, bar, or rule above any headline",
+      "rules": [
+        {
+          "id": "no-eyebrow-bar",
+          "statement": "No short accent dash or eyebrow bar above a headline.",
+          "origin": "brand-owner",
+          "source": "S1 p.2 Do and do not"
+        }
+      ],
+      "reason": "The brand owner treats the eyebrow bar as a generic AI design tell."
+    },
+    {
+      "id": "card-radius",
+      "target": {
+        "file": "artifacts/shared/eb-layout.css",
+        "selector": ".ebcard, .panel",
+        "description": "Cards and panels"
+      },
+      "choice": "border-radius: var(--radius-box) (4px); hover changes the fill to --surface-container-high with no lift or shadow",
+      "rules": [
+        {
+          "id": "theme-radius-role",
+          "statement": "A radius uses the token of the element's role.",
+          "origin": "theme",
+          "level": "derived",
+          "source": "check_compliance"
+        },
+        {
+          "id": "card-hover-subtle",
+          "statement": "Card hover is a quiet tint with no lift.",
+          "origin": "brand-owner",
+          "source": "S1 p.2 Do and do not"
+        }
+      ],
+      "reason": "A card has the box role, so it uses the box radius token, which the brief sets to 4px."
+    },
+    {
+      "id": "tokens-only-color",
+      "target": {
+        "file": "artifacts/shared/eb-layout.css",
+        "selector": "*",
+        "description": "Every color in the website, flyer, brochure, and business card"
+      },
+      "choice": "Colors read Synthetic Precision variables only (--background, --text-*, --primary, --secondary-ink, --border-color); dark surfaces come from data-mode=\"dark\" subtrees",
+      "rules": [
+        {
+          "id": "tokens-only-color",
+          "statement": "Color comes from theme tokens, never literals.",
+          "origin": "engine",
+          "level": "law",
+          "source": "inspect_page"
+        }
+      ],
+      "reason": "One token set drives every surface, so a brand change regenerates every artifact."
+    },
+    {
+      "id": "type-roles",
+      "target": {
+        "file": "artifacts/shared/eb-layout.css",
+        "selector": ".d, .mono",
+        "description": "Headlines and data"
+      },
+      "choice": "Headlines use --font-display (Instrument Sans 600), body --font-sans (IBM Plex Sans), codes and figures --font-mono (IBM Plex Mono)",
+      "rules": [
+        {
+          "id": "brand-type-roles",
+          "statement": "Headlines are set in Instrument Sans; body in IBM Plex Sans; data and program codes in IBM Plex Mono.",
+          "origin": "brand-owner",
+          "source": "S1 p.2"
+        }
+      ],
+      "reason": "The source assigns each typeface a role."
+    },
+    {
+      "id": "primary-color",
+      "target": {
+        "file": "artifacts/website/index.html",
+        "selector": ".btn-primary",
+        "description": "Primary actions"
+      },
+      "choice": "Signal cobalt #1E40AF on light, cobalt light #7DA2FF on navy, both through --color-primary",
+      "rules": [
+        {
+          "id": "primary-action-color",
+          "statement": "Signal cobalt is the only color used for primary actions.",
+          "origin": "brand-owner",
+          "source": "S1 p.1"
+        }
+      ],
+      "reason": "The source reserves cobalt for primary actions; terracotta stays a highlight and secondary color."
+    }
+  ],
+  "checks": [
+    {
+      "tool": "validate_theme",
+      "result": "pass",
+      "findings": []
+    },
+    {
+      "tool": "check_compliance",
+      "result": "pass",
+      "findings": []
+    },
+    {
+      "tool": "check_compliance",
+      "result": "pass",
+      "findings": []
+    },
+    {
+      "tool": "check_compliance",
+      "result": "pass",
+      "findings": []
+    },
+    {
+      "tool": "check_compliance",
+      "result": "pass",
+      "findings": []
+    },
+    {
+      "tool": "check_compliance",
+      "result": "pass",
+      "findings": []
+    },
+    {
+      "tool": "inspect_page",
+      "mode": "light",
+      "result": "pass",
+      "findings": []
+    },
+    {
+      "tool": "inspect_page",
+      "mode": "light",
+      "result": "pass",
+      "findings": []
+    },
+    {
+      "tool": "inspect_page",
+      "mode": "light",
+      "result": "pass",
+      "findings": []
+    },
+    {
+      "tool": "inspect_page",
+      "mode": "light",
+      "result": "pass",
+      "findings": []
+    },
+    {
+      "tool": "inspect_page",
+      "mode": "light",
+      "result": "pass",
+      "findings": []
+    }
+  ],
+  "notChecked": [
+    {
+      "id": "static-source-only",
+      "what": "The rendered page",
+      "why": "check_compliance reads source text only. It cannot see the cascade, computed styles, classes added at runtime, or which theme and mode a page actually applies."
+    },
+    {
+      "id": "size-fixed",
+      "what": "--size-selector and --size-field",
+      "why": "The generator writes 0.25rem for every theme. A theme cannot set another value, so a theme's own size is neither carried nor checked."
+    },
+    {
+      "id": "hairline-border-contrast",
+      "what": "Border against the page",
+      "why": "The contrast matrix does not gate hairline borders. They are decoration, and a control must not rely on its border alone."
+    },
+    {
+      "id": "alpha-text-contrast",
+      "what": "Alpha tints such as text-faint",
+      "why": "Alpha tints are exempt from the contrast matrix, because their contrast depends on what is behind them."
+    },
+    {
+      "id": "wide-gamut-clamp",
+      "what": "Colors outside sRGB",
+      "why": "Imported OKLCH values outside sRGB are clamped to hex, keeping lightness and hue. Contrast is measured on the clamped value, not on the wide-gamut original."
+    },
+    {
+      "id": "typeface-not-declared",
+      "what": "Typefaces",
+      "why": "The theme names no typeface (system UI stack only), so no typeface is enforced."
+    },
+    {
+      "id": "voice-not-declared",
+      "what": "Copy and voice",
+      "why": "The theme declares no voice or copy rules. Writing law is authored per customer theme."
+    },
+    {
+      "id": "logo-imagery-not-declared",
+      "what": "Logo placement and imagery",
+      "why": "Derived law has no logo or imagery rules. They need an authored entry."
+    },
+    {
+      "id": "control-height-rendered",
+      "what": "Rendered heights of standard buttons and inputs",
+      "why": "check_compliance reads source text only. It flags explicit heights and --size-field overrides that miss 34px on desktop or 44px on mobile, or that make a button and an input differ, but heights that come from classes, padding, or the cascade are only visible when rendered."
+    },
+    {
+      "id": "highlight-card-brackets-cascade",
+      "what": "Accent edges that reach a bracketed card through another class or the cascade",
+      "why": "The highlighted-card rule is checked on one element or one selector at a time. An accent edge given by a parent, a sibling rule, or a class the checker cannot tie to the card is only visible when rendered."
+    },
+    {
+      "id": "rule-off",
+      "what": "A rule at level off",
+      "why": "The theme turned this rule off, or did not turn on a rule that is off unless a theme enables it, so it did not run."
+    },
+    {
+      "id": "radius-role-unmapped",
+      "what": "Radius role of an element the checker cannot map",
+      "why": "The element's classes match no daisyUI component and no role the theme maps to classes, so the checker cannot tell whether the radius token fits its role."
+    },
+    {
+      "id": "theme-law-served",
+      "what": "check_compliance theme law for example-biotech",
+      "why": "check_compliance applies theme law only to served themes. example-biotech is a brand-intake kit, not served by this server, so engine law plus the default theme's law were applied; role-bound radii were also checked by hand against theme.json."
+    },
+    {
+      "id": "print-color-accuracy",
+      "what": "CMYK and Pantone output of the PDFs and merch",
+      "why": "Screen color does not predict ink on paper or garments; a physical proof does. CMYK and PMS values in the brand PDF are reference values."
+    },
+    {
+      "id": "artwork-rights",
+      "what": "Rights to the mark and fonts",
+      "why": "Whether the art and any marks in it are licensed is a human check. The artifacts name OFL families (Instrument Sans, IBM Plex) installed on the rendering machine; no font file is bundled."
+    },
+    {
+      "id": "rendered-review",
+      "what": "The rendered artifacts",
+      "why": "Static checks read source only, so every rendered PNG and PDF page needs a visual review by a person."
+    }
+  ],
+  "lineage": {
+    "brandVersion": "1",
+    "tokenHash": "sha256:d3f912d69a7e62d28ca3b4845db569189d9c93ecb8d4c02fb943755e6b4ceec0",
+    "themeId": "example-biotech",
+    "skillId": "brand-identity",
+    "skillVersion": "1.1.0",
+    "locale": "en-US",
+    "lifecycleMode": "demonstration",
+    "audience": "hcp",
+    "disclaimer": "Example Biotech is fictional. Programs and data are illustrative. A record approves nothing; it gives a human proof to approve."
+  },
+  "humanReviewChecklist": [
+    {
+      "id": "stylistic-integrity",
+      "result": "pending"
+    },
+    {
+      "id": "compositional-balance",
+      "result": "pending"
+    },
+    {
+      "id": "legal-claim-attribution",
+      "result": "pending"
+    },
+    {
+      "id": "brand-alignment",
+      "result": "pending"
+    },
+    {
+      "id": "design-system-drift",
+      "result": "pending"
+    }
+  ]
+}

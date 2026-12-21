@@ -1,0 +1,330 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://syntheticprecision.design/schemas/merch-templates.schema.json",
+  "title": "Synthetic Precision merch template catalog",
+  "description": "Vendor-extensible print and merch template catalog. Each template is one artwork canvas with its file rules, guide values, and keep-outs. Add a vendor by adding its source and its templates.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "catalogVersion",
+    "sources",
+    "spDefaults",
+    "templates"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "catalogVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "vendor",
+          "url",
+          "retrievedAt"
+        ],
+        "properties": {
+          "vendor": {
+            "$ref": "#/$defs/id"
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "retrievedAt": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "method": {
+            "type": "string"
+          },
+          "templateGroups": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "spDefaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "substrateContrastMin",
+        "safeInsetRatio",
+        "minLogoWidthIn",
+        "minTextHeightIn",
+        "recommendedDpi"
+      ],
+      "properties": {
+        "substrateContrastMin": {
+          "type": "number",
+          "minimum": 1
+        },
+        "safeInsetRatio": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.5
+        },
+        "minLogoWidthIn": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "minTextHeightIn": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "recommendedDpi": {
+          "type": "integer"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "substrateReference": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "templates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/template"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "side": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "collarGapIn": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Distance labeled on the template guide layer between the collar and the top of the artwork, in inches. Null when the template labels none."
+        }
+      }
+    },
+    "template": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "vendor",
+        "title",
+        "widthPx",
+        "heightPx",
+        "templateFileDpi",
+        "printSizeIn",
+        "products",
+        "fileRules",
+        "substrateClasses",
+        "keepOuts"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "vendor": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "type": "string"
+        },
+        "section": {
+          "type": "string"
+        },
+        "widthPx": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "heightPx": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "templateFileDpi": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Resolution tag of the vendor's art-size template file."
+        },
+        "printSizeIn": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "width",
+            "height"
+          ],
+          "properties": {
+            "width": {
+              "type": "number"
+            },
+            "height": {
+              "type": "number"
+            }
+          }
+        },
+        "products": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "title"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "title": {
+                "type": "string"
+              },
+              "sides": {
+                "type": "object",
+                "additionalProperties": {
+                  "$ref": "#/$defs/side"
+                }
+              }
+            }
+          }
+        },
+        "fileRules": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "format",
+            "transparency",
+            "colorSpace",
+            "maxBytes"
+          ],
+          "properties": {
+            "format": {
+              "enum": [
+                "png"
+              ]
+            },
+            "transparency": {
+              "enum": [
+                "required",
+                "allowed",
+                "forbidden"
+              ]
+            },
+            "colorSpace": {
+              "enum": [
+                "sRGB"
+              ]
+            },
+            "embedColorProfile": {
+              "type": "boolean"
+            },
+            "maxBytes": {
+              "type": "integer"
+            }
+          }
+        },
+        "substrateClasses": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "light",
+              "dark",
+              "heather",
+              "colored"
+            ]
+          }
+        },
+        "colorwaysObserved": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "keepOuts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "description",
+              "region",
+              "status"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "description": {
+                "type": "string"
+              },
+              "region": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "x",
+                      "y",
+                      "width",
+                      "height"
+                    ],
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      },
+                      "width": {
+                        "type": "number"
+                      },
+                      "height": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                ]
+              },
+              "status": {
+                "enum": [
+                  "measured",
+                  "not-published-numerically"
+                ]
+              }
+            }
+          }
+        },
+        "templateNotes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

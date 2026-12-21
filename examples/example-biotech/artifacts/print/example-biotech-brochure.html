@@ -1,0 +1,86 @@
+<!doctype html><html lang="en" data-theme="example-biotech" data-mode="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Example Biotech corporate brochure</title><link rel="stylesheet" href="../../sp-output/kit/synthetic-precision-engine.css"><link rel="stylesheet" href="../../sp-output/kit/theme.css"><link rel="stylesheet" href="../shared/eb-layout.css"><style>
+@page{size:11in 8.5in;margin:0}
+body{margin:0}
+.spread{width:11in;height:8.5in;display:grid;grid-template-columns:repeat(3,1fr);position:relative;overflow:hidden;page-break-after:always}
+.p{padding:0.42in 0.36in 0.4in;display:flex;flex-direction:column;position:relative;background:var(--background)}
+.fold{position:absolute;top:0;bottom:0;width:0;border-left:1px dashed var(--outline-variant);z-index:3}
+.fold span{position:absolute;top:8px;left:5px;font-family:var(--font-mono);font-size:7px;letter-spacing:.06em;color:var(--text-muted);white-space:nowrap;text-transform:uppercase}
+.pn{position:absolute;bottom:14px;left:0.36in;font-family:var(--font-mono);font-size:7.5px;color:var(--text-muted)}
+h2.d{font-size:22px;line-height:1.15;letter-spacing:-0.01em;margin:8px 0 12px}
+p{font-size:10.5px;line-height:1.55;margin:0 0 10px}
+.lab{font-size:8.5px}
+.cover h1{font-size:34px;line-height:1.05;letter-spacing:-0.025em;margin:0}
+.prog{border-top:1px solid var(--border-color);padding:11px 0}
+.prog .c{font-family:var(--font-mono);font-weight:500;color:var(--text-strong);font-size:12px}
+.prog .i{font-size:10.5px;color:var(--text-primary);margin:2px 0 7px}
+.mini{padding:12px 14px;margin-bottom:10px}
+.mini h3{font-size:13px;margin:4px 0 5px}
+.mini p{margin:0;font-size:10px}
+.stat{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--border-color);padding:9px 0;font-size:10.5px}
+.stat b{font-family:var(--font-mono);font-weight:500;color:var(--text-strong);font-size:18px}
+.contact div{margin-bottom:12px}
+.contact .lab{margin-bottom:2px}
+.contact span{font-size:11px;color:var(--text-strong)}
+.p > img{align-self:flex-start;width:auto}
+.stat b.hl{color:var(--secondary-ink)}
+.ms{display:grid;grid-template-columns:62px 1fr;gap:6px 10px;font-size:10px;border-top:1px solid var(--border-color);padding-top:10px}
+.ms .q{font-family:var(--font-mono);color:var(--text-strong);font-weight:500}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:auto}
+.flow div{background:var(--surface-raised);border:1px solid var(--border-color);border-radius:var(--radius-box);padding:9px 8px}
+.flow b{display:block;font-family:var(--font-mono);font-size:9px;color:var(--text-accent);font-weight:500}
+.flow span{font-size:10px;color:var(--text-strong);font-weight:500}
+ul.cm{margin:0;padding-left:15px;list-style:disc;font-size:10px;line-height:1.5}
+ul.cm li{margin-bottom:5px}
+
+/* hoisted layout rules */
+.xb1{margin-top:auto}
+.xb2{padding:14px 16px}
+.xb3{margin-bottom:8px}
+.xb4{background:var(--surface-container-low)}
+.xb5{margin-top:12px}
+.xb6{font-size:10px;color:var(--text-muted)}
+.xb7{height:26px}
+.xb8{font-size:8px;line-height:1.45;margin:12px 0 0;color:var(--text-muted)}
+.xb9{bottom:6px}
+.xb10{background-color:var(--background)}
+.xb11{height:30px}
+.xb12{margin-bottom:14px}
+.xb13{margin-top:16px;font-size:11.5px}
+.xb14{font-size:9px;margin-top:28px;color:var(--text-primary)}
+.xb15{left:33.333%}
+.xb16{left:66.666%}
+.xb17{margin-top:auto;margin-bottom:8px}
+.xb18{margin-top:0}
+.xb19{display:flex;justify-content:space-between;align-items:center}
+.xb20{font-size:9.5px;margin-bottom:7px;color:var(--text-muted)}
+.xb21{font-size:8px;color:var(--text-muted);margin-top:8px}
+</style></head><body>
+<!-- OUTSIDE: panel 5 (inside flap), panel 6 (back), panel 1 (cover) -->
+<section class="spread">
+ <div class="p"><div class="lab">For patients and families</div><h2 class="d">Questions we hear first</h2>
+  <div class="ebcard mini"><h3 class="d">Who can join a trial?</h3><p>EXB-104-101 enrolls people ages 2 to 45 with confirmed propionic acidemia. A site physician confirms eligibility.</p></div>
+  <div class="ebcard mini"><h3 class="d">What does a visit involve?</h3><p>A subcutaneous dose every four weeks and a blood draw at each visit. Travel support is available.</p></div>
+  <div class="ebcard mini"><h3 class="d">Who do I talk to?</h3><p>Our patient team answers within two business days at hello@examplebiotech.com.</p></div>
+  <div class="panel xb1"><div class="xb2"><div class="lab xb3">Our commitments to families</div><ul class="cm"><li>Plain answers, written for a grade 8 reader.</li><li>Every result shared with participants before it is published.</li><li>No cost to participate, with travel and lodging covered.</li></ul></div></div><div class="pn">Panel 5, inside flap</div></div>
+ <div class="p xb4"><div class="lab">Contact</div><h2 class="d">Work with us</h2><p>We partner with investigators, patient advocacy groups, and manufacturing partners who share our standard of evidence.</p>
+  <div class="contact xb5"><div><div class="lab">Clinical partnerships</div><span>Dr. Elena Vance</span><br><span class="muted xb6">VP Translational Medicine</span></div><div><div class="lab">Email</div><span class="mono">hello@examplebiotech.com</span></div><div><div class="lab">Office</div><span>100 Example Street<br>Boston, MA 02210</span></div><div><div class="lab">Web</div><span class="mono">examplebiotech.com</span></div></div>
+  <div class="xb1"><img class="logo-light xb7" src="../../source/logos/eb-lockup-light.svg" alt="Example Biotech"><img class="logo-dark xb7" src="../../source/logos/eb-lockup-dark.svg" alt="Example Biotech"><p class="xb8">Example Biotech is a fictional company created to demonstrate Synthetic Precision. Programs and data are illustrative. EXB-104, EXB-218, and EXB-305 are investigational and not approved by any regulatory authority.</p></div>
+  <div class="pn xb9">Panel 6, back</div></div>
+ <div class="p cover lattice xb10" data-mode="dark"><img class="logo-light xb11" src="../../source/logos/eb-lockup-light.svg" alt="Example Biotech"><img class="logo-dark xb11" src="../../source/logos/eb-lockup-dark.svg" alt="Example Biotech"><div class="xb1"><div class="lab xb12">Corporate overview, 2027</div><h1 class="d">Precision RNA therapeutics for rare metabolic disease.</h1><p class="xb13">Three programs. One liver-targeted platform. A biomarker behind every dose decision.</p></div><div class="mono xb14">examplebiotech.com</div><div class="pn">Panel 1, front cover</div></div>
+ <div class="fold xb15"><span>Fold</span></div><div class="fold xb16"><span>Fold</span></div>
+</section>
+<!-- INSIDE: panels 2, 3, 4 -->
+<section class="spread">
+ <div class="p"><div class="lab">Who we are</div><h2 class="d">Medicines for the enzyme a patient is missing</h2><p>Organic acidemias and glycogen storage disorders begin with one faulty enzyme in the liver. Most patients manage them with strict diets and emergency care.</p><p>Example Biotech designs RNA medicines that restore or rebalance that single pathway, and measures the effect with a biomarker a clinician already trusts.</p>
+  <div class="xb1"><div class="stat"><span>Programs in development</span><b>3</b></div><div class="stat"><span>Participants dosed</span><b class="hl">24</b></div><div class="stat"><span>Active trial sites</span><b>6</b></div><div class="stat"><span>Founded</span><b>2021</b></div></div><div class="pn">Panel 2</div></div>
+ <div class="p xb4"><div class="lab">Scientific platform</div><h2 class="d">One delivery platform, three modalities</h2>
+  <div class="ebcard mini accent-edge"><h3 class="d">Liver-targeted delivery</h3><p>GalNAc conjugates for siRNA and antisense; lipid nanoparticles for mRNA.</p></div>
+  <div class="ebcard mini"><h3 class="d">Sequence design you can audit</h3><p>Each candidate ships with its design record: sequence, off-target screen, and selection rationale.</p></div>
+  <div class="ebcard mini"><h3 class="d">Biomarkers from day one</h3><p>Methylcitrate, propionylcarnitine, and glucose kinetics at every visit.</p></div>
+  <div class="lab xb17">From sequence to dose</div><div class="flow xb18"><div><b>01</b><span>Design</span></div><div><b>02</b><span>Screen</span></div><div><b>03</b><span>Deliver</span></div><div><b>04</b><span>Measure</span></div></div><div class="pn">Panel 3</div></div>
+ <div class="p"><div class="lab">Pipeline summary</div><h2 class="d">Where each program stands</h2>
+  <div class="prog"><div class="xb19"><span class="c">EXB-104</span><span class="badge badge-sm nowrap badge-primary">Phase 1/2</span></div><div class="i">Propionic acidemia</div><div class="muted xb20">GalNAc siRNA, Hepatic PCC pathway</div><div class="stage"><i class="on"></i><i class="on"></i><i class="now"></i><i class=""></i><i class=""></i></div></div><div class="prog"><div class="xb19"><span class="c">EXB-218</span><span class="badge badge-sm nowrap badge-ghost">IND-enabling</span></div><div class="i">Methylmalonic acidemia</div><div class="muted xb20">LNP mRNA, MMUT enzyme replacement</div><div class="stage"><i class="on"></i><i class="now"></i><i class=""></i><i class=""></i><i class=""></i></div></div><div class="prog"><div class="xb19"><span class="c">EXB-305</span><span class="badge badge-sm nowrap badge-ghost">Discovery</span></div><div class="i">Glycogen storage disease Ia</div><div class="muted xb20">Antisense oligonucleotide, G6PC1 splicing</div><div class="stage"><i class="now"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></div>
+  <p class="mono xb21">Stage bar: discovery, IND-enabling, phase 1/2, phase 3, filing. Status as of December 2026.</p>
+  <div class="xb1"><div class="lab xb3">Upcoming milestones</div><div class="ms"><span class="q">Q1 2027</span><span>EXB-104 cohort 5 and pediatric expansion open</span><span class="q">Q2 2027</span><span>EXB-218 IND submission</span><span class="q">Q4 2027</span><span>EXB-305 candidate nomination</span></div></div><div class="pn">Panel 4</div></div>
+ <div class="fold xb15"><span>Fold</span></div><div class="fold xb16"><span>Fold</span></div>
+</section></body></html>

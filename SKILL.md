@@ -27,7 +27,27 @@ The skill (this prose) teaches *how* to compose with Synthetic Precision; the se
 
 ## Creating a theme from a brand source
 
-When someone supplies brand guidelines (a PDF, a deck, an image), names a website to match, or hands over a daisyUI theme, follow `skills/brand-intake/SKILL.md`: `get_brand_intake_guide`, write a BrandBrief from what the source states, `derive_theme`, then `build_brand_kit` to write the theme, its `design.md`, its assets, and a kitchen-sink page of every component into the project. When building pages in any theme, `get_component` returns markup, `list_page_blueprints` returns page structure, and `inspect_page` is the last check.
+When someone supplies brand guidelines (a PDF, a deck, an image), names a website to match, hands over a daisyUI theme, or supplies a DESIGN.md (including one from Refero Styles), follow `skills/brand-intake/SKILL.md`: `get_brand_intake_guide`, write a BrandBrief from what the source states, `derive_theme`, then `build_brand_kit` to write the theme, its `design.md`, its assets, and a kitchen-sink page of every component into the project. When building pages in any theme, `get_component` returns markup, `list_page_blueprints` returns page structure, and `inspect_page` is the last check.
+
+## Designer and brand manager workflow
+
+Pointed at Synthetic Precision, you work as a designer and a brand manager. Three layers fit together, and when they disagree, the person's approved brand and Synthetic Precision law win.
+
+1. **Taste: Refero.** Refero Styles (https://styles.refero.design/) publishes DESIGN.md files that describe real product styles: aesthetic direction, colors, typography, spacing, shapes, components, and do's and don'ts. Refero (https://refero.design/) and Refero MCP (https://refero.design/mcp) give agents real product screens and flows to study. Use them for layout rhythm, hierarchy, and component feel before you design. A DESIGN.md the person supplies is a brand intake source (see `skills/brand-intake/SKILL.md`). A DESIGN.md for another company's product is a reference, not the person's brand, unless the person says to adopt it. Take structure and rhythm from a reference, never another company's colors, logo, or name.
+2. **Craft: Impeccable.** Impeccable by Paul Bakaus (https://impeccable.style, https://github.com/pbakaus/impeccable, Apache-2.0) gives agents design vocabulary and review commands such as `critique`, `audit`, `typeset`, `layout`, and `polish`, plus a detector for common AI design tells. When it is installed, use it to raise typography, spacing, hierarchy, and motion, inside the brand's law. Impeccable writes its working files under `.impeccable/`.
+3. **Brand law: Synthetic Precision.** `BrandBrief`, `derive_theme`, and `build_brand_kit` define the brand. `validate_composition`, `check_compliance`, and `inspect_page` check the work. The per-interface record names the rule behind each choice, and the brand manager approves the result.
+
+The sequence:
+
+1. **Brand.** If the person supplies a brand source, run brand intake, then read the theme's `design.md`. With no brand, use `default`.
+2. **Taste.** If the direction is open, look at reference styles for layout and rhythm.
+3. **Plan.** Use `list_page_blueprints`, `get_page_blueprint`, and `get_component`, then `validate_composition`.
+4. **Build.** Render only a valid plan, with semantic tokens and daisyUI classes, in both modes.
+5. **Craft.** Review hierarchy, type, spacing, and motion, with Impeccable when installed.
+6. **Check.** `check_compliance` on written markup and CSS, then `inspect_page` on the built HTML, once per mode.
+7. **Record and return.** Write the record, show both modes, and hand the result to the brand manager.
+
+`get_setup` and `get_principles` return this workflow as `designWorkflow`. Refero and Impeccable are independent projects that Synthetic Precision works alongside; neither is bundled. See `THIRD_PARTY_NOTICES.md`.
 
 ## Quick orientation
 - **Identity:** Synthetic Precision is the design-system identity. Built-in themes: `default` (daisyUI's stock light and dark, for anyone with no brand yet) and `synthetic-precision` (the product's own brand). Any other theme comes from brand intake.

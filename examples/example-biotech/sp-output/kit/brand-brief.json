@@ -1,0 +1,190 @@
+{
+  "briefVersion": 1,
+  "id": "example-biotech",
+  "name": "Example Biotech",
+  "attributedTo": "Example Biotech brand team (fictional)",
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Example Biotech brand guidelines, v1.0",
+      "kind": "brand-guidelines-pdf",
+      "rights": "Fictional brand for demonstration.",
+      "providedBy": "Example Biotech brand manager (fictional)",
+      "sha256": "sha256:b9ee3cf671b119840f60e50ece5501e15b6c76a8122af65520b1f7098c9acf0b"
+    }
+  ],
+  "colors": {
+    "primary": {
+      "light": "#1E40AF",
+      "dark": "#7DA2FF"
+    },
+    "secondary": {
+      "light": "#B4441C",
+      "dark": "#F59E6B"
+    },
+    "neutral": "#0B1F3A",
+    "background": {
+      "light": "#F5F3EF",
+      "dark": "#0B1F3A"
+    },
+    "text": {
+      "light": "#0B1F3A",
+      "dark": "#F5F3EF"
+    },
+    "palette": {
+      "ink-navy": "#0B1F3A",
+      "signal-cobalt": "#1E40AF",
+      "cobalt-light": "#7DA2FF",
+      "assay-terracotta": "#B4441C",
+      "terracotta-light": "#F59E6B",
+      "alabaster": "#F5F3EF",
+      "slate-mist": "#DCE3EE"
+    }
+  },
+  "typography": {
+    "sans": "IBM Plex Sans",
+    "display": "Instrument Sans",
+    "mono": "IBM Plex Mono",
+    "headingWeight": 600,
+    "roles": {
+      "display-lg": {
+        "size": "56px",
+        "mobileSize": "36px",
+        "weight": 600,
+        "lineHeight": 1.05,
+        "tracking": "-0.025em"
+      },
+      "headline-lg": {
+        "size": "36px",
+        "mobileSize": "26px",
+        "weight": 600,
+        "lineHeight": 1.1,
+        "tracking": "-0.015em"
+      },
+      "headline-md": {
+        "size": "24px",
+        "weight": 600,
+        "lineHeight": 1.2
+      },
+      "body-lg": {
+        "size": "18px",
+        "weight": 400,
+        "lineHeight": 1.6
+      },
+      "body-md": {
+        "size": "16px",
+        "weight": 400,
+        "lineHeight": 1.6
+      },
+      "label-md": {
+        "size": "14px",
+        "weight": 500,
+        "lineHeight": 1.2
+      },
+      "label-sm": {
+        "size": "12px",
+        "weight": 600,
+        "lineHeight": 1.2
+      }
+    }
+  },
+  "shape": {
+    "radius": {
+      "selector": "4px",
+      "field": "4px",
+      "box": "4px",
+      "full": "circles-only"
+    },
+    "elevation": "flat",
+    "borderWidthPx": 1
+  },
+  "voice": {
+    "tone": [
+      "clinical",
+      "precise",
+      "plain"
+    ],
+    "bannedWords": [
+      "revolutionary",
+      "breakthrough",
+      "cure",
+      "miracle",
+      "world-class",
+      "game-changing"
+    ],
+    "bannedCharacters": [
+      "—",
+      "–"
+    ],
+    "emoji": "forbidden",
+    "notes": "Example Biotech writes for investigators, clinicians, and patients in the same sentence: short, specific, dated, and free of promotional claims.",
+    "registers": {
+      "hcp": {
+        "description": "Investigators and clinicians",
+        "tone": [
+          "clinical",
+          "precise"
+        ],
+        "maxSentenceWords": 24
+      },
+      "patient": {
+        "description": "Patients and caregivers",
+        "tone": [
+          "plain",
+          "warm"
+        ],
+        "readingLevel": "grade 8",
+        "maxSentenceWords": 18
+      }
+    }
+  },
+  "rules": [
+    {
+      "text": "Signal cobalt is the only color used for primary actions.",
+      "source": "S1 p.1"
+    },
+    {
+      "text": "Assay terracotta marks data highlights and secondary actions, never body text.",
+      "source": "S1 p.1"
+    },
+    {
+      "text": "Ink navy carries dark surfaces and authoritative headers.",
+      "source": "S1 p.1"
+    },
+    {
+      "text": "Headlines are set in Instrument Sans; body in IBM Plex Sans; data and program codes in IBM Plex Mono.",
+      "source": "S1 p.2"
+    },
+    {
+      "text": "No accent dash or eyebrow bar above headlines.",
+      "source": "S1 p.2"
+    },
+    {
+      "text": "A card with an accent edge has square corners on that edge and no corner bracket marks.",
+      "source": "S1 p.2"
+    },
+    {
+      "text": "Program codes appear as EXB followed by three digits, in IBM Plex Mono.",
+      "source": "S1 p.2"
+    }
+  ],
+  "logo": {
+    "files": [
+      {
+        "path": "assets/logos/eb-lockup-light.svg",
+        "variant": "light",
+        "alt": "Example Biotech"
+      },
+      {
+        "path": "assets/logos/eb-lockup-dark.svg",
+        "variant": "dark",
+        "alt": "Example Biotech"
+      },
+      {
+        "path": "assets/logos/eb-emblem-light.svg",
+        "variant": "mark",
+        "alt": "Example Biotech emblem"
+      }
+    ]
+  }
+}

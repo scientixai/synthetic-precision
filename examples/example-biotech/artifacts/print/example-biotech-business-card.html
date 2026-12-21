@@ -1,0 +1,24 @@
+<!doctype html><html lang="en" data-theme="example-biotech" data-mode="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Example Biotech business card</title><link rel="stylesheet" href="../../sp-output/kit/synthetic-precision-engine.css"><link rel="stylesheet" href="../../sp-output/kit/theme.css"><link rel="stylesheet" href="../shared/eb-layout.css"><style>
+@page{size:3.5in 2in;margin:0}
+body{margin:0}
+.c{width:3.5in;height:2in;position:relative;overflow:hidden;page-break-after:always;background:var(--background)}
+.front{display:flex;flex-direction:column;justify-content:space-between;padding:0.24in 0.24in 0.2in}
+.front .tag{font-size:7.5px;line-height:1.45;color:var(--text-body);max-width:1.9in}
+.front .em{position:absolute;right:-0.3in;bottom:-0.42in;width:1.75in}
+.back{padding:0.22in 0.24in 0.18in;display:flex;flex-direction:column}
+.back .nm{font-family:var(--font-display);font-weight:600;font-size:13px;color:var(--text-strong);letter-spacing:-0.01em}
+.back .tt{font-size:8px;color:var(--text-body);margin-top:2px}
+.back .ct{margin-top:auto;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:7.5px}
+.back .ct dt{font-family:var(--font-mono);font-size:6.5px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;padding-top:1px}
+.back .ct dd{margin:0;color:var(--text-strong)}
+.back .mk{position:absolute;right:0.24in;top:0.22in;width:22px}
+.grid{background-image:linear-gradient(color-mix(in srgb,var(--text-primary) 4%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--text-primary) 4%,transparent) 1px,transparent 1px);background-size:12px 12px}
+
+/* hoisted layout rules */
+.xc1{height:26px;width:auto;align-self:flex-start}
+.xc2{opacity:1}
+</style></head><body>
+<section class="c front" data-mode="dark"><img class="xc1" src="../../source/logos/eb-lockup-dark.svg" alt="Example Biotech"><div class="tag">Precision RNA therapeutics<br>for rare metabolic disease</div><svg class="em xc2" viewBox="0 0 64 64"><path d="M32 2 L58 17 L58 47 L32 62 L6 47 L6 17 Z" fill="none" stroke="var(--border-subtle)" stroke-width="0.6"/><path d="M32 10 L51 21 L51 43 L32 54 L13 43 L13 21 Z" fill="none" stroke="var(--border-subtle)" stroke-width="0.6"/><circle cx="44.5" cy="32" r="2.2" fill="var(--secondary-ink)"/></svg></section>
+<section class="c back grid"><img class="mk" src="../../source/logos/eb-emblem-light.svg" alt=""><div class="nm">Dr. Elena Vance</div><div class="tt">VP Translational Medicine</div>
+<dl class="ct"><dt>Email</dt><dd class="mono">elena.vance@examplebiotech.com</dd><dt>Phone</dt><dd class="mono">+1 617 555 0142</dd><dt>Office</dt><dd>100 Example Street, Boston, MA 02210</dd><dt>Web</dt><dd class="mono">examplebiotech.com</dd></dl></section>
+</body></html>

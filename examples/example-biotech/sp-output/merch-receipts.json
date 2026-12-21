@@ -1,0 +1,331 @@
+[
+  {
+    "file": "artifacts/merch/example-biotech-tee-front-4500x5400.png",
+    "templateId": "amazon-merch-4500x5400",
+    "product": "classic-t-shirt",
+    "side": "front",
+    "substrate": "#0B1F3A",
+    "substrateName": "Ink navy tee",
+    "tagline": "Precision RNA therapeutics. Boston, MA",
+    "plan": {
+      "selected": {
+        "lockup": "full-color-dark",
+        "colorHex": "#7da2ff",
+        "contrast": 6.67,
+        "passes": true
+      },
+      "recommended": {
+        "lockup": "full-color-dark",
+        "colorHex": "#7da2ff",
+        "contrast": 6.67,
+        "passes": true
+      },
+      "candidates": [
+        {
+          "lockup": "one-color-dark",
+          "colorHex": "#0b1f3a",
+          "contrast": 1,
+          "passes": false
+        },
+        {
+          "lockup": "one-color-reversed",
+          "colorHex": "#f5f3ef",
+          "contrast": 14.91,
+          "passes": true
+        },
+        {
+          "lockup": "full-color-light",
+          "colorHex": "#1e40af",
+          "contrast": 1.89,
+          "passes": false
+        },
+        {
+          "lockup": "full-color-dark",
+          "colorHex": "#7da2ff",
+          "contrast": 6.67,
+          "passes": true
+        }
+      ],
+      "safeBox": {
+        "x": 225,
+        "y": 270,
+        "width": 4050,
+        "height": 4860,
+        "insetRatio": 0.05,
+        "basis": "Synthetic Precision default inset, not a vendor value"
+      },
+      "collar": {
+        "collarGapIn": 1.5,
+        "collarGapPx": 450,
+        "note": "Template guide value. Place the top of the artwork this far below the collar."
+      },
+      "minimums": {
+        "logoWidthPx": 300,
+        "textHeightPx": 75,
+        "basis": "1 in logo width and 0.25 in text height at 300 dpi"
+      },
+      "findings": []
+    },
+    "check": {
+      "versions": {
+        "engine": "2.0.0",
+        "catalog": 2,
+        "theme": null,
+        "daisyui": "5.7.16"
+      },
+      "templateId": "amazon-merch-4500x5400",
+      "passed": true,
+      "findings": [],
+      "measured": {
+        "bytes": 227866,
+        "widthPx": 4500,
+        "heightPx": 5400,
+        "bitDepth": 8,
+        "colorType": 6,
+        "hasAlpha": true,
+        "colorProfile": "sRGB chunk",
+        "dpi": 300,
+        "substrateContrast": {
+          "substrate": "#0b1f3a",
+          "sampledPixels": 243000,
+          "opaquePixels": 20065,
+          "belowFloorShare": 0,
+          "floor": 3
+        },
+        "artBounds": {
+          "x": 650,
+          "y": 660,
+          "right": 3860,
+          "bottom": 3860,
+          "approximate": true
+        }
+      },
+      "notChecked": [
+        {
+          "id": "print-color-accuracy",
+          "reason": "Screen color does not predict garment or substrate ink results; a physical proof does."
+        },
+        {
+          "id": "artwork-rights",
+          "reason": "Whether the art and any marks in it are licensed is a human check."
+        }
+      ]
+    }
+  },
+  {
+    "file": "artifacts/merch/example-biotech-tote-2925x2925.png",
+    "templateId": "amazon-merch-2925x2925",
+    "product": "tote-bag",
+    "substrate": "#E8DCC4",
+    "substrateName": "Natural canvas tote",
+    "tagline": "EXB-104 EXB-218 EXB-305 examplebiotech.com",
+    "plan": {
+      "selected": {
+        "lockup": "full-color-light",
+        "colorHex": "#1e40af",
+        "contrast": 6.42,
+        "passes": true
+      },
+      "recommended": {
+        "lockup": "full-color-light",
+        "colorHex": "#1e40af",
+        "contrast": 6.42,
+        "passes": true
+      },
+      "candidates": [
+        {
+          "lockup": "one-color-dark",
+          "colorHex": "#0b1f3a",
+          "contrast": 12.16,
+          "passes": true
+        },
+        {
+          "lockup": "one-color-reversed",
+          "colorHex": "#f5f3ef",
+          "contrast": 1.23,
+          "passes": false
+        },
+        {
+          "lockup": "full-color-light",
+          "colorHex": "#1e40af",
+          "contrast": 6.42,
+          "passes": true
+        },
+        {
+          "lockup": "full-color-dark",
+          "colorHex": "#7da2ff",
+          "contrast": 1.82,
+          "passes": false
+        }
+      ],
+      "safeBox": {
+        "x": 146,
+        "y": 146,
+        "width": 2633,
+        "height": 2633,
+        "insetRatio": 0.05,
+        "basis": "Synthetic Precision default inset, not a vendor value"
+      },
+      "collar": null,
+      "minimums": {
+        "logoWidthPx": 72,
+        "textHeightPx": 18,
+        "basis": "1 in logo width and 0.25 in text height at 72 dpi"
+      },
+      "findings": []
+    },
+    "check": {
+      "versions": {
+        "engine": "2.0.0",
+        "catalog": 2,
+        "theme": null,
+        "daisyui": "5.7.16"
+      },
+      "templateId": "amazon-merch-2925x2925",
+      "passed": true,
+      "findings": [],
+      "measured": {
+        "bytes": 134959,
+        "widthPx": 2925,
+        "heightPx": 2925,
+        "bitDepth": 8,
+        "colorType": 6,
+        "hasAlpha": true,
+        "colorProfile": "sRGB chunk",
+        "dpi": 300,
+        "substrateContrast": {
+          "substrate": "#e8dcc4",
+          "sampledPixels": 238144,
+          "opaquePixels": 25507,
+          "belowFloorShare": 0,
+          "floor": 3
+        },
+        "artBounds": {
+          "x": 432,
+          "y": 492,
+          "right": 2490,
+          "bottom": 2412,
+          "approximate": true
+        }
+      },
+      "notChecked": [
+        {
+          "id": "print-color-accuracy",
+          "reason": "Screen color does not predict garment or substrate ink results; a physical proof does."
+        },
+        {
+          "id": "artwork-rights",
+          "reason": "Whether the art and any marks in it are licensed is a human check."
+        }
+      ]
+    }
+  },
+  {
+    "file": "artifacts/merch/example-biotech-tumbler-3000x1400.png",
+    "templateId": "amazon-merch-3000x1400",
+    "product": "tumbler",
+    "substrate": "#FFFFFF",
+    "substrateName": "White tumbler",
+    "tagline": "Precision RNA therapeutics",
+    "plan": {
+      "selected": {
+        "lockup": "full-color-light",
+        "colorHex": "#1e40af",
+        "contrast": 8.72,
+        "passes": true
+      },
+      "recommended": {
+        "lockup": "full-color-light",
+        "colorHex": "#1e40af",
+        "contrast": 8.72,
+        "passes": true
+      },
+      "candidates": [
+        {
+          "lockup": "one-color-dark",
+          "colorHex": "#0b1f3a",
+          "contrast": 16.52,
+          "passes": true
+        },
+        {
+          "lockup": "one-color-reversed",
+          "colorHex": "#f5f3ef",
+          "contrast": 1.11,
+          "passes": false
+        },
+        {
+          "lockup": "full-color-light",
+          "colorHex": "#1e40af",
+          "contrast": 8.72,
+          "passes": true
+        },
+        {
+          "lockup": "full-color-dark",
+          "colorHex": "#7da2ff",
+          "contrast": 2.48,
+          "passes": false
+        }
+      ],
+      "safeBox": {
+        "x": 150,
+        "y": 70,
+        "width": 2700,
+        "height": 1260,
+        "insetRatio": 0.05,
+        "basis": "Synthetic Precision default inset, not a vendor value"
+      },
+      "collar": null,
+      "minimums": {
+        "logoWidthPx": 300,
+        "textHeightPx": 75,
+        "basis": "1 in logo width and 0.25 in text height at 300 dpi"
+      },
+      "findings": []
+    },
+    "check": {
+      "versions": {
+        "engine": "2.0.0",
+        "catalog": 2,
+        "theme": null,
+        "daisyui": "5.7.16"
+      },
+      "templateId": "amazon-merch-3000x1400",
+      "passed": true,
+      "findings": [],
+      "measured": {
+        "bytes": 69729,
+        "widthPx": 3000,
+        "heightPx": 1400,
+        "bitDepth": 8,
+        "colorType": 6,
+        "hasAlpha": true,
+        "colorProfile": "sRGB chunk",
+        "dpi": 300,
+        "substrateContrast": {
+          "substrate": "#ffffff",
+          "sampledPixels": 168000,
+          "opaquePixels": 13385,
+          "belowFloorShare": 0,
+          "floor": 3
+        },
+        "artBounds": {
+          "x": 450,
+          "y": 365,
+          "right": 2640,
+          "bottom": 1035,
+          "approximate": true
+        }
+      },
+      "notChecked": [
+        {
+          "id": "print-color-accuracy",
+          "reason": "Screen color does not predict garment or substrate ink results; a physical proof does."
+        },
+        {
+          "id": "artwork-rights",
+          "reason": "Whether the art and any marks in it are licensed is a human check."
+        }
+      ]
+    }
+  }
+]

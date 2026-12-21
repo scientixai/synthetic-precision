@@ -1,0 +1,119 @@
+{
+  "briefVersion": 1,
+  "id": "example-atelier",
+  "name": "Example Atelier",
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Example Atelier: Style Reference (DESIGN.md)",
+      "kind": "design-md",
+      "path": "examples/design-md/example-atelier.DESIGN.md",
+      "rights": "Fictional brand and fictional DESIGN.md written for this example. Not copied from any third-party style."
+    }
+  ],
+  "colors": {
+    "primary": "#2f6b4f",
+    "secondary": "#b4552d",
+    "background": {
+      "light": "#faf8f4"
+    },
+    "text": {
+      "light": "#1d1b18"
+    },
+    "palette": {
+      "paper": "#faf8f4",
+      "sand": "#f1ede6",
+      "hairline": "#e3ddd3",
+      "ink": "#1d1b18",
+      "slate": "#5f5a52",
+      "moss": "#2f6b4f",
+      "clay": "#b4552d"
+    }
+  },
+  "typography": {
+    "sans": "Source Sans 3",
+    "display": "Fraunces",
+    "mono": "JetBrains Mono",
+    "headingWeight": 600,
+    "roles": {
+      "display-lg": {
+        "size": "56px",
+        "weight": 600,
+        "lineHeight": 1.1
+      },
+      "headline-lg": {
+        "size": "40px",
+        "weight": 600,
+        "lineHeight": 1.15
+      },
+      "headline-md": {
+        "size": "32px",
+        "weight": 600,
+        "lineHeight": 1.2
+      },
+      "body-lg": {
+        "size": "18px",
+        "weight": 400,
+        "lineHeight": 1.6
+      },
+      "body-md": {
+        "size": "16px",
+        "weight": 400,
+        "lineHeight": 1.6
+      },
+      "label-md": {
+        "size": "14px",
+        "weight": 600,
+        "lineHeight": 1.3
+      },
+      "label-sm": {
+        "size": "12px",
+        "weight": 600,
+        "lineHeight": 1.3
+      }
+    }
+  },
+  "shape": {
+    "radius": {
+      "selector": "6px",
+      "field": "6px",
+      "box": "12px"
+    },
+    "elevation": "flat"
+  },
+  "spacing": {
+    "basePx": 4,
+    "containerPx": 1200,
+    "sectionPx": 96,
+    "density": "comfortable"
+  },
+  "rules": [
+    {
+      "text": "Moss is used only for primary actions and links.",
+      "source": "S1 Do"
+    },
+    {
+      "text": "Sections are separated with 1px hairline borders rather than shadows.",
+      "source": "S1 Do"
+    },
+    {
+      "text": "No drop shadows; the system is flat.",
+      "source": "S1 Don't"
+    },
+    {
+      "text": "Clay is never used for body text.",
+      "source": "S1 Don't"
+    },
+    {
+      "text": "Headlines are set in Fraunces; body, navigation, buttons, and labels are set in Source Sans 3.",
+      "source": "S1 Tokens: Typography"
+    },
+    {
+      "text": "One main visual per section, in a single centered column.",
+      "source": "S1 Layout"
+    }
+  ],
+  "extraction": {
+    "notes": "Mapped from a DESIGN.md in the Refero Styles section layout. The file describes the light theme only, so the dark mode is left to derivation and reported as a gap."
+  }
+}

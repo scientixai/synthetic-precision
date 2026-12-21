@@ -439,6 +439,11 @@ async function main() {
     && catThemed.payload.entries.every((e) => e.tokenContext !== undefined)
     && catThemed.payload.entries.some((e) => Object.values(e.tokenContext).some((v) => v && v.dark && v.light)));
 
+  /* brand runtime v1.1 surface (behavior covered in scripts/test_brand_runtime.mjs) */
+  for (const t of ["list_skills", "get_skill", "get_teammate_manifest", "list_merch_templates", "get_merch_spec", "plan_merch_asset", "check_merch_asset", "export_dtcg", "resolve_brand_brief", "check_expression_guards", "check_portfolio_collision", "get_feedback_template"]) {
+    check(`tools/list includes ${t}`, names.includes(t));
+  }
+
   /* brand intake and build surface */
   for (const t of ["get_brand_intake_guide", "extract_css_signals", "import_daisyui_theme", "derive_theme", "build_brand_kit", "get_component", "list_page_blueprints", "get_page_blueprint", "inspect_page"]) {
     check(`tools/list includes ${t}`, names.includes(t));

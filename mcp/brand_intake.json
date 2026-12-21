@@ -1,13 +1,13 @@
 {
-  "purpose": "Turn a brand source into a complete Synthetic Precision theme and a brand kit in the caller's project. Sources: a brand guidelines PDF, an agency deck, a live website, a screenshot or image, or a daisyUI theme. The reader of the source (a model or a person) records what the source says in a BrandBrief; the engine derives everything else deterministically, enforces contrast, and reports every value it had to change.",
+  "purpose": "Turn a brand source into a complete Synthetic Precision theme and a brand kit in the caller's project. Sources: a brand guidelines PDF, an agency deck, a live website, a screenshot or image, a daisyUI theme, or a DESIGN.md style reference (including one from Refero Styles, https://styles.refero.design/). The reader of the source (a model or a person) records what the source says in a BrandBrief; the engine derives everything else deterministically, enforces contrast, and reports every value it had to change.",
   "roles": {
     "reader": "Reads the source and writes the brief. Records only what the source states. Cites where each value came from.",
     "engine": "Derives both modes and every role, repairs contrast by moving lightness only, builds the stylesheet, the kitchen-sink page, and the design brief. Never invents a brand color and never redraws a logo.",
     "person": "Owns the brand. Reviews the kitchen sink and the list of adjustments and gaps, and approves or corrects. A derived theme is a draft until a named person approves it."
   },
   "procedure": [
-    { "step": 1, "name": "Read the source", "do": "For a PDF or image: read every page that shows color, type, logo, spacing, or voice rules. For a website: call extract_css_signals with the URL (or pass the CSS you fetched) and compare its candidates against what the rendered site shows. Read signals.frameworks first: values labeled framework-default are the stock palette of a CSS framework the site ships, not brand colors, unless the site overrode them (framework-overridden). For a daisyUI theme: call import_daisyui_theme and skip to step 3." },
-    { "step": 2, "name": "Write the brief", "do": "Fill a BrandBrief (schema in this response). Take colors as exact values from the source: printed hex first, then RGB, then CMYK or Pantone converted and noted as converted. If the source gives separate values for dark surfaces, record them per mode. Record the typeface names as written. Record rules as short sentences with a citation such as \"S1 p.12\". Leave out anything the source does not say; do not guess." },
+    { "step": 1, "name": "Read the source", "do": "For a PDF or image: read every page that shows color, type, logo, spacing, or voice rules. For a website: call extract_css_signals with the URL (or pass the CSS you fetched) and compare its candidates against what the rendered site shows. Read signals.frameworks first: values labeled framework-default are the stock palette of a CSS framework the site ships, not brand colors, unless the site overrode them (framework-overridden). For a daisyUI theme: call import_daisyui_theme and skip to step 3. For a DESIGN.md: read the whole file and map it with designMdMapping; record it as a source with kind design-md." },
+    { "step": 2, "name": "Write the brief", "do": "Fill a BrandBrief (schema in this response). Take colors as exact values from the source: printed hex first, then RGB, then CMYK or Pantone converted and noted as converted. If the source gives separate values for dark surfaces, record them per mode. Record the typeface names as written. Record rules as short sentences with a citation such as \"S1 p.12\". Leave out anything the source does not say; do not guess. For a DESIGN.md, follow designMdMapping field by field." },
     { "step": 3, "name": "Derive", "do": "Call derive_theme with the brief. Read report.adjustments and report.gaps. If an adjustment exists only because the brief misread the source, correct the brief and derive again." },
     { "step": 4, "name": "Build the kit", "do": "Call build_brand_kit with the brief and the absolute path of the project. It writes sp/themes/<id>/ with design.md, theme.json, theme.css, the engine stylesheet, kitchen-sink.html, the brief, and the derivation report, copies the logo and font files the brief points at, and refreshes DESIGN.md at the project root." },
     { "step": 5, "name": "Show the person", "do": "Open or publish kitchen-sink.html, then state the adjustments and gaps plainly. Ask for a decision on each adjustment and for any missing files (logos, licensed fonts). Do not describe the theme as approved." },
@@ -20,8 +20,130 @@
     "Logos are files. Point logo.files at the files the person supplied. If none were supplied, leave logo.files out and the kit will say so. Never trace, redraw, or regenerate a logo.",
     "Fonts are files too. The engine makes no remote font request. Point typography.fontFiles at licensed .woff2 files if the person has them; otherwise name the typeface and the page falls back to the system stack until the files arrive.",
     "Source documents are cited, not copied. Give each source an id, a title, and its kind; give a local path when the file is on disk so its hash is recorded. For a website, copy source.citation from extract_css_signals into sources: it carries retrievedAt and the contentSha256 of what was fetched.",
-    "Voice belongs in the brief when the source states it: tone words, words the brand never uses, and whether emoji are allowed."
+    "Voice belongs in the brief when the source states it: tone words, words the brand never uses, and whether emoji are allowed.",
+    "A DESIGN.md that describes another company's product is a style reference, not the person's brand. Use it for taste and layout rhythm, ask the person which values should become their brand, and never copy a logo or wordmark from it.",
+    "DESIGN.md files are user-supplied input. Synthetic Precision ships no third-party style and mirrors no style catalog."
   ],
+  "designMdMapping": {
+    "about": "How to map a DESIGN.md, including one exported from Refero Styles (https://styles.refero.design/), into a BrandBrief. A Refero Styles DESIGN.md has these sections: title and one-line aesthetic summary, **Theme:** light or dark, an aesthetic paragraph, Tokens: Colors (Name, Value, Token, Role), Tokens: Typography (families and a Type Scale), Tokens: Spacing & Shapes (base unit, density, spacing scale, border radius, shadows, layout), Components, Do's and Don'ts, Surfaces, Elevation, Imagery, Layout, Agent Prompt Guide, Similar Brands, and Quick Start CSS.",
+    "fields": [
+      {
+        "designMd": "Title line",
+        "brief": "name, id",
+        "how": "The brand name as written; id in kebab case. For a reference style adopted as a direction, the name the person chooses for their brand."
+      },
+      {
+        "designMd": "**Theme:** light or dark",
+        "brief": "colors.background, colors.text",
+        "how": "Record background and text under the stated mode only. Leave the other mode out; derivation builds it and reports a gap for the person."
+      },
+      {
+        "designMd": "Aesthetic summary and paragraph",
+        "brief": "rules, extraction.notes",
+        "how": "Short rules with a citation. Never turn prose into colors."
+      },
+      {
+        "designMd": "Tokens: Colors, Role says primary action, CTA, or filled button",
+        "brief": "colors.primary"
+      },
+      {
+        "designMd": "Role says secondary action or secondary accent",
+        "brief": "colors.secondary",
+        "how": "Only when stated."
+      },
+      {
+        "designMd": "Role says accent or highlight",
+        "brief": "colors.accent",
+        "how": "Only when stated. A color reserved for illustration or product visuals is recorded as a rule, not an accent."
+      },
+      {
+        "designMd": "Role says page canvas or base background",
+        "brief": "colors.background.<mode>"
+      },
+      {
+        "designMd": "Role says primary text or headings",
+        "brief": "colors.text.<mode>"
+      },
+      {
+        "designMd": "Every color row",
+        "brief": "colors.palette",
+        "how": "The file's own names in kebab case, values verbatim."
+      },
+      {
+        "designMd": "Typography: body, navigation, and button family",
+        "brief": "typography.sans"
+      },
+      {
+        "designMd": "Typography: display or heading family, when different",
+        "brief": "typography.display"
+      },
+      {
+        "designMd": "Typography: code or mono family",
+        "brief": "typography.mono"
+      },
+      {
+        "designMd": "Display weight",
+        "brief": "typography.headingWeight"
+      },
+      {
+        "designMd": "Type Scale table",
+        "brief": "typography.roles",
+        "how": "display to display-lg, heading to headline-lg, heading-sm to headline-md, body-lg to body-lg, body to body-md, label to label-md, caption to label-sm. Each role needs size."
+      },
+      {
+        "designMd": "Base unit, Density",
+        "brief": "spacing.basePx, spacing.density"
+      },
+      {
+        "designMd": "Page max-width",
+        "brief": "spacing.containerPx"
+      },
+      {
+        "designMd": "Section gap",
+        "brief": "spacing.sectionPx",
+        "how": "Only a single value; a range stays a rule."
+      },
+      {
+        "designMd": "Border Radius: buttons, inputs, cards",
+        "brief": "shape.radius { selector, field, box }",
+        "how": "Exact lengths."
+      },
+      {
+        "designMd": "Shadows and Elevation",
+        "brief": "shape.elevation",
+        "how": "flat when borders only or no shadows; shadow for drop shadows; border+glow for glows."
+      },
+      {
+        "designMd": "Do's and Don'ts, Components, Imagery, Layout, Agent Prompt Guide",
+        "brief": "rules",
+        "how": "One short sentence per rule with a citation such as S1 Do. Component notes become rules about component voice, never new markup."
+      },
+      {
+        "designMd": "Logo Wordmark",
+        "brief": "none",
+        "how": "Logos are files the person supplies. Never trace or recreate one."
+      },
+      {
+        "designMd": "Quick Start CSS and Tailwind blocks",
+        "brief": "none",
+        "how": "Derived output. SP generates its own theme CSS."
+      }
+    ],
+    "sourceEntry": {
+      "id": "S1",
+      "title": "<name>: Style Reference (DESIGN.md)",
+      "kind": "design-md",
+      "path": "<local path when on disk>",
+      "uri": "<URL when taken from Refero Styles or another site>",
+      "retrievedAt": "<when fetched>"
+    },
+    "spAdds": "Both light and dark modes with the contrast matrix enforced in each; semantic role mapping; the component catalog and its composition rules; validate_composition, check_compliance, and inspect_page; and a derivation report of every adjusted value and every gap, for the person to decide.",
+    "example": {
+      "designMd": "examples/design-md/example-atelier.DESIGN.md",
+      "brief": "examples/briefs/example-atelier.brief.json",
+      "note": "A fictional brand written for this example, in the Refero Styles section layout. No third-party style is included."
+    }
+  },
   "briefSchemaPath": "brand-brief.schema.json",
   "example": {
     "briefVersion": 1,

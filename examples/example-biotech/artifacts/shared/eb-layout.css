@@ -1,0 +1,35 @@
+/* Example Biotech layout layer. Layout only: every color, radius, font, and size reads a Synthetic Precision token from sp-output/kit/theme.css. */
+*{box-sizing:border-box}
+body{margin:0;background:var(--background);color:var(--text-body);font-family:var(--font-sans);font-size:var(--body-md);line-height:var(--body-md-leading)}
+.d{font-family:var(--font-display);color:var(--text-strong);font-weight:600;margin:0}
+.d-xl{font-size:var(--display-lg);line-height:var(--display-lg-leading);letter-spacing:var(--display-lg-tracking)}
+.d-lg{font-size:var(--headline-lg);line-height:var(--headline-lg-leading);letter-spacing:var(--headline-lg-tracking)}
+.d-md{font-size:var(--headline-md);line-height:var(--headline-md-leading)}
+.mono{font-family:var(--font-mono)}
+.lab{font-family:var(--font-mono);font-size:var(--label-sm);font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted)}
+.muted{color:var(--text-muted)}
+.wrap{max-width:var(--container-wide);margin:0 auto;padding:0 40px}
+.surface{background:var(--background);color:var(--text-body)}
+.panel{background:var(--surface-container);border:1px solid var(--border-color);border-radius:var(--radius-box)}
+.ebcard{background:var(--surface-raised);border:1px solid var(--border-color);border-radius:var(--radius-box);padding:24px;transition:background-color var(--duration-fast)}
+.ebcard:hover{background:var(--surface-container-high)}
+.accent-edge{border-left:4px solid var(--primary);border-radius:0 var(--radius-box) var(--radius-box) 0}
+.accent-edge.sec{border-left-color:var(--secondary-ink)}
+.rule{border:0;border-top:1px solid var(--border-color);margin:0}
+.kpi{font-family:var(--font-mono);color:var(--text-strong);font-weight:500}
+.hl{color:var(--secondary-ink)}
+.stage{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.stage i{display:block;height:8px;background:var(--surface-container-high);}
+.stage i.on{background:var(--primary)}
+.stage i.now{background:var(--secondary-ink)}
+.lattice{background-image:linear-gradient(var(--border-subtle) 1px,transparent 1px),linear-gradient(90deg,var(--border-subtle) 1px,transparent 1px);background-size:32px 32px}
+.logo-light,.logo-dark{display:block}
+[data-mode]{color:var(--text-body)}
+.logo-dark{display:none}
+[data-mode="dark"] .logo-dark{display:block}
+[data-mode="dark"] .logo-light{display:none}
+[data-mode="light"] [data-mode="dark"] .logo-light{display:none}
+.nowrap{white-space:nowrap}
+
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.scroll-x{overflow-x:auto}

@@ -27,6 +27,14 @@
      list_page_blueprints / get_page_blueprint
      inspect_page({html})         the final static check
 
+   Brand runtime v1.1 (lib/brand_runtime.mjs):
+     list_skills / get_skill      the modular skills catalog in skills/
+     get_teammate_manifest        sovereign digital-teammate bootstrap
+     list_merch_templates / get_merch_spec / plan_merch_asset / check_merch_asset
+     export_dtcg                  W3C Design Tokens per mode
+     resolve_brand_brief / check_expression_guards / check_portfolio_collision
+     get_feedback_template        human-sent feedback email
+
    Every tool response carries a versions envelope
    { engine, catalog, theme, daisyui }; theme is { id, themeVersion }
    when a theme is in play and null for engine-only calls.
@@ -58,6 +66,7 @@ import { inspectPage } from "../lib/inspect_page.mjs";
 import { existsSync, statSync } from "node:fs";
 import { isAbsolute } from "node:path";
 import { loadKnowledge } from "../lib/knowledge.mjs";
+import { RUNTIME_VERSION, listSkills, getSkill, teammateManifest, lineageFor, loadMerchCatalog, listMerchTemplates, getMerchSpec, planMerchAsset, checkMerchAsset, exportDtcg, resolveBriefInheritance, checkExpressionGuards, checkPortfolioCollision, feedbackTemplate } from "../lib/brand_runtime.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = dirname(HERE); // mcp/ lives at the repo root
@@ -111,6 +120,7 @@ function requireTheme(themeId) {
    and its tokens/<id>.css when present. The theme's ruleLevels are applied,
    and notChecked comes from mcp/known_gaps.json. Returns null when the id is
    neither authored nor served. */
+const readThemeManifest = (themeId) => { const t = readOptional("themes/" + themeId + ".theme.json"); return t ? JSON.parse(t) : null; };
 const readOptional = (rel) => { const abs = join(ROOT, rel); return existsSync(abs) ? readFileSync(abs, "utf8") : null; };
 const loadKnownGaps = () => readJson("mcp/known_gaps.json");
 const loadRadiusRoles = () => readJson("daisyui/radius-roles.gen.json");
@@ -456,7 +466,7 @@ const TOOLS = {
     description:
       "Get the Synthetic Precision design principles: the 'why' above the engine grammar and the theme laws. Use them to decide anything the served rules do not yet cover. Engine-level; names no customer.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
-    handler: () => withVersions(null, { principles: knowledge.principles }),
+    handler: () => withVersions(null, { principles: knowledge.principles, designWorkflow: knowledge.designWorkflow }),
   },
   get_writing: {
     description:
@@ -478,7 +488,7 @@ const TOOLS = {
     description:
       "Get the setup contract for wiring Synthetic Precision into an application: install with npx synthetic-precision init, the built-in themes (default, synthetic-precision) and the --theme flag, fonts (copied into sp/fonts/ only with --theme synthetic-precision), the CSS entry, where the per-interface record lives (sp/records/<id>.record.json), and the two-attribute consumer contract (data-theme=\"<theme id>\", for example default, data-mode=\"dark|light|system\"; omitted mode defaults to system; subtree overrides via nested data-mode).",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
-    handler: () => withVersions(null, { setup: knowledge.setup }),
+    handler: () => withVersions(null, { setup: knowledge.setup, designWorkflow: knowledge.designWorkflow }),
   },
   check_compliance: {
     description:
@@ -669,6 +679,143 @@ const TOOLS = {
     },
     handler: (args) => withVersions(null, inspectPage(textArg(args?.html, "html"), { bannedWords: Array.isArray(args?.bannedWords) ? args.bannedWords.filter((w) => typeof w === "string").slice(0, 200) : [] })),
   },
+
+  /* ---------- brand runtime v1.1: skills, teammate, merch, tokens, governance ---------- */
+  list_skills: {
+    description:
+      "List the brand skills this server serves, read from skills/<id>/SKILL.md: id, title, surface, pack, version, description, path, and any receipt disclaimer. A harness loads skills on demand with get_skill instead of from memory. Optional surface filter (for example web, print, documents, social, governance, identity, intake).",
+    inputSchema: { type: "object", additionalProperties: false, properties: { surface: { type: "string", description: "Only skills for this surface." } } },
+    handler: (args) => {
+      const skills = listSkills(ROOT, { surface: args?.surface ? String(args.surface) : undefined });
+      return withVersions(null, { runtimeVersion: RUNTIME_VERSION, count: skills.length, skills });
+    },
+  },
+  get_skill: {
+    description:
+      "Get one brand skill in full: the SKILL.md text, its parsed metadata, and a sha256 of the text to cite in a receipt as the skill version you followed.",
+    inputSchema: { type: "object", additionalProperties: false, required: ["skillId"], properties: { skillId: { type: "string", description: "Skill id from list_skills." } } },
+    handler: (args) => withVersions(null, { skill: getSkill(ROOT, args?.skillId) }),
+  },
+  get_teammate_manifest: {
+    description:
+      "Bootstrap a sovereign digital teammate for brand expression and governance. Returns the teammate role and scope, the contract for agents and the promise to human owners, sovereignty guarantees, the boot sequence, the full skills catalog, decision-receipt rules (record.json fields, lineage fields, the five-point human review checklist, pack disclaimers), escalation triggers, and the feedback route. With themeId, adds the active brand summary and its lineage values. A record approves nothing. It gives a human proof to approve.",
+    inputSchema: { type: "object", additionalProperties: false, properties: { themeId: { type: "string", description: "Optional served theme id to summarize as the active brand." } } },
+    handler: (args) => {
+      const themeId = args?.themeId ? String(args.themeId) : null;
+      let activeBrand = null;
+      if (themeId) {
+        const theme = requireTheme(themeId);
+        activeBrand = { themeId, name: readThemeManifest(themeId)?.name ?? themeId, themeVersion: theme.themeVersion, typography: { sans: theme.typography?.sans ?? null, mono: theme.typography?.mono ?? null }, radius: theme.radius, elevation: theme.elevation?.model ?? null, primary: { light: theme.modes.light.daisyui.primary, dark: theme.modes.dark.daisyui.primary }, lineage: lineageFor({ themeId, theme }) };
+      }
+      return withVersions(themeId, teammateManifest(ROOT, { activeBrand }));
+    },
+  },
+  list_merch_templates: {
+    description:
+      "List print and merch templates from merch/templates.json: id, vendor, canvas size in px, print size in inches, and products. Filter by vendor or by product text (for example hoodie, mug, poster). Facts only; no vendor file is bundled.",
+    inputSchema: { type: "object", additionalProperties: false, properties: { vendor: { type: "string" }, product: { type: "string" } } },
+    handler: (args) => withVersions(null, listMerchTemplates(loadMerchCatalog(ROOT), { vendor: args?.vendor, product: args?.product })),
+  },
+  get_merch_spec: {
+    description:
+      "Get one merch template in full: canvas, resolution tag, print size, file rules (PNG, transparency, sRGB, size limit), substrate classes, keep-outs, the collar gap for a product side when the template labels one, the Synthetic Precision safe box, and minimum logo and text sizes in px at the template resolution.",
+    inputSchema: { type: "object", additionalProperties: false, required: ["templateId"], properties: { templateId: { type: "string" }, product: { type: "string" }, side: { type: "string", description: "front, back, or a named panel." } } },
+    handler: (args) => withVersions(null, getMerchSpec(loadMerchCatalog(ROOT), { templateId: args?.templateId, product: args?.product, side: args?.side })),
+  },
+  plan_merch_asset: {
+    description:
+      "Plan one merch asset deterministically: choose the logo lockup (full-color, one-color-dark, one-color-reversed) for the substrate, measure each lockup's contrast against the substrate (Synthetic Precision floor 3:1), and return the safe-zone placement box, collar offset, keep-outs, and physical minimum sizes. substrate is a hex color or light, dark, heather. printProfile overrides the lockup colors from the brief's logo.print.",
+    inputSchema: {
+      type: "object", additionalProperties: false, required: ["themeId", "templateId", "substrate"],
+      properties: {
+        themeId: { type: "string" }, templateId: { type: "string" }, substrate: { type: "string" },
+        lockup: { enum: ["full-color", "one-color-dark", "one-color-reversed"] },
+        product: { type: "string" }, side: { type: "string" },
+        printProfile: { type: "object", description: "{ oneColorDark, oneColorReversed, fullColor: { light, dark } } hex values from the brief's logo.print." },
+      },
+    },
+    handler: (args) => {
+      const themeId = String(args?.themeId ?? "");
+      const theme = requireTheme(themeId);
+      return withVersions(themeId, planMerchAsset(loadMerchCatalog(ROOT), { theme, themeId, templateId: args?.templateId, substrate: args?.substrate, lockup: args?.lockup, product: args?.product, side: args?.side, printProfile: args?.printProfile ?? {} }));
+    },
+  },
+  check_merch_asset: {
+    description:
+      "Check finished merch artwork against its template before upload. Reads the PNG itself (signature, chunk CRCs, IHDR size, bit depth, alpha, sRGB or ICC profile, pHYs resolution tag, file size) with no external library, decodes 8-bit pixels to measure the share of art below the substrate contrast floor and whether art passes the safe inset, and checks an optional tagline against the brand's banned words and the house characters. Give file (a path), pngBase64, or a metadata object. Returns passed, findings with repairs, measured values, and notChecked.",
+    inputSchema: {
+      type: "object", additionalProperties: false, required: ["templateId"],
+      properties: {
+        templateId: { type: "string" },
+        file: { type: "string", description: "Path to the PNG, read only." },
+        pngBase64: { type: "string" },
+        metadata: { type: "object", description: "{ widthPx, heightPx, bytes, hasAlpha, colorProfile, dpi, bitDepth } when the file is not available." },
+        substrate: { type: "string" },
+        tagline: { type: "string" },
+        bannedWords: { type: "array", items: { type: "string" } },
+        bannedCharacters: { type: "array", items: { type: "string" } },
+      },
+    },
+    handler: (args) => {
+      let bytes = null;
+      if (args?.file) {
+        const p = String(args.file);
+        if (!existsSync(p) || !statSync(p).isFile()) throw new Error("File not found: " + p);
+        if (statSync(p).size > 64 * 1024 * 1024) throw new Error("The file is larger than 64 MB; no merch template accepts it.");
+        bytes = readFileSync(p);
+      } else if (args?.pngBase64) bytes = Buffer.from(textArg(args.pngBase64, "pngBase64"), "base64");
+      return withVersions(null, checkMerchAsset(loadMerchCatalog(ROOT), { bytes, metadata: args?.metadata, templateId: args?.templateId, substrate: args?.substrate, tagline: args?.tagline, bannedWords: Array.isArray(args?.bannedWords) ? args.bannedWords.slice(0, 200) : [], bannedCharacters: Array.isArray(args?.bannedCharacters) ? args.bannedCharacters.slice(0, 50) : [] }));
+    },
+  },
+  export_dtcg: {
+    description:
+      "Export a served theme as W3C Design Tokens (DTCG 2025.10) JSON, one token file per mode, for Figma variables and other token tools. Every semantic and daisyUI role is a color token; roles keep their aliases to the palette ({color.raw.<name>}) so the link survives import. Adds font family, radius, spacing, and motion duration tokens.",
+    inputSchema: { type: "object", additionalProperties: false, required: ["themeId"], properties: { themeId: { type: "string" }, mode: { enum: ["light", "dark", "both"] } } },
+    handler: (args) => {
+      const themeId = String(args?.themeId ?? "");
+      const generated = requireTheme(themeId);
+      return withVersions(themeId, exportDtcg({ themeId, manifest: readThemeManifest(themeId), generated, mode: args?.mode }));
+    },
+  },
+  resolve_brand_brief: {
+    description:
+      "Resolve hierarchical BrandBrief inheritance (master, division, product, locale). Each brief may name extends and locks (JSON pointers the children may not change). Returns the merged brief, the chain, the locks, and a finding for every child override of a locked value.",
+    inputSchema: { type: "object", additionalProperties: false, required: ["briefs", "briefId"], properties: { briefs: { type: "array", items: { type: "object" } }, briefId: { type: "string" } } },
+    handler: (args) => withVersions(null, resolveBriefInheritance({ briefs: args?.briefs, briefId: String(args?.briefId ?? "") })),
+  },
+  check_expression_guards: {
+    description:
+      "Check an artifact's structure against brand guard rules: required pairings (an element type that must ship with another, in the same frame or the artifact), lifecycle mode locks (non-promotional blocks calls to action and claims), and the audience voice register. Elements are { id, type, frame, text }. Structure only; claim truth is a human check.",
+    inputSchema: {
+      type: "object", additionalProperties: false, required: ["elements"],
+      properties: {
+        elements: { type: "array", items: { type: "object" } },
+        requiredPairings: { type: "array", items: { type: "object" } },
+        lifecycleMode: { type: "string" },
+        promotionalTypes: { type: "array", items: { type: "string" } },
+        audience: { type: "string" },
+        registers: { type: "object" },
+        bannedWords: { type: "array", items: { type: "string" } },
+      },
+    },
+    handler: (args) => withVersions(null, checkExpressionGuards(args ?? {})),
+  },
+  check_portfolio_collision: {
+    description:
+      "Compare sibling brands for visual collision: primary, secondary, and accent in both modes, measured as OKLab distance. Give two or more served themeIds. Flags pairs closer than the threshold so sister brands stay distinguishable inside one family.",
+    inputSchema: { type: "object", additionalProperties: false, required: ["themeIds"], properties: { themeIds: { type: "array", items: { type: "string" }, minItems: 2 }, threshold: { type: "number" } } },
+    handler: (args) => {
+      const ids = (Array.isArray(args?.themeIds) ? args.themeIds : []).map(String);
+      const themes = Object.fromEntries(ids.map((id) => [id, requireTheme(id)]));
+      return withVersions(null, checkPortfolioCollision({ themes, threshold: typeof args?.threshold === "number" ? args.threshold : undefined }));
+    },
+  },
+  get_feedback_template: {
+    description:
+      "Get an email template for a bug report, feature request, skill gap, or documentation issue about Synthetic Precision, addressed to hello@syntheticprecision.design with a machine-readable block. The harness fills it and hands it to the human owner, who reviews and sends it. This server sends nothing.",
+    inputSchema: { type: "object", additionalProperties: false, properties: { kind: { enum: ["bug", "feature", "skill-gap", "docs"] }, skillId: { type: "string" }, toolName: { type: "string" } } },
+    handler: (args) => withVersions(null, feedbackTemplate({ kind: args?.kind ?? "bug", engineVersion: ENGINE_VERSION, skillId: args?.skillId, toolName: args?.toolName })),
+  },
 };
 
 /* ---------- MCP / JSON-RPC plumbing ---------- */
@@ -696,7 +843,7 @@ function handle(msg) {
         capabilities: { tools: {} },
         serverInfo: SERVER_INFO,
         instructions:
-          "Synthetic Precision: a machine-first brand-expression engine served to any AI client through this protocol adapter. The engine owns the semantic grammar; themes own brand expression. Built in: default (daisyUI's stock light and dark) and synthetic-precision; any other theme comes from brand intake. Workflow: get_engine_contract, then get_theme_laws and get_theme for the chosen theme/mode, then list_catalog, then validate_composition on the proposed plan, then render. validate_theme checks candidate manifests; check_compliance lints snippets against engine law plus a named theme's law. To create a theme from a brand source (a guidelines PDF, a website, an image, or a daisyUI theme): get_brand_intake_guide, then derive_theme, then build_brand_kit, which writes the theme, its design brief, and a kitchen-sink page of every component into the caller's project. When building pages: get_component for markup, list_page_blueprints for structure, inspect_page before calling a page done. Every response carries a versions envelope. This server knows only the design system, never any product built with it.",
+          "Synthetic Precision: a machine-first brand-expression engine served to any AI client through this protocol adapter. The engine owns the semantic grammar; themes own brand expression. Built in: default (daisyUI's stock light and dark) and synthetic-precision; any other theme comes from brand intake. Workflow: get_engine_contract, then get_theme_laws and get_theme for the chosen theme/mode, then list_catalog, then validate_composition on the proposed plan, then render. validate_theme checks candidate manifests; check_compliance lints snippets against engine law plus a named theme's law. To create a theme from a brand source (a guidelines PDF, a website, an image, or a daisyUI theme): get_brand_intake_guide, then derive_theme, then build_brand_kit, which writes the theme, its design brief, and a kitchen-sink page of every component into the caller's project. When building pages: get_component for markup, list_page_blueprints for structure, inspect_page before calling a page done. To run as a sovereign digital teammate for brand expression and governance: get_teammate_manifest, then list_skills and get_skill for the surface at hand; every artifact gets a record.json receipt. A record approves nothing. It gives a human proof to approve. Every response carries a versions envelope. This server knows only the design system, never any product built with it.",
       });
 
     case "notifications/initialized":

@@ -1,6 +1,6 @@
 # Brand intake
 
-Brand intake turns a brand source into a complete theme and a brand kit inside a customer's project. The source can be a brand guidelines PDF, an agency deck, an image, a live website, or a daisyUI theme.
+Brand intake turns a brand source into a complete theme and a brand kit inside a customer's project. The source can be a brand guidelines PDF, an agency deck, an image, a live website, a daisyUI theme, or a DESIGN.md style reference, including one from Refero Styles (https://styles.refero.design/).
 
 Three parties do three different jobs, and the split is the design.
 
@@ -11,6 +11,20 @@ Three parties do three different jobs, and the split is the design.
 | A person who owns the brand | Reviews the kitchen sink and every adjustment, supplies missing files, approves | |
 
 Reading a PDF is judgment, so a model does it. Deriving 116 role values that all pass contrast in two modes is repetition, so the engine does it, the same way every time.
+
+## DESIGN.md sources
+
+A DESIGN.md is a Markdown style reference. A Refero Styles DESIGN.md has a title and a one-line aesthetic summary, a `**Theme:**` line naming the mode it describes, an aesthetic paragraph, token sections for colors (with a role for each color), typography and a type scale, spacing and shapes, then components, do's and don'ts, surfaces, elevation, imagery, layout, and an agent prompt guide.
+
+The reader maps it into a BrandBrief field by field. The full table is in `skills/brand-intake/SKILL.md` and is served by `get_brand_intake_guide` as `designMdMapping`. In short: the color roles come from the Role column, the palette keeps the file's own names, typography families map to `sans`, `display`, and `mono`, the type scale maps to `typography.roles`, radii map to selector, field, and box, elevation follows the shadows, and do's, don'ts, component notes, and layout notes become cited rules. The file is recorded as a source with `kind` `design-md`.
+
+A DESIGN.md usually describes one mode. The other mode is derived and reported as a gap for a person to decide. A DESIGN.md that describes another company's product is a style reference, not the person's brand, unless the person says to adopt it.
+
+Synthetic Precision adds what a DESIGN.md does not enforce: both modes with the contrast matrix, semantic role mapping, the component catalog and composition rules, the checks, and a derivation report of every adjustment and gap.
+
+A worked example, with a fictional brand in the Refero Styles section layout, is `examples/design-md/example-atelier.DESIGN.md` and its brief `examples/briefs/example-atelier.brief.json`. DESIGN.md files are user-supplied input. Synthetic Precision ships no third-party style and mirrors no style catalog.
+
+The project's root `DESIGN.md` that `build_brand_kit` writes is different: it is the index of the brands built in that project.
 
 ## The pipeline
 

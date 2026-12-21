@@ -34,6 +34,8 @@
   .hp-muted { color: var(--text-muted, color-mix(in oklab, var(--color-base-content) 70%, transparent)); }
   .hp-mono { font-family: var(--font-mono); }
   .hp-section { padding-block: 56px; border-top: 1px solid var(--color-base-300); }
+  .hp-video { margin: 28px 0 0; border: 1px solid var(--color-base-300); background: var(--color-base-200); }
+  .hp-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--color-base-200); }
   .hp-hero { display: grid; gap: 40px; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; padding-block: 72px; }
   .hp-action { border: 1px solid var(--color-base-300); border-left: 3px solid var(--color-primary); padding: 28px; }
   .hp-copy-row { display: flex; gap: 8px; align-items: stretch; margin-top: 12px; }
@@ -136,6 +138,19 @@
     </div>
   </section>
 
+  <section class="hp-section" id="launch-video" aria-labelledby="launch-video-title">
+    <div class="hp-wrap">
+      <p class="hp-eyebrow">Watch the launch video</p>
+      <h2 id="launch-video-title" class="hp-display hp-h2 mt-2">See Synthetic Precision in 28 seconds</h2>
+      <figure class="hp-video">
+        <video controls playsinline preload="metadata" poster="media/synthetic-precision-launch.jpg" width="1920" height="1080" aria-label="Synthetic Precision launch video: your AI agents build fast, but they are blind to your brand book">
+          <source src="media/synthetic-precision-launch.mp4" type="video/mp4">
+          Your browser does not support embedded video. <a href="media/synthetic-precision-launch.mp4">Download the launch video</a>.
+        </video>
+      </figure>
+    </div>
+  </section>
+
   <section class="hp-section" aria-labelledby="how-title">
     <div class="hp-wrap">
       <p class="hp-eyebrow">How it works</p>
@@ -155,7 +170,7 @@
       <h2 id="brand-skill-title" class="hp-display hp-h2 mt-2">Hand your agent your brand, and get it back as a theme</h2>
       <div class="hp-brand-grid mt-6">
         <div>
-          <p class="hp-muted">Give your agent your brand guidelines PDF, agency deck, screenshot, or website, or a daisyUI theme. Your agent follows the brand-intake skill and records exactly what your source says, without choosing any brand color itself.</p>
+          <p class="hp-muted">Give your agent your brand guidelines PDF, agency deck, screenshot, or website, a daisyUI theme, or a DESIGN.md, including one from Refero Styles. Your agent follows the brand-intake skill and records exactly what your source says, without choosing any brand color itself.</p>
           <p class="hp-muted mt-3">Synthetic Precision then builds light and dark modes and fixes contrast where a color would be hard to read. You get a page that shows every component in your brand, plus a list of anything it adjusted or could not find in your source, for you to approve. The theme stays a draft until you approve it.</p>
           <p class="hp-muted mt-3">Have a second or third brand, such as a product brand beside your company brand? The same skill builds each one in the same project.</p>
           <p class="mt-4"><a class="link" href="index.html#brand_skill">Details for your agent</a></p>
@@ -240,6 +255,20 @@
     </div>
   </section>
 
+  <section class="hp-section" id="designer-workflow" aria-labelledby="designer-workflow-title">
+    <div class="hp-wrap">
+      <p class="hp-eyebrow">Design partners for your agent</p>
+      <h2 id="designer-workflow-title" class="hp-display hp-h2 mt-2">A designer and a brand manager for every agent</h2>
+      <p class="hp-lead mt-4 hp-muted">Point your agent at Synthetic Precision and it works as a designer and a brand manager. It draws on three layers, and when they disagree, your approved brand and Synthetic Precision's rules win.</p>
+      <div class="hp-sov-grid">
+        <div class="hp-sov"><h3 class="hp-h3">Taste: Refero</h3><p class="mt-2 hp-muted"><a class="link" href="https://styles.refero.design/">Refero Styles</a> publishes DESIGN.md files that describe real product styles, and <a class="link" href="https://refero.design/">Refero</a> collects real product screens and flows. Your agent uses them for layout rhythm, hierarchy, and component feel, and can turn a DESIGN.md you supply into your theme.</p></div>
+        <div class="hp-sov"><h3 class="hp-h3">Craft: Impeccable</h3><p class="mt-2 hp-muted"><a class="link" href="https://impeccable.style">Impeccable</a> by Paul Bakaus is a design skill for coding agents. When it is installed, your agent uses its critique, audit, and polish to raise typography, spacing, hierarchy, and motion, within your brand.</p></div>
+        <div class="hp-sov"><h3 class="hp-h3">Brand law: Synthetic Precision</h3><p class="mt-2 hp-muted">Synthetic Precision defines your brand once, builds light and dark modes, checks every interface against your brand rules, and records the rule behind each choice. You approve the result.</p></div>
+      </div>
+      <p class="text-sm hp-muted mt-4">Credits: Refero and Refero Styles (<a class="link" href="https://styles.refero.design/">styles.refero.design</a>, <a class="link" href="https://refero.design/">refero.design</a>) and Impeccable by Paul Bakaus (<a class="link" href="https://github.com/pbakaus/impeccable">github.com/pbakaus/impeccable</a>, Apache-2.0) are independent projects that Synthetic Precision works alongside. Neither is bundled in Synthetic Precision.</p>
+    </div>
+  </section>
+
   <section class="hp-section" id="contribute" aria-labelledby="contribute-title">
     <div class="hp-wrap grid gap-8 lg:grid-cols-2">
       <div>
@@ -264,7 +293,7 @@
 
   <section class="hp-section" aria-label="Facts">
     <div class="hp-wrap hp-facts">
-      <div class="hp-fact"><p class="hp-eyebrow">Version</p><p class="mt-1">1.0.0</p></div>
+      <div class="hp-fact"><p class="hp-eyebrow">Version</p><p class="mt-1">1.1.0</p></div>
       <div class="hp-fact"><p class="hp-eyebrow">License</p><p class="mt-1">Apache-2.0</p></div>
       <div class="hp-fact"><p class="hp-eyebrow">Works with</p><p class="mt-1">Any AI agent</p><p class="mt-1 text-sm hp-muted">Works with any framework daisyUI supports: React, Svelte, Vue, Angular, Next.js and more. <a class="link" href="index.html#frameworks">See the framework guides</a>.</p></div>
       <div class="hp-fact"><p class="hp-eyebrow">Made by</p><p class="mt-1">Scientix.ai Inc.</p></div>

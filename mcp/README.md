@@ -75,6 +75,23 @@ skill at `skills/brand-intake/SKILL.md`.
 that reach outside the process. `build_brand_kit` needs
 `dist/synthetic-precision-engine.css`; run `npm run build:engine` once.
 
+## Brand runtime tools (v1.1)
+
+The runtime turns any harness into a sovereign digital teammate for brand expression and governance (`lib/brand_runtime.mjs`). Node builtins only. Skills are discovered from `skills/<id>/SKILL.md`.
+
+| Tool | What it returns |
+| --- | --- |
+| `get_teammate_manifest { themeId? }` | Role, scope, owner promise, agent contract, sovereignty guarantees, boot sequence, skills catalog, receipt rules, escalation triggers, feedback route, and the active brand with its lineage values. Call first. |
+| `list_skills { surface? }` / `get_skill { skillId }` | The skills catalog and one skill in full with a sha256 to cite. |
+| `list_merch_templates` / `get_merch_spec` | The merch template catalog in `merch/templates.json`: canvas, resolution tag, print size, file rules, collar gaps, keep-outs, safe box, minimums. |
+| `plan_merch_asset { themeId, templateId, substrate }` | Lockup selection with measured contrast against the substrate (3:1 floor), placement, and minimum sizes. |
+| `check_merch_asset { templateId, file \| pngBase64 \| metadata }` | Pre-upload PNG check: chunks and CRCs, size, alpha, sRGB, resolution tag, file size, substrate contrast from decoded pixels, safe inset, tagline voice. |
+| `export_dtcg { themeId, mode? }` | W3C Design Tokens per mode with palette aliases, for Figma variables. |
+| `resolve_brand_brief { briefs, briefId }` | Hierarchical brief inheritance with locks. |
+| `check_expression_guards { elements, ... }` | Required pairings, lifecycle mode locks, audience registers. |
+| `check_portfolio_collision { themeIds }` | Sibling brand color distance. |
+| `get_feedback_template { kind? }` | A feedback email for the human owner to send. The server sends nothing. |
+
 ## Register it
 
 Any MCP-capable client works; it is a standard stdio server. Point the client

@@ -58,7 +58,21 @@ Every interface ships with its record: one JSON file per interface at `sp/record
 
 ## Brand intake
 
-When someone supplies brand guidelines, a deck, an image, a website, or a daisyUI theme, the `brand-intake` skill ([`skills/brand-intake/SKILL.md`](skills/brand-intake/SKILL.md)) turns that source into a complete SP theme and brand kit in the project: the theme manifest, its CSS, a `design.md` that cites its sources, the logo and font files, and a kitchen sink page that shows every component in that brand. A project with several brands holds one folder per brand. The guide is [`docs/brand-intake.md`](docs/brand-intake.md).
+When someone supplies brand guidelines, a deck, an image, a website, a daisyUI theme, or a DESIGN.md (including one from Refero Styles), the `brand-intake` skill ([`skills/brand-intake/SKILL.md`](skills/brand-intake/SKILL.md)) turns that source into a complete SP theme and brand kit in the project: the theme manifest, its CSS, a `design.md` that cites its sources, the logo and font files, and a kitchen sink page that shows every component in that brand. A project with several brands holds one folder per brand. The guide is [`docs/brand-intake.md`](docs/brand-intake.md).
+
+## Designer and brand manager workflow
+
+An agent pointed at Synthetic Precision works as a designer and a brand manager, with three layers:
+
+- **Taste:** [Refero Styles](https://styles.refero.design/) DESIGN.md files, and [Refero](https://refero.design/) with [Refero MCP](https://refero.design/mcp) when connected, for layout rhythm, hierarchy, and real product patterns. A DESIGN.md is a brand intake source.
+- **Craft:** [Impeccable](https://impeccable.style) by Paul Bakaus ([pbakaus/impeccable](https://github.com/pbakaus/impeccable), Apache-2.0), for design critique, audits, and polish, when it is installed.
+- **Brand law:** Synthetic Precision, which defines the brand, checks every interface, and records the rule behind each choice for the brand manager to approve.
+
+When they disagree, the approved brand and Synthetic Precision law win. The sequence is in [`SKILL.md`](SKILL.md#designer-and-brand-manager-workflow).
+
+## Credits
+
+Synthetic Precision works alongside two independent projects and credits them: Refero and Refero Styles by Refero ([styles.refero.design](https://styles.refero.design/), [refero.design](https://refero.design/)), and Impeccable by Paul Bakaus ([impeccable.style](https://impeccable.style), Apache-2.0). Neither is bundled in Synthetic Precision. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Documentation
 

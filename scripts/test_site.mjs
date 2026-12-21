@@ -70,7 +70,8 @@ check("the human page's theme buttons are the built-in themes then the stock exa
 /* ---------- served paths and local links ---------- */
 const served = new Set(Object.keys(files));
 served.add("agents");
-for (const e of readdirSync(join(ROOT, "site/static"))) if (e !== "_headers") served.add(e);
+const listStatic = (d, rel = "") => readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? listStatic(join(d, e.name), rel + e.name + "/") : [rel + e.name]);
+for (const e of listStatic(join(ROOT, "site/static"))) if (e !== "_headers") served.add(e);
 for (const s of schemas) served.add("schemas/" + s.file);
 for (const d of f.docs) { served.add(d.path); check("served doc source exists: " + d.src, existsSync(join(ROOT, d.src))); }
 served.add("catalog.json");

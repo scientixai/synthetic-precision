@@ -86,6 +86,20 @@ check("required failing fixture: an id that encodes a mode is rejected by schema
 check("brief validation: missing primary, unreadable color, unknown role, bad preset each produce a pointer",
   ["/colors/primary", "/colors/secondary", "/colors/modes/light/nope", "/shape/radius"].every((ptr) =>
     validateBrief({ id: "x", name: "X", colors: { secondary: "tomato", modes: { light: { nope: "#000000" } } }, shape: { radius: "wobbly" } }).findings.some((f) => f.pointer === ptr)));
+/* ---------- DESIGN.md intake (Refero Styles compatible) ---------- */
+{
+  const dm = readJson("examples/briefs/example-atelier.brief.json");
+  check("design-md: the DESIGN.md example brief cites its source with kind design-md", dm.sources?.[0]?.kind === "design-md" && existsSync(join(ROOT, dm.sources[0].path)));
+  check("design-md: kind design-md is accepted by the brief schema", validateBriefSchema(dm), JSON.stringify(validateBriefSchema.errors));
+  check("design-md: an unknown source kind is still rejected by the brief schema", !validateBriefSchema({ ...dm, sources: [{ ...dm.sources[0], kind: "design-mdx" }] }));
+  const out = deriveTheme(dm);
+  check("design-md: derive_theme accepts the DESIGN.md brief and yields a manifest the engine accepts", out.valid && manifestErrors(out.manifest).length === 0, out.valid ? manifestErrors(out.manifest).join("; ") : JSON.stringify(out.findings));
+  check("design-md: a single-mode DESIGN.md leaves the other mode derived and reported as a gap", out.valid && out.report.gaps.some((g) => g.field === "colors.modes.dark"));
+  const guide = readJson("mcp/brand_intake.json");
+  check("design-md: the intake guide serves a DESIGN.md mapping that names the design-md source kind", Array.isArray(guide.designMdMapping?.fields) && guide.designMdMapping.fields.length >= 15 && guide.designMdMapping.sourceEntry?.kind === "design-md");
+  check("design-md: no third-party style is bundled with the example", /Fictional/.test(dm.sources[0].rights ?? ""));
+}
+
 check("deriveTheme never throws on garbage", [null, 3, [], {}, { id: "x" }].every((b) => deriveTheme(b).valid === false));
 
 /* ---------- derivation ---------- */
