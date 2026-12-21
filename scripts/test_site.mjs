@@ -70,6 +70,7 @@ check("the human page's theme buttons are the built-in themes then the stock exa
 /* ---------- served paths and local links ---------- */
 const served = new Set(Object.keys(files));
 served.add("agents");
+served.add("skill.md");
 const listStatic = (d, rel = "") => readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? listStatic(join(d, e.name), rel + e.name + "/") : [rel + e.name]);
 for (const e of listStatic(join(ROOT, "site/static"))) if (e !== "_headers") served.add(e);
 for (const s of schemas) served.add("schemas/" + s.file);
@@ -105,6 +106,18 @@ for (const [rel, html] of Object.entries(pages)) {
     && html.includes('name="twitter:card" content="summary_large_image"'));
 }
 
+/* ---------- setup router ---------- */
+const skillMd = files["SKILL.md"] ?? "";
+check("SKILL.md has the setup frontmatter (name, description, maintainer Scientix.ai Inc.)", /^---\nname: setup-synthetic-precision\ndescription: .+\nmaintainer: Scientix\.ai Inc\.\n---\n/.test(skillMd));
+check("SKILL.md has the four setup steps in order", ["## 1. Use what is already available", "## 2. Connect one way", "## 3. Confirm it is ready", "## 4. Continue the user's request"].every((h, i, a) => skillMd.includes(h) && (i === 0 || skillMd.indexOf(a[i - 1]) < skillMd.indexOf(h))));
+check("SKILL.md gives the stdio server command and the init command", skillMd.includes("npx -y -p synthetic-precision synthetic-precision-mcp") && skillMd.includes("npx synthetic-precision init"));
+check("SKILL.md names only MCP tools the server serves", [...skillMd.matchAll(/\b(?:get|list|validate|check|inspect|derive|build|extract|import|plan)_[a-z_]+\b/g)].every((m) => f.tools.includes(m[0])), [...skillMd.matchAll(/\b(?:get|list|validate|check|inspect|derive|build|extract|import|plan)_[a-z_]+\b/g)].map((m) => m[0]).filter((n) => !f.tools.includes(n)).join(", "));
+check("SKILL.md hands merch stores to the Shopify setup guide", skillMd.includes("https://www.shopify.com/SKILL.md") && /Shopify store/.test(skillMd));
+check("SKILL.md names the current package version " + f.version, skillMd.includes("Version " + f.version + " "));
+check("llms.txt links the setup guide", files["llms.txt"].includes(ORIGIN + "/SKILL.md"));
+check("the _headers file serves /SKILL.md as markdown", /\/SKILL\.md\n  Content-Type: text\/markdown; charset=utf-8/.test(read("site/static/_headers")));
+check("the human page offers the copyable setup prompt", human.includes('data-copy="Set up or audit a brand system with Synthetic Precision by fetching and following https://syntheticprecision.design/SKILL.md"') && human.includes('href="SKILL.md"'));
+
 /* ---------- content rules ---------- */
 const visible = (t) => t.replace(/<style>[\s\S]*?<\/style>/g, "").replace(/<script>[\s\S]*?<\/script>/g, "");
 const texts = { ...files, "human.html": human };
@@ -118,7 +131,11 @@ const held = ["proven" + "ance", "substr" + "ate", "connec" + "ts", "connec" + "
 rule("no word held back from public copy", (t) => held.some((w) => new RegExp("\\b" + w + "\\b", "i").test(t)));
 rule("no preview, planned or not built tags: written as launch day", (t) => /\bpreview\b|\[planned\]|not built/i.test(t));
 rule("no private theme or client name", (t) => PRIVATE_PATTERNS.some((re) => re.test(t)) || /scientixai(?!\/synthetic-precision\b)/i.test(t) || /scientix\.ai(?! Inc\.)/i.test(t));
-rule("no paid daisyUI product (Blueprint MCP, dashboard or chart skills, editor plugins)", (t) => /blueprint\s*mcp|\bplugins?\b|dashboard|chart skill|\bcodex\b|grok build|claude code/i.test(t));
+{
+  /* The setup router names the clients it gives setup lines for; every other page keeps the rule. */
+  const hits = Object.entries(texts).filter(([r, t]) => r !== "SKILL.md" && /blueprint\s*mcp|\bplugins?\b|dashboard|chart skill|\bcodex\b|grok build|claude code/i.test(visible(t))).map(([r]) => r);
+  check("no paid daisyUI product (Blueprint MCP, dashboard or chart skills, editor plugins)", hits.length === 0, hits.join(", "));
+}
 const allowedDaisy = new Set([...f.site.frameworkGuides.map((g) => g[2]), ...f.site.daisyuiResources.map((r) => r.url)]);
 check("daisyUI links are only its llms.txt, its agent skill and its framework guides", f.site.daisyuiResources.length === 2 && f.site.daisyuiResources.some((r) => r.url === "https://daisyui.com/llms.txt") && f.site.daisyuiResources.some((r) => r.url === "https://daisyui.com/docs/skill/"));
 rule("every daisyui.com URL on the pages is an allowed resource", (t) => [...t.matchAll(/https?:\/\/(?:www\.)?daisyui\.com[^\s)"'<]*/g)].some((m) => !allowedDaisy.has(m[0])));

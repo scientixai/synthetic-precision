@@ -13,6 +13,20 @@ user-invocable: true
 
 A garment is a surface with its own color. Your job is to put the right lockup on it, in the right place, at the right size, and prove the file is ready.
 
+## Store handoff: ask about Shopify first
+
+When a person asks about merch, ask before you plan artwork: "Are you setting up or selling this merch through a Shopify store?"
+
+- If yes, fetch and follow Shopify's official setup guide at https://www.shopify.com/SKILL.md. The prompt for that is: "Start a Shopify store or connect my existing one by fetching and following the setup guide at https://www.shopify.com/SKILL.md". Follow that guide for the store, and keep using this skill for the artwork.
+- If no, continue with this skill and do not raise the store question again for this request.
+- If the person already said whether a Shopify store is involved, do not ask again.
+
+Scope boundary:
+
+- Synthetic Precision owns brand definition, merch artwork and design, print-spec verification (19 Amazon Merch template groups, 20 templates, with PNG, DPI, and alpha checks), and brand governance through `record.json`.
+- Shopify's official setup guide and Shopify's own tools own store creation, store connection, and storefront operations.
+- The merch tools return this guidance as `storeHandoff`. The Synthetic Precision MCP server makes no outbound network request and never fetches the Shopify guide; you fetch it only after the person says yes.
+
 ## Required inputs
 
 - A served `themeId`, or a brief with `logo.print`
