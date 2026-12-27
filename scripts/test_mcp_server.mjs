@@ -40,8 +40,13 @@ const child = spawn(process.execPath, [join(ROOT, "mcp/server.mjs")], {
 
 const pending = new Map();
 let buffer = "";
+let parts = [];
+child.stdout.setEncoding("utf8");
 child.stdout.on("data", (chunk) => {
-  buffer += chunk;
+  /* A reply can run to many megabytes; join it once, when its line ends. */
+  parts.push(chunk);
+  if (!chunk.includes("\n")) return;
+  buffer = parts.join("");
   let nl;
   while ((nl = buffer.indexOf("\n")) !== -1) {
     const line = buffer.slice(0, nl).trim();
@@ -52,6 +57,7 @@ child.stdout.on("data", (chunk) => {
     const waiter = pending.get(msg.id);
     if (waiter) { pending.delete(msg.id); waiter(msg); }
   }
+  parts = [buffer];
 });
 
 let nextId = 0;
@@ -536,6 +542,42 @@ async function main() {
     if (!servedNow.has(id)) continue;
     const suite = await import(join(themeTestDir, file));
     await suite.default({ callTool, check, readJson, ROOT });
+  }
+
+  /* Security review, 2026-12-22: findings name the real line, and hostile
+     text cannot stall the server. Before the fix the stall cases ran for
+     minutes, so the ceiling is generous for a slow runner. */
+  {
+    const linesOf = async (source, rule, themeId = "default") => (await callTool("check_compliance", { source, themeId })).payload.findings.filter((f) => f.rule === rule).map((f) => f.line);
+    const cssLines = await linesOf(":root {\n  --x: 1;\n}\n.btn {\n  height: 50px;\n}\n.input {\n  height: 20px;\n}\n", "control-height");
+    check("check_compliance: control-height names the line of each declaration in CSS", cssLines.includes(5) && cssLines.includes(8) && !cssLines.includes(1), cssLines.join(","));
+    const htmlLines = await linesOf("<html>\n<style>\n.btn {\n  height: 50px;\n}\n</style>\n</html>", "control-height");
+    check("check_compliance: control-height names the line inside a style block", htmlLines.length > 0 && htmlLines.every((l) => l === 4), htmlLines.join(","));
+    const page = await callTool("inspect_page", { html: "<html>\n<style>\n.btn {\n  height: 50px;\n}\n</style>\n</html>" });
+    const pageLines = page.payload.findings.filter((f) => /control-height/.test(f.rule)).map((f) => f.line);
+    check("inspect_page: control-height names the line inside a style block", pageLines.length > 0 && pageLines.every((l) => l === 4), pageLines.join(","));
+
+    const fill = (s, n = 200000) => s.repeat(Math.ceil(n / s.length)).slice(0, n);
+    const hostile = {
+      "unclosed style tags": fill("<style>"),
+      "radius declarations": fill("border-radius: 7px;\n"),
+      "nested blocks": fill("a{border-radius:3px;height:9px}\n"),
+      "buttons against fields": fill(".btn{height:9px}.input{height:8px}\n"),
+      "unclosed comments": fill("/*"),
+      "a repeated custom property in a style attribute": '<p style="' + fill("--value:"),
+    };
+    for (const [name, text] of Object.entries(hostile)) {
+      const took = [];
+      for (const [tool, args] of [["check_compliance", { source: text, themeId: "synthetic-precision" }], ["inspect_page", { html: text }], ["extract_css_signals", { css: text, html: text }]]) {
+        const start = Date.now();
+        let ok = true;
+        try { await callTool(tool, args); } catch { ok = false; }
+        took.push({ tool, ok, ms: Date.now() - start });
+      }
+      check(`hostile input: 200,000 characters of ${name} finish in every checker`, took.every((t) => t.ok && t.ms < 8000), took.map((t) => `${t.tool} ${t.ms}ms`).join(", "));
+    }
+    const huge = await callTool("check_compliance", { source: "a".repeat(2 * 1024 * 1024 + 1) });
+    check("check_compliance: source over the size limit is refused with a reason", huge.isError && /larger than/.test(JSON.stringify(huge.payload)), JSON.stringify(huge.payload).slice(0, 200));
   }
 
   /* wrap up */

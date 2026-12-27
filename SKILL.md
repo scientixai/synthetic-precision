@@ -53,6 +53,10 @@ The sequence:
 
 For merch and print, follow `skills/merch-print/SKILL.md`. When a person asks about merch, ask whether they are setting up or selling through a Shopify store. If yes, fetch and follow Shopify's official setup guide at https://www.shopify.com/SKILL.md ("Start a Shopify store or connect my existing one by fetching and following the setup guide at https://www.shopify.com/SKILL.md"). Synthetic Precision owns the brand, the merch artwork, print-spec checks, and the record; Shopify's guide and tools own the store.
 
+## Diagrams
+
+For diagrams (architecture, flow, sequence, timeline, charts, and the other diagram-design types), follow `skills/diagram-design/SKILL.md`. Generate the diagram profile for the theme first with `node scripts/diagram_profile.mjs <theme-id | path/to/theme.json> --out <dir>`, start from the generated light or dark template, and check the result with `python3 skills/diagram-design/scripts/self_check.py --offline <file>` and `python3 skills/diagram-design/scripts/verify_geometry.py <file>`. The profile carries the theme's exact light and dark colors, local fonts, and corner radius, plus the Synthetic Precision rules: no eyebrow above titles, flat surfaces, and no brackets on accent edges.
+
 ## Quick orientation
 - **Identity:** Synthetic Precision is the design-system identity. Built-in themes: `default` (daisyUI's stock light and dark, for anyone with no brand yet) and `synthetic-precision` (the product's own brand). Any other theme comes from brand intake.
 - **Consumer contract:** markup carries two attributes, `data-theme="<theme id>"` (for example `data-theme="default"`) and `data-mode="dark|light|system"`. Omitted `data-mode` means `system`. Nest `data-mode` to flip a subtree only.

@@ -20,6 +20,68 @@
    fix is the machine-usable repair instruction.
    ============================================================ */
 
+/* ---------------- linear scanning ----------------
+   Submitted text can be anything, so every scan takes time proportional to
+   its input. These match lib/scan.mjs, which this module cannot import.
+   Change both together. */
+const lineCounter = (source) => {
+  const breaks = [];
+  for (let i = source.indexOf("\n"); i !== -1; i = source.indexOf("\n", i + 1)) breaks.push(i);
+  return (index) => {
+    let lo = 0;
+    let hi = breaks.length;
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (breaks[mid] < index) lo = mid + 1; else hi = mid; }
+    return lo + 1;
+  };
+};
+
+/* Comments blanked with their line breaks kept. An unclosed comment stays. */
+const stripComments = (css) => {
+  const out = [];
+  let at = 0;
+  for (;;) {
+    const open = css.indexOf("/*", at);
+    const close = open === -1 ? -1 : css.indexOf("*/", open + 2);
+    if (close === -1) { out.push(css.slice(at)); return out.join(""); }
+    out.push(css.slice(at, open), css.slice(open, close + 2).replace(/[^\n]/g, " "));
+    at = close + 2;
+  }
+};
+
+/* Every <name ...>body</name> element as { body, bodyStart }. */
+function* elementsIn(source, name) {
+  const open = new RegExp("<" + name + "\\b", "gi");
+  const close = new RegExp("</" + name + ">", "gi");
+  while (open.exec(source) !== null) {
+    const end = source.indexOf(">", open.lastIndex);
+    if (end === -1) return;
+    close.lastIndex = end + 1;
+    const c = close.exec(source);
+    if (!c) return;
+    yield { body: source.slice(end + 1, c.index), bodyStart: end + 1 };
+    open.lastIndex = close.lastIndex;
+  }
+}
+
+/* re.test(line), with a very long line read in overlapping windows. */
+const WINDOW = 4000;
+const OVERLAP = 1000;
+const lineMatches = (re, line) => {
+  re.lastIndex = 0;
+  if (line.length <= WINDOW) return re.test(line);
+  for (let start = 0; ; start += WINDOW - OVERLAP) {
+    const part = line.slice(start, start + WINDOW);
+    const last = start + WINDOW >= line.length;
+    re.lastIndex = 0;
+    let m;
+    while ((m = re.exec(part)) !== null) {
+      if ((start === 0 || m.index > 0) && (last || m.index + m[0].length < part.length)) return true;
+      if (m[0].length === 0) re.lastIndex += 1;
+    }
+    if (last) return false;
+  }
+};
+
 const EMOJI_RE = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]/u;
 
 const finding = (rule, line, text) => ({
@@ -35,10 +97,7 @@ const finding = (rule, line, text) => ({
 
 const runRegexRule = (rule, lines) => {
   const re = new RegExp(rule.pattern, rule.flags.includes("g") ? rule.flags : rule.flags + "g");
-  return lines.flatMap((line, i) => {
-    re.lastIndex = 0;
-    return re.test(line) ? [finding(rule, i + 1, line)] : [];
-  });
+  return lines.flatMap((line, i) => (lineMatches(re, line) ? [finding(rule, i + 1, line)] : []));
 };
 
 /* Like regex, but matched against the whole source so one finding can span
@@ -46,11 +105,11 @@ const runRegexRule = (rule, lines) => {
    the match ends (the offending declaration). */
 const runSourceRegexRule = (rule, source, lines) => {
   const re = new RegExp(rule.pattern, rule.flags.includes("g") ? rule.flags : rule.flags + "g");
+  const lineOf = lineCounter(source);
   const out = [];
   let m;
   while ((m = re.exec(source)) !== null) {
-    const end = m.index + m[0].length;
-    const line = source.slice(0, end).split(/\r?\n/).length;
+    const line = lineOf(m.index + m[0].length);
     out.push(finding(rule, line, lines[line - 1] || ""));
     if (m[0].length === 0) re.lastIndex += 1;
   }
@@ -143,24 +202,44 @@ const toPx = (v) => {
   return (m[2] ?? "px").toLowerCase() === "rem" ? n * 16 : n;
 };
 
-const contextClasses = (source, index) => {
-  const before = source.slice(0, index);
-  const lt = before.lastIndexOf("<");
-  const gt = before.lastIndexOf(">");
-  if (lt > gt) {
-    const end = source.indexOf(">", index);
-    const tag = source.slice(lt, end === -1 ? undefined : end);
-    const m = /\bclass\s*=\s*["']([^"']*)["']/i.exec(tag);
-    return m ? m[1].split(/\s+/).filter(Boolean) : [];
-  }
-  const open = before.lastIndexOf("{");
-  if (open === -1 || before.lastIndexOf("}") > open) return [];
-  const pre = before.slice(0, open);
-  const cut = Math.max(pre.lastIndexOf("}"), pre.lastIndexOf("{"), pre.lastIndexOf(";"));
-  const selector = pre.slice(cut + 1).trim();
-  const subjects = selector.split(",").map((part) => part.trim().split(/\s+|>|\+|~/).filter(Boolean).pop() ?? "");
+/* index -> the classes in scope there. Indexes must not decrease: the
+   position of the nearest tag and block is carried forward, so the source is
+   read once however many declarations it holds. */
+const classContext = (source) => {
+  let at = 0;
+  let lt = -1;
+  let gt = -1;
+  let open = -1;
+  let close = -1;
+  let boundary = -1;
+  let selectorStart = 0;
+  let cachedAt = -1;
+  let cached = [];
+  const remember = (key, read) => { if (cachedAt !== key) { cached = read(); cachedAt = key; } return cached; };
   const classesIn = (s) => [...s.matchAll(/\.([a-zA-Z][a-zA-Z0-9_-]*)/g)].map((m) => m[1]);
-  return unique([...subjects.flatMap(classesIn), ...classesIn(selector)]);
+  return (index) => {
+    for (; at < index; at++) {
+      const ch = source.charCodeAt(at);
+      if (ch === 60) lt = at;
+      else if (ch === 62) gt = at;
+      else if (ch === 123) { selectorStart = boundary + 1; open = at; boundary = at; }
+      else if (ch === 125) { close = at; boundary = at; }
+      else if (ch === 59) boundary = at;
+    }
+    if (lt > gt) {
+      return remember(lt, () => {
+        const end = source.indexOf(">", index);
+        const m = /\bclass\s*=\s*["']([^"']*)["']/i.exec(source.slice(lt, end === -1 ? undefined : end));
+        return m ? m[1].split(/\s+/).filter(Boolean) : [];
+      });
+    }
+    if (open === -1 || close > open) return [];
+    return remember(open, () => {
+      const selector = source.slice(selectorStart, open).trim();
+      const subjects = selector.split(",").map((part) => part.trim().split(/\s+|>|\+|~/).filter(Boolean).pop() ?? "");
+      return unique([...subjects.flatMap(classesIn), ...classesIn(selector)]);
+    });
+  };
 };
 const unique = (xs) => [...new Set(xs)];
 
@@ -168,16 +247,17 @@ const runRadiusRoleRule = (rule, source, lines, ctx) => {
   const roles = rule.roles ?? {};
   const tokenRole = Object.fromEntries(Object.entries(roles).map(([r, s]) => [s.token, r]));
   const out = [];
-  const lineOf = (i) => source.slice(0, i).split(/\r?\n/).length;
+  const lineOf = lineCounter(source);
   const emit = (i, detail) => {
     const line = lineOf(i);
     out.push({ ...finding(rule, line, lines[line - 1] || ""), message: rule.message + " (" + detail + ")" });
   };
+  const classesAt = classContext(source);
   RADIUS_DECL.lastIndex = 0;
   let m;
   while ((m = RADIUS_DECL.exec(source)) !== null) {
-    const raw = m[1].trim().replace(/\s*!important$/i, "");
-    const classes = contextClasses(source, m.index);
+    const raw = m[1].slice(0, 500).trim().replace(/\s*!important$/i, "");
+    const classes = classesAt(m.index);
     const cls = classes.find((c) => Object.hasOwn(rule.classRoles ?? {}, c));
     const role = cls ? rule.classRoles[cls] : null;
     const spec = role ? roles[role] : null;
@@ -239,7 +319,6 @@ const runRadiusRoleRule = (rule, source, lines, ctx) => {
    Size variants (btn-sm, input-lg, h-8 on a btn-xs, and so on) are not
    standard controls and are skipped. Heights that come from classes,
    padding, or the cascade are not visible here; notChecked says so. */
-const stripComments = (s) => s.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, " "));
 
 /* Leaf CSS rules with their start index and enclosing at-rule preludes. */
 const cssBlocks = (css) => {
@@ -255,7 +334,7 @@ const cssBlocks = (css) => {
       seg = i + 1;
     } else if (ch === 125) {
       const f = stack.pop();
-      if (f && !f.child) rules.push({ selector: f.prelude, body: css.slice(f.open + 1, i), index: f.start, context: stack.map((s) => s.prelude) });
+      if (f && !f.child) rules.push({ selector: f.prelude, body: css.slice(f.open + 1, i), index: f.start, bodyStart: f.open + 1, context: stack.slice(-32).map((s) => s.prelude.slice(0, 500)) });
       seg = i + 1;
     }
   }
@@ -314,14 +393,14 @@ const tagAttrs = (tag) => {
 };
 
 const decls = (body) => [...body.matchAll(/(?<![\w-])(--size-field|height|block-size)\s*:\s*([^;{}]+)/gi)]
-  .map((m) => ({ prop: m[1].toLowerCase(), value: m[2].trim(), index: m.index }));
+  .map((m) => ({ prop: m[1].toLowerCase(), value: m[2].slice(0, 500).trim(), index: m.index }));
 
 const STOCK_FIELD = /var\(\s*--size-field\s*,\s*0\.25rem\s*\)/i;
 
 export function controlHeightFindings(rule, source) {
   const css = stripComments(source);
   const lines = source.split(/\r?\n/);
-  const lineOf = (i) => source.slice(0, i).split(/\r?\n/).length;
+  const lineOf = lineCounter(source);
   const out = [];
   const seen = new Set();
   const emit = (i, detail) => {
@@ -365,7 +444,7 @@ export function controlHeightFindings(rule, source) {
   /* CSS rules in <style> blocks or in a CSS source. */
   const styleRanges = [];
   if (/<style\b/i.test(css)) {
-    for (const m of css.matchAll(/<style\b[^<>]*>([\s\S]*?)<\/style>/gi)) styleRanges.push({ start: m.index + m[0].indexOf(">") + 1, text: m[1] });
+    for (const e of elementsIn(css, "style")) styleRanges.push({ start: e.bodyStart, text: e.body });
   } else if (!/<[a-z!/]/i.test(css)) {
     styleRanges.push({ start: 0, text: css });
   }
@@ -395,12 +474,26 @@ export function controlHeightFindings(rule, source) {
     }
   }
 
-  /* Buttons and inputs in one source with different explicit heights. */
-  for (const b of explicit.button) for (const f of explicit.field) {
-    if (b.px !== f.px && b.viewport === f.viewport) {
-      emit(b.at, "button " + b.where + " is " + b.px + "px but input " + f.where + " is " + f.px + "px; they share one height");
-      emit(f.at, "input " + f.where + " is " + f.px + "px but button " + b.where + " is " + b.px + "px; they share one height");
+  /* Buttons and inputs in one source with different explicit heights. Each
+     control is reported once, against the first control it disagrees with. */
+  const firstOther = (list) => {
+    const byViewport = new Map();
+    for (const c of list) {
+      const e = byViewport.get(c.viewport);
+      if (!e) byViewport.set(c.viewport, { first: c, second: null });
+      else if (!e.second && c.px !== e.first.px) e.second = c;
     }
+    return (c) => { const e = byViewport.get(c.viewport); return !e ? null : e.first.px !== c.px ? e.first : e.second; };
+  };
+  const fieldAgainst = firstOther(explicit.field);
+  const buttonAgainst = firstOther(explicit.button);
+  for (const b of explicit.button) {
+    const f = fieldAgainst(b);
+    if (f) emit(b.at, "button " + b.where + " is " + b.px + "px but input " + f.where + " is " + f.px + "px; they share one height");
+  }
+  for (const f of explicit.field) {
+    const b = buttonAgainst(f);
+    if (b) emit(f.at, "input " + f.where + " is " + f.px + "px but button " + b.where + " is " + b.px + "px; they share one height");
   }
   return out;
 }
@@ -446,7 +539,7 @@ const accentInBody = (body) => {
 export function highlightBracketFindings(rule, source) {
   const css = stripComments(source);
   const lines = source.split(/\r?\n/);
-  const lineOf = (i) => source.slice(0, i).split(/\r?\n/).length;
+  const lineOf = lineCounter(source);
   const out = [];
   const flaggedLines = new Set();
   const emit = (i, detail) => {
@@ -459,7 +552,7 @@ export function highlightBracketFindings(rule, source) {
   /* CSS rules: collect per selector what its rules give it. */
   const styleRanges = [];
   if (/<style\b/i.test(css)) {
-    for (const m of css.matchAll(/<style\b[^<>]*>([\s\S]*?)<\/style>/gi)) styleRanges.push({ start: m.index + m[0].indexOf(">") + 1, text: m[1] });
+    for (const e of elementsIn(css, "style")) styleRanges.push({ start: e.bodyStart, text: e.body });
   } else if (!/<[a-z!/]/i.test(css)) {
     styleRanges.push({ start: 0, text: css });
   }

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "brand_id": "example-biotech",
+  "version": "1.0.0",
+  "files": [
+    {
+      "path": "assets/emblem-light.svg",
+      "sha256": "ed2d9098732e16233a98d8522300c6bc79428073d5b2bb268e3c6c1e3191f56b",
+      "bytes": 442,
+      "media_type": "image/svg+xml"
+    },
+    {
+      "path": "css/theme.css",
+      "sha256": "a701cd0194c4d41029e8dfcd0d1181f4301d9b8217458489b79a010603d612c5",
+      "bytes": 18351,
+      "media_type": "text/css"
+    },
+    {
+      "path": "guidelines/design.md",
+      "sha256": "db970297143ec8bba2e8611a811bdcb45eb2f650ea384f219def7a4a019b9552",
+      "bytes": 73,
+      "media_type": "text/markdown"
+    },
+    {
+      "path": "tokens/theme.json",
+      "sha256": "1d2dfe96d930ddd482aeec7557b92bd2cb1e7bc80402c75dc5a58a0679778213",
+      "bytes": 6544,
+      "media_type": "application/json"
+    }
+  ]
+}

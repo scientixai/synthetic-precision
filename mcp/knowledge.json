@@ -65,7 +65,7 @@
     "rules": [
       { "id": "no-external-font", "severity": "error", "kind": "regex", "pattern": "fonts\\.googleapis\\.com|fonts\\.gstatic\\.com", "flags": "gi", "message": "External font service reference.", "fix": "Self-host the theme's typeface locally; the engine forbids external font calls." },
       { "id": "no-cdn", "severity": "error", "kind": "regex", "pattern": "cdn\\.jsdelivr\\.net|unpkg\\.com|cdnjs\\.cloudflare\\.com|@import\\s+url\\(\\s*['\"]?https?:", "flags": "gi", "message": "External CDN / remote @import reference.", "fix": "Vendor or inline the asset; the engine forbids external calls." },
-      { "id": "select-background-shorthand", "severity": "warn", "kind": "source-regex", "pattern": "(?:(?:^|[\\s,{}>+~(])(?:select|\\.select(?:-[\\w-]+)?)(?![\\w-])[^{};]*\\{[^{}]*?|<select\\b[^>]*?\\bstyle\\s*=\\s*[\"'][^\"']*?)(?<![\\w-])background\\s*:", "flags": "gi", "message": "Background shorthand on a select.", "fix": "Use background-color (a longhand) on select and .select. The shorthand resets background-image, background-position, and background-size, which erases the inset select arrow." },
+      { "id": "select-background-shorthand", "severity": "warn", "kind": "source-regex", "pattern": "(?:(?:^|[\\s,{}>+~(])(?:select|\\.select(?:-[\\w-]+)?)(?![\\w-])[^{};]{0,500}\\{[^{}]{0,2000}?|<select\\b[^>]{0,2000}?\\bstyle\\s*=\\s*[\"'][^\"']{0,2000}?)(?<![\\w-])background\\s*:", "flags": "gi", "message": "Background shorthand on a select.", "fix": "Use background-color (a longhand) on select and .select. The shorthand resets background-image, background-position, and background-size, which erases the inset select arrow." },
       {
         "id": "control-height",
         "level": "law",

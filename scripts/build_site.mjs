@@ -283,9 +283,9 @@ function recordLines(f) {
 
 const CONTRIBUTE_LLMS = (f) => [
   "- Issues: open a GitHub issue at https://github.com/scientixai/synthetic-precision/issues and use the issue template that fits: bug, feature, new theme, or docs.",
-  "- Changes: open a pull request. Routine changes go straight to a pull request; propose structural changes first in an issue or in GitHub Discussions.",
-  "- Sign-off: every commit needs a DCO 1.1 sign-off, added with " + code("git commit -s") + ". A pull request check enforces it. There is no CLA.",
-  "- Docs: docs live as Markdown in " + code("docs/") + ", and a pull request carries code and docs together.",
+  "- Changes: maintainers at Scientix.ai Inc. introduce all changes. External pull requests are closed automatically. Report bugs and provide feedback through GitHub Issues.",
+  "- Maintainer sign-off: every maintainer commit needs a DCO 1.1 sign-off, added with " + code("git commit -s") + ". A pull request check enforces it. There is no CLA.",
+  "- Maintainer docs: docs live as Markdown in " + code("docs/") + ", and maintainers keep code and docs in sync.",
   "- Rules: read [CONTRIBUTING.md](https://github.com/scientixai/synthetic-precision/blob/main/CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](https://github.com/scientixai/synthetic-precision/blob/main/CODE_OF_CONDUCT.md).",
   "- Security: report vulnerabilities privately, as described in [SECURITY.md](https://github.com/scientixai/synthetic-precision/blob/main/SECURITY.md). Security and conduct reports go to " + f.site.contact + ".",
 ];
@@ -496,9 +496,9 @@ export function buildAgents(f) {
     "",
     "1. Repository: https://github.com/scientixai/synthetic-precision (Apache-2.0).",
     "2. Issues: open a GitHub issue and use the issue template that fits: bug, feature, new theme, or docs. Include the versions you received, the theme id, and the steps to reproduce.",
-    "3. Changes: read CONTRIBUTING.md. Routine changes go straight to a pull request; propose structural changes first in an issue or in GitHub Discussions.",
-    "4. Sign-off: sign off every commit with " + code("git commit -s") + " (DCO 1.1). A pull request check enforces it. There is no CLA.",
-    "5. Docs: docs live as Markdown in " + code("docs/") + ". Change code and docs in the same pull request. A new component or theme needs its documentation page.",
+    "3. Changes: read CONTRIBUTING.md. Maintainers at Scientix.ai Inc. introduce all changes. External pull requests are closed automatically. Report bugs and provide feedback through GitHub Issues.",
+    "4. Maintainer sign-off: maintainer commits carry a DCO 1.1 sign-off (" + code("git commit -s") + "). There is no CLA.",
+    "5. Maintainer docs: docs live as Markdown in " + code("docs/") + " and ship alongside maintainer code changes.",
     "6. Conduct: follow CODE_OF_CONDUCT.md.",
     "7. Security: do not open a public issue for a vulnerability. Follow SECURITY.md. Security and conduct reports go to " + f.site.contact + ".",
     "",
@@ -665,6 +665,7 @@ default: ${df.index}; modes = light, dark (both built in)
   kitchen_sink: ${ksPath("default")}?mode=light|dark|system
 stock_examples: ${f.stock.length} daisyUI themes imported through \`sp import-daisyui\` and built by brand intake, in light/dark pairs
   import: sp import-daisyui <theme.css> --id <id> --name <name> writes a BrandBrief; sp kit builds the theme and its kitchen sink
+  brand_pack: sp brand-pack pack <src> --brand-id <id> --version <semver> --out <dir>; sp brand-pack verify <dir> [--brand-id <id>] [--version <semver>]
   any_daisyui_theme: bring in any other daisyUI theme the same way
   mode_param: add ?mode=light, ?mode=dark or ?mode=system to any kitchen sink URL
   columns: theme | pair | source mode | generated mode | kitchen sink
@@ -707,9 +708,9 @@ license: Apache-2.0
 issues: github.com/scientixai/synthetic-precision/issues
 issue_templates: bug | feature | new theme | docs
 issue_include: versions you received, theme id, steps to reproduce
-changes: pull request; routine changes direct, structural changes proposed first in an issue or GitHub Discussions
-sign_off: DCO 1.1 on every commit; git commit -s; enforced by a pull request check; no CLA
-docs: Markdown in docs/; one pull request carries code and docs together; a new component or theme needs its documentation page
+changes: maintainer-only; external pull requests are closed automatically; report bugs and provide feedback through GitHub Issues
+maintainer_sign_off: DCO 1.1 on every maintainer commit; git commit -s; no CLA
+maintainer_docs: Markdown in docs/; kept in sync with maintainer code changes
 read: CONTRIBUTING.md, CODE_OF_CONDUCT.md
 security: no public issue for vulnerabilities; follow SECURITY.md
 reports: security and conduct reports to ${f.site.contact}`;

@@ -304,10 +304,11 @@ function listCatalog(args) {
 /* ---------- tools ---------- */
 
 /* Text arguments are capped so one oversized call cannot stall the server. */
-const MAX_TEXT_ARG = 4 * 1024 * 1024;
-const textArg = (value, name) => {
+const MAX_TEXT_ARG = 2 * 1024 * 1024;
+const MAX_PNG_ARG = 4 * 1024 * 1024;
+const textArg = (value, name, max = MAX_TEXT_ARG) => {
   const s = String(value ?? "");
-  if (s.length > MAX_TEXT_ARG) throw new Error(`${name} is larger than ${MAX_TEXT_ARG} characters; send a smaller excerpt.`);
+  if (s.length > max) throw new Error(`${name} is larger than ${max} characters; send a smaller excerpt.`);
   return s;
 };
 
@@ -504,7 +505,7 @@ const TOOLS = {
     },
     handler: (args) => {
       const themeId = String(args?.themeId ?? DEFAULT_THEME_ID);
-      const result = checkCompliance(String(args?.source ?? ""), themeId, knowledge, resolveThemeLaw(themeId) ?? undefined);
+      const result = checkCompliance(textArg(args?.source, "source"), themeId, knowledge, resolveThemeLaw(themeId) ?? undefined);
       return withVersions(themeId, { ...result, notChecked: explainNotChecked(result.notChecked, loadKnownGaps()) });
     },
   },
@@ -763,7 +764,7 @@ const TOOLS = {
         if (!existsSync(p) || !statSync(p).isFile()) throw new Error("File not found: " + p);
         if (statSync(p).size > 64 * 1024 * 1024) throw new Error("The file is larger than 64 MB; no merch template accepts it.");
         bytes = readFileSync(p);
-      } else if (args?.pngBase64) bytes = Buffer.from(textArg(args.pngBase64, "pngBase64"), "base64");
+      } else if (args?.pngBase64) bytes = Buffer.from(textArg(args.pngBase64, "pngBase64", MAX_PNG_ARG), "base64");
       return withVersions(null, { ...checkMerchAsset(loadMerchCatalog(ROOT), { bytes, metadata: args?.metadata, templateId: args?.templateId, substrate: args?.substrate, tagline: args?.tagline, bannedWords: Array.isArray(args?.bannedWords) ? args.bannedWords.slice(0, 200) : [], bannedCharacters: Array.isArray(args?.bannedCharacters) ? args.bannedCharacters.slice(0, 50) : [] }), storeHandoff: MERCH_STORE_HANDOFF });
     },
   },

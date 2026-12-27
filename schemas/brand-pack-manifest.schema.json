@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://syntheticprecision.design/schemas/brand-pack-manifest.schema.json",
+  "title": "Synthetic Precision Brand Pack manifest",
+  "description": "The immutable manifest of one Brand Pack version. See docs/brand-pack-spec.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "brand_id",
+    "version",
+    "sp_version",
+    "files"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "brand_id": {
+      "$ref": "#/$defs/brand"
+    },
+    "version": {
+      "$ref": "#/$defs/semver"
+    },
+    "sp_version": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/semver"
+        }
+      ],
+      "description": "Exact synthetic-precision package version that generated this pack."
+    },
+    "files": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 500,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "sha256",
+          "bytes",
+          "media_type"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "maxLength": 240,
+            "pattern": "^(tokens|css|guidelines|assets|licenses)(/[A-Za-z0-9_](?:[A-Za-z0-9_.-]*[A-Za-z0-9_])?)+(?![\\s\\S])",
+            "description": "Relative path inside the version folder, using forward slashes."
+          },
+          "sha256": {
+            "$ref": "#/$defs/sha256"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 26214400
+          },
+          "media_type": {
+            "enum": [
+              "application/json",
+              "text/css",
+              "text/markdown",
+              "text/plain",
+              "image/svg+xml",
+              "image/png",
+              "image/jpeg",
+              "image/webp",
+              "image/x-icon",
+              "font/woff2",
+              "font/woff",
+              "font/ttf",
+              "font/otf"
+            ]
+          }
+        }
+      },
+      "allOf": [
+        {
+          "contains": {
+            "type": "object",
+            "required": [
+              "path",
+              "media_type"
+            ],
+            "properties": {
+              "path": {
+                "const": "tokens/theme.json"
+              },
+              "media_type": {
+                "const": "application/json"
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "type": "object",
+            "required": [
+              "path",
+              "media_type"
+            ],
+            "properties": {
+              "path": {
+                "const": "css/theme.css"
+              },
+              "media_type": {
+                "const": "text/css"
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "type": "object",
+            "required": [
+              "path",
+              "media_type"
+            ],
+            "properties": {
+              "path": {
+                "const": "guidelines/design.md"
+              },
+              "media_type": {
+                "const": "text/markdown"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "semver": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})(?![\\s\\S])",
+      "description": "Stable semantic version, without a leading v, prerelease, or build metadata."
+    },
+    "brand": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 63,
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*(?![\\s\\S])"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])",
+      "description": "SHA-256 of the exact stored bytes, as 64 lowercase hexadecimal characters."
+    }
+  }
+}

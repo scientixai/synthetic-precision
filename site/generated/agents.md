@@ -207,9 +207,9 @@ If your human asks you to report a problem or contribute a change to Synthetic P
 
 1. Repository: https://github.com/scientixai/synthetic-precision (Apache-2.0).
 2. Issues: open a GitHub issue and use the issue template that fits: bug, feature, new theme, or docs. Include the versions you received, the theme id, and the steps to reproduce.
-3. Changes: read CONTRIBUTING.md. Routine changes go straight to a pull request; propose structural changes first in an issue or in GitHub Discussions.
-4. Sign-off: sign off every commit with `git commit -s` (DCO 1.1). A pull request check enforces it. There is no CLA.
-5. Docs: docs live as Markdown in `docs/`. Change code and docs in the same pull request. A new component or theme needs its documentation page.
+3. Changes: read CONTRIBUTING.md. Maintainers at Scientix.ai Inc. introduce all changes. External pull requests are closed automatically. Report bugs and provide feedback through GitHub Issues.
+4. Maintainer sign-off: maintainer commits carry a DCO 1.1 sign-off (`git commit -s`). There is no CLA.
+5. Maintainer docs: docs live as Markdown in `docs/` and ship alongside maintainer code changes.
 6. Conduct: follow CODE_OF_CONDUCT.md.
 7. Security: do not open a public issue for a vulnerability. Follow SECURITY.md. Security and conduct reports go to hello@syntheticprecision.design.
 

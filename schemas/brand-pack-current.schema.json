@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://syntheticprecision.design/schemas/brand-pack-current.schema.json",
+  "title": "Synthetic Precision Brand Pack current pointer",
+  "description": "The mutable CURRENT.json pointer at the root of one brand. See docs/brand-pack-spec.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "brand_id",
+    "version",
+    "manifest_sha256",
+    "published_at",
+    "published_by"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "brand_id": {
+      "$ref": "#/$defs/brand"
+    },
+    "version": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/semver"
+        }
+      ],
+      "description": "Active version. Resolves to the sibling folder v<version>/."
+    },
+    "manifest_sha256": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/sha256"
+        }
+      ],
+      "description": "SHA-256 of the exact bytes of v<version>/manifest.json."
+    },
+    "published_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z(?![\\s\\S])",
+      "description": "ISO-8601 publication time in UTC."
+    },
+    "published_by": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^\\S(?:[^\\u0000-\\u001f\\u007f]*\\S)?(?![\\s\\S])",
+      "description": "Identifier of the human brand owner or the delegated publisher acting for that owner."
+    },
+    "previous_version": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/semver"
+        }
+      ],
+      "description": "Version that was active immediately before this pointer update. Omitted for the first release."
+    },
+    "release_notes": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "pattern": "\\S"
+    }
+  },
+  "$defs": {
+    "semver": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})(?![\\s\\S])",
+      "description": "Stable semantic version, without a leading v, prerelease, or build metadata."
+    },
+    "brand": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 63,
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*(?![\\s\\S])"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])",
+      "description": "SHA-256 of the exact stored bytes, as 64 lowercase hexadecimal characters."
+    }
+  }
+}

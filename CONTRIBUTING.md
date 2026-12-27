@@ -1,25 +1,54 @@
-# Contributing to Synthetic Precision
+# Participating in Synthetic Precision
 
-Thank you for helping improve Synthetic Precision. This guide covers how to report a problem, propose a change, and sign off your commits.
+Synthetic Precision is open source software licensed under the [Apache License 2.0](LICENSE). Maintainers at Scientix.ai Inc. develop and maintain the project and introduce all changes to the codebase.
 
-## Code of conduct
+## Maintainer-only changes
 
-Everyone who takes part follows the [code of conduct](CODE_OF_CONDUCT.md).
+The project does not accept pull requests from people who are not maintainers. Pull requests from external authors are closed automatically. The project also does not accept unsolicited proposals for code changes through issues, discussions, email, or any other channel.
 
-## Report a problem
+Anyone may use, audit, and fork the code under the terms of the Apache License 2.0. See [GOVERNANCE.md](GOVERNANCE.md) for how maintainers make decisions.
 
-Open a [GitHub issue](https://github.com/scientixai/synthetic-precision/issues) and use the issue form that fits: bug, feature, new theme, or docs. Include the versions you received, the theme id, and the steps to reproduce.
+## How to participate
 
-Do not open a public issue for a security vulnerability. Follow [SECURITY.md](SECURITY.md) instead.
+Technical reports and feedback help the maintainers improve Synthetic Precision. You can participate by:
 
-## Propose a change
+- Submitting clear bug reports and minimal reproductions.
+- Reporting the results of visual testing and accessibility testing.
+- Providing feedback on the design system, components, themes, and design tokens.
+- Discussing relevant standards in [GitHub Discussions](https://github.com/scientixai/synthetic-precision/discussions).
+- Reporting security vulnerabilities privately, as described in [SECURITY.md](SECURITY.md). Do not open a public issue for a security vulnerability.
 
-- **Routine changes** go straight to a pull request. Examples are a bug fix, a documentation fix, a test, or a small improvement that does not change the engine contract.
-- **Structural changes** are proposed first in an issue or in [GitHub Discussions](https://github.com/scientixai/synthetic-precision/discussions), before you write the code. Examples are a change to the engine contract, a schema, the catalog contract, the record format, or a built-in theme's law. See [GOVERNANCE.md](GOVERNANCE.md).
+Use [GitHub Issues](https://github.com/scientixai/synthetic-precision/issues) and select the issue form that fits your report.
 
-## Work on a pull request
+## Issue policy
 
-1. Fork the repository and create a branch from `main`.
+- Open one issue per bug or topic.
+- Search existing issues before opening a new one. If an issue already describes the same problem, add any new technical information to that issue.
+- For a bug, include the steps to reproduce it, a minimal reproduction when possible, and your environment: the Synthetic Precision version, the theme and mode, and the relevant browser, framework, Node.js version, or operating system.
+- Describe the expected behavior and the actual behavior.
+- Do not open support tickets for problems in a local environment when the continuous integration checks pass. Investigate the local environment first.
+- Keep comments technical and relevant to the issue. Do not add comments that provide no new information.
+
+## Language policy
+
+The following rules apply to documentation, code comments, commit messages, and user interface strings, including diagnostic messages:
+
+- Use American English and proper spelling, grammar, and punctuation.
+- Use sentence case for headings and labels, preserving the capitalization of proper names.
+- Write dates in ISO 8601 format, for example 2026-12-26.
+- Write in an authoritative, technical tone. Do not use idioms, slang, sarcasm, or filler.
+
+## Scope and conduct
+
+Everyone who takes part follows the [code of conduct](CODE_OF_CONDUCT.md). The project welcomes participation from anyone who respects this environment.
+
+Discussions in project spaces remain strictly focused on brand definition, visual design systems, and brand governance. The project does not take positions on subjects outside this scope and is not a platform for promoting unrelated causes.
+
+The maintainers reserve the right to reject issues and other interactions that appear to be made in bad faith. Participants who engage in brigading or harassment will be banned from the project.
+
+## Maintainer workflow
+
+1. Create a branch from `main`.
 2. Install dependencies and run the checks:
 
    ```sh
@@ -30,13 +59,13 @@ Do not open a public issue for a security vulnerability. Follow [SECURITY.md](SE
    npm run generate -- --check
    ```
 
-   Run the test suites listed in `package.json` that cover your change. Every check must pass before review.
+   Run the test suites listed in `package.json` that cover the change. Every check must pass before review.
 3. Change code and documentation in the same pull request. Documentation is Markdown in `docs/`. A new component or theme needs its documentation page.
 4. Never edit generated files by hand. `npm run generate` rebuilds them from the theme manifests.
 5. A released catalog entry or theme version is immutable. New behavior means a new version.
 6. Fill in the pull request template.
 
-## Sign off your commits (DCO)
+## Sign off commits (DCO)
 
 Synthetic Precision uses the [Developer Certificate of Origin 1.1](https://developercertificate.org/) and no contributor license agreement. Every commit must carry a sign-off line that matches the commit author:
 

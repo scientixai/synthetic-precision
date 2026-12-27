@@ -1,0 +1,221 @@
+{
+  "themeVersion": 1,
+  "name": "example-biotech",
+  "daisyuiVersion": "5.7.16",
+  "raw": {
+    "ink-navy": "#0b1f3a",
+    "signal-cobalt": "#1e40af",
+    "cobalt-light": "#7da2ff",
+    "assay-terracotta": "#b4441c",
+    "terracotta-light": "#f59e6b",
+    "alabaster": "#f5f3ef",
+    "slate-mist": "#dce3ee"
+  },
+  "modes": {
+    "light": {
+      "color-scheme": "light",
+      "semantic": {
+        "background": "{raw.alabaster}",
+        "surface": "{raw.alabaster}",
+        "surface-raised": "{raw.alabaster}",
+        "surface-muted": "#e1dfdb",
+        "surface-secondary": "#eeece8",
+        "surface-bright": "{raw.alabaster}",
+        "surface-container-lowest": "{raw.alabaster}",
+        "surface-container-low": "#eeece8",
+        "surface-container": "#e8e6e2",
+        "surface-container-high": "#e1dfdb",
+        "surface-container-highest": "#d9d7d3",
+        "on-surface": "{raw.ink-navy}",
+        "text-primary": "{raw.ink-navy}",
+        "text-strong": "#04070f",
+        "text-body": "#39404a",
+        "on-surface-variant": "#39404a",
+        "text-muted": "#5c646f",
+        "text-faint": "rgba(11 31 58 / 0.45)",
+        "outline": "#71706c",
+        "outline-variant": "#c1bfbb",
+        "border": "#c7c5c1",
+        "border-subtle": "rgba(11 31 58 / 0.14)",
+        "border-faint": "rgba(11 31 58 / 0.07)",
+        "accent": "{raw.signal-cobalt}",
+        "primary": "{raw.signal-cobalt}",
+        "border-accent": "{raw.signal-cobalt}",
+        "ring": "{raw.signal-cobalt}",
+        "accent-foreground": "#ffffff",
+        "text-on-accent": "#ffffff",
+        "primary-foreground": "#ffffff",
+        "text-accent": "{raw.signal-cobalt}",
+        "accent-ink": "{raw.signal-cobalt}",
+        "text-secondary": "{raw.assay-terracotta}",
+        "secondary-ink": "{raw.assay-terracotta}",
+        "error": "#cc3336",
+        "on-error": "#ffffff",
+        "success": "#168b49",
+        "warning": "#f2b036"
+      },
+      "daisyui": {
+        "base-100": "{raw.alabaster}",
+        "base-200": "#eeece8",
+        "base-300": "#e8e6e2",
+        "base-content": "{raw.ink-navy}",
+        "primary": "{raw.signal-cobalt}",
+        "primary-content": "#ffffff",
+        "secondary": "{raw.assay-terracotta}",
+        "secondary-content": "#ffffff",
+        "accent": "{raw.signal-cobalt}",
+        "accent-content": "#ffffff",
+        "neutral": "{raw.ink-navy}",
+        "neutral-content": "#ffffff",
+        "info": "#1c7abb",
+        "info-content": "#ffffff",
+        "success": "#168b49",
+        "success-content": "#000f03",
+        "warning": "#f2b036",
+        "warning-content": "#201300",
+        "error": "#cc3336",
+        "error-content": "#ffffff"
+      }
+    },
+    "dark": {
+      "color-scheme": "dark",
+      "semantic": {
+        "background": "{raw.ink-navy}",
+        "surface": "{raw.ink-navy}",
+        "surface-raised": "#152945",
+        "surface-muted": "#192e4a",
+        "surface-secondary": "#102440",
+        "surface-bright": "#283e5b",
+        "surface-container-lowest": "#051832",
+        "surface-container-low": "#102440",
+        "surface-container": "#152945",
+        "surface-container-high": "#192e4a",
+        "surface-container-highest": "#203551",
+        "on-surface": "{raw.alabaster}",
+        "text-primary": "{raw.alabaster}",
+        "text-strong": "#fafcff",
+        "text-body": "#bfc8d5",
+        "on-surface-variant": "#bfc8d5",
+        "text-muted": "#979fab",
+        "text-faint": "rgba(245 243 239 / 0.5)",
+        "outline": "#7b94b6",
+        "outline-variant": "#334867",
+        "border": "#2e4361",
+        "border-subtle": "rgba(245 243 239 / 0.1)",
+        "border-faint": "rgba(245 243 239 / 0.06)",
+        "accent": "{raw.cobalt-light}",
+        "primary": "{raw.cobalt-light}",
+        "border-accent": "{raw.cobalt-light}",
+        "ring": "{raw.cobalt-light}",
+        "accent-foreground": "#091431",
+        "text-on-accent": "#091431",
+        "primary-foreground": "#091431",
+        "text-accent": "{raw.cobalt-light}",
+        "accent-ink": "{raw.cobalt-light}",
+        "text-secondary": "{raw.terracotta-light}",
+        "secondary-ink": "{raw.terracotta-light}",
+        "error": "#ff958d",
+        "on-error": "#2c0807",
+        "success": "#6ad18a",
+        "warning": "#ffbd4a"
+      },
+      "daisyui": {
+        "base-100": "{raw.ink-navy}",
+        "base-200": "#102440",
+        "base-300": "#152945",
+        "base-content": "{raw.alabaster}",
+        "primary": "{raw.cobalt-light}",
+        "primary-content": "#091431",
+        "secondary": "{raw.terracotta-light}",
+        "secondary-content": "#280d00",
+        "accent": "{raw.cobalt-light}",
+        "accent-content": "#091431",
+        "neutral": "{raw.ink-navy}",
+        "neutral-content": "#ffffff",
+        "info": "#71bfff",
+        "info-content": "#00182b",
+        "success": "#6ad18a",
+        "success-content": "#001d09",
+        "warning": "#ffbd4a",
+        "warning-content": "#201300",
+        "error": "#ff958d",
+        "error-content": "#2c0807"
+      }
+    }
+  },
+  "typography": {
+    "sans": "IBM Plex Sans",
+    "roles": {
+      "display-lg": {
+        "size": "56px",
+        "mobileSize": "36px",
+        "weight": 600,
+        "lineHeight": 1.05,
+        "tracking": "-0.025em"
+      },
+      "headline-lg": {
+        "size": "36px",
+        "mobileSize": "26px",
+        "weight": 600,
+        "lineHeight": 1.1,
+        "tracking": "-0.015em"
+      },
+      "headline-md": {
+        "size": "24px",
+        "weight": 600,
+        "lineHeight": 1.2
+      },
+      "body-lg": {
+        "size": "18px",
+        "weight": 400,
+        "lineHeight": 1.6
+      },
+      "body-md": {
+        "size": "16px",
+        "weight": 400,
+        "lineHeight": 1.6
+      },
+      "label-md": {
+        "size": "14px",
+        "weight": 500,
+        "lineHeight": 1.2
+      },
+      "label-sm": {
+        "size": "12px",
+        "weight": 600,
+        "lineHeight": 1.2
+      }
+    },
+    "mono": "IBM Plex Mono"
+  },
+  "spacing": {
+    "basePx": 4,
+    "containerPx": 1152,
+    "containerWidePx": 1280,
+    "measurePx": 672,
+    "gutterPx": 16,
+    "sectionPx": 64,
+    "density": "default"
+  },
+  "radius": {
+    "selector": "4px",
+    "field": "4px",
+    "box": "4px",
+    "full": "circles-only"
+  },
+  "elevation": {
+    "model": "flat",
+    "borderWidthPx": 1,
+    "depth": 0,
+    "noise": 0
+  },
+  "motion": {
+    "profile": "standard",
+    "durationMs": 200,
+    "scaleOnPress": false
+  },
+  "motifs": {},
+  "assets": {
+    "logos": "assets/logos/"
+  }
+}

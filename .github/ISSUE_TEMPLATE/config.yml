@@ -3,6 +3,6 @@ contact_links:
   - name: Security report
     url: https://github.com/scientixai/synthetic-precision/security/advisories/new
     about: Report a vulnerability privately. Do not open a public issue. You can also email hello@syntheticprecision.design.
-  - name: Questions and proposals
+  - name: Questions and feedback
     url: https://github.com/scientixai/synthetic-precision/discussions
-    about: Ask a question or propose a structural change in GitHub Discussions.
+    about: Ask a question or discuss design systems, tokens, and standards in GitHub Discussions.

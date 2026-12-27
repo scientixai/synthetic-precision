@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "brand_id": "example-biotech",
+  "version": "1.0.0",
+  "manifest_sha256": "cc1f461e024489ba341d4514d7a2b4f8d998ea7f4ab5330a04ff6bf99e8495cd",
+  "published_at": "2026-12-26T17:00:00Z",
+  "published_by": "brand-owner@example.com"
+}
