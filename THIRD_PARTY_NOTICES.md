@@ -509,6 +509,44 @@ Refero Styles publishes AI-readable DESIGN.md files for real product website sty
 
 Impeccable is a design skill for coding agents, with review commands such as critique, audit, and polish, and a detector for common AI design tells. Synthetic Precision names it as an optional craft companion in its agent workflow. No Impeccable code or text is included in this repository.
 
+## Bundled skills
+
+### diagram-design (MIT)
+
+- Author: Cathryn Lavery
+- Source: https://github.com/cathrynlavery/diagram-design
+- Version: 2.6 (commit `70eafe3b5ab4637a3a6fb6a18b5dc1d4f961c3bc`)
+- License: MIT License, Copyright (c) 2025 Cathryn Lavery
+- Used in: `skills/diagram-design/`
+
+`skills/diagram-design/` adapts the diagram-design agent skill for Synthetic Precision themes. It includes the type and layout references (`references/type-*.md`, `primitives-core.md`, `layout-budget.md`, `semantic-patterns.md`, `output-spec.md`, `primitive-annotation.md`), edited only to note the bundle and to mark links to upstream files that are not included, and three local check scripts (`scripts/self_check.py`, `scripts/verify_geometry.py`, and `scripts/verify-contrast.py`, the last from the upstream repository's `scripts/` folder), copied unchanged. `SKILL.md`, `references/style-guide.md`, and the generated profiles and templates in `assets/` are Synthetic Precision adaptations. The upstream icon gallery, example gallery, presets, export and import helpers, issue reporter, MCP server, and plugin manifests are not included, so none of their third-party icon licenses apply here. No font file from upstream is included.
+
+The MIT License text is reproduced in `skills/diagram-design/LICENSE`:
+
+```
+MIT License
+
+Copyright (c) 2025 Cathryn Lavery
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
 ## Trademarks
 
 daisyUI and Tailwind CSS are names of their respective owners. They are used here only to describe what Synthetic Precision is built on. See `TRADEMARKS.md` for the Synthetic Precision names and marks.

@@ -27,6 +27,7 @@
     "styles.css",
     "catalog.json",
     "*.schema.json",
+    "schemas/",
     "assets/",
     "bin/",
     "daisyui/",
@@ -35,6 +36,7 @@
     "docs/",
     "kitchen-sink/",
     "lib/",
+    "scripts/diagram_profile.mjs",
     "mcp/",
     "merch/",
     "skills/",
@@ -78,7 +80,10 @@
     "build:site": "node scripts/build_site.mjs",
     "assemble:site": "node scripts/build_site.mjs --out dist/site",
     "test:site": "node scripts/test_site.mjs",
-    "test:brand-runtime": "node scripts/test_brand_runtime.mjs"
+    "test:brand-runtime": "node scripts/test_brand_runtime.mjs",
+    "diagram:profile": "node scripts/diagram_profile.mjs",
+    "test:brand-pack": "node scripts/test_brand_pack.mjs",
+    "test:diagram-design": "node scripts/test_diagram_design.mjs"
   },
   "bin": {
     "synthetic-precision-mcp": "mcp/server.mjs",

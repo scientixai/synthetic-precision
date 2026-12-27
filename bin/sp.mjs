@@ -19,7 +19,11 @@
    sp merch list [--vendor <v>] [--product <p>] | spec <templateId> | plan <templateId> --theme <id> --substrate <hex|light|dark|heather> | check <file.png> --template <id>
        Merch and print templates, lockup planning, and the PNG pre-upload check.
    sp export dtcg --theme <id> [--mode light|dark|both]
-       W3C Design Tokens JSON per mode. */
+       W3C Design Tokens JSON per mode.
+   sp brand-pack pack <source-dir> --brand-id <id> --version <semver> --out <dir> [--published-by <actor>] [--previous-version <semver>] [--release-notes <text>] [--json]
+       Package a settled brand into an immutable Brand Pack version with SHA-256 manifest and CURRENT.json.
+   sp brand-pack verify <brand-dir> [--brand-id <id>] [--version <semver>] [--manifest-sha256 <hex>] [--json]
+       Verify a local Brand Pack fail-closed against its schemas, pointer, inventory, and SHA-256 hashes. */
 
 import { readFileSync, existsSync } from "node:fs";
 import { dirname, resolve, join } from "node:path";
@@ -32,6 +36,7 @@ import { fetchSiteCss } from "../lib/fetch_site.mjs";
 import { validateThemeManifest } from "../mcp/validators.gen.mjs";
 import { runInit, formatText, toJson } from "../lib/init.mjs";
 import { listSkills, getSkill, loadMerchCatalog, listMerchTemplates, getMerchSpec, planMerchAsset, checkMerchAsset, exportDtcg } from "../lib/brand_runtime.mjs";
+import { packBrandPack, verifyBrandPack, defaultSpVersion } from "../lib/brand_pack.mjs";
 
 const PKG_ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 
@@ -127,8 +132,46 @@ try {
     const mf = join(PKG_ROOT, "themes", id + ".theme.json");
     const manifest = existsSync(mf) ? JSON.parse(readFileSync(mf, "utf8")) : null;
     console.log(JSON.stringify(exportDtcg({ themeId: id, manifest, generated, mode: flags.mode }), null, 2));
+  } else if (command === "brand-pack") {
+    const sub = args[0];
+    if (sub === "pack") {
+      if (!args[1]) die("Usage: sp brand-pack pack <source-dir> --brand-id <id> --version <semver> --out <dir> [--published-by <actor>] [--previous-version <semver>] [--release-notes <text>] [--json]");
+      const out = await packBrandPack({
+        sourceDir: args[1],
+        brandId: flags["brand-id"],
+        version: flags.version,
+        outDir: flags.out,
+        spVersion: flags["sp-version"] ?? defaultSpVersion(),
+        publishedBy: flags["published-by"] ?? "brand-owner",
+        publishedAt: flags["published-at"],
+        previousVersion: flags["previous-version"],
+        releaseNotes: flags["release-notes"],
+      });
+      if (flags.json) console.log(JSON.stringify(out, null, 2));
+      else console.log(`Packed ${out.brand_id} v${out.version} (${out.files} files) manifest_sha256=${out.manifest_sha256}`);
+    } else if (sub === "verify") {
+      if (!args[1]) die("Usage: sp brand-pack verify <brand-dir> [--brand-id <id>] [--version <semver>] [--manifest-sha256 <hex>] [--json]");
+      try {
+        const out = await verifyBrandPack({
+          brandDir: args[1],
+          brandId: flags["brand-id"],
+          version: flags.version,
+          manifestSha256: flags["manifest-sha256"],
+        });
+        if (flags.json) console.log(JSON.stringify(out, null, 2));
+        else console.log(`Verified ${out.brand_id} v${out.version} (${out.mode}, ${out.files} files) manifest_sha256=${out.manifest_sha256}`);
+      } catch (err) {
+        if (flags.json) {
+          console.error(JSON.stringify({ status: "failed", code: err.code ?? "error", message: err.message }, null, 2));
+          process.exit(1);
+        }
+        throw err;
+      }
+    } else {
+      die("Usage: sp brand-pack pack <source-dir> --brand-id <id> --version <semver> --out <dir> | sp brand-pack verify <brand-dir> [--brand-id <id>] [--version <semver>] [--manifest-sha256 <hex>] [--json]");
+    }
   } else {
-    console.log("Synthetic Precision\n\n  sp init [--project <dir>] [--theme <default|synthetic-precision>] [--dry-run] [--json] [--force]\n  sp kit <brief.json> [--project <dir>] [--out <dir>] [--no-index] [--link-engine] [--overwrite-approved]\n  sp derive <brief.json>\n  sp signals <url | file.css | file.html>\n  sp import-daisyui <theme.css> [more.css] [--id <id>] [--name <name>]\n  sp skills list|show <id>\n  sp merch list|spec|plan|check\n  sp export dtcg --theme <id> [--mode light|dark|both]");
+    console.log("Synthetic Precision\n\n  sp init [--project <dir>] [--theme <default|synthetic-precision>] [--dry-run] [--json] [--force]\n  sp kit <brief.json> [--project <dir>] [--out <dir>] [--no-index] [--link-engine] [--overwrite-approved]\n  sp derive <brief.json>\n  sp signals <url | file.css | file.html>\n  sp import-daisyui <theme.css> [more.css] [--id <id>] [--name <name>]\n  sp skills list|show <id>\n  sp merch list|spec|plan|check\n  sp export dtcg --theme <id> [--mode light|dark|both]\n  sp brand-pack pack <source-dir> --brand-id <id> --version <semver> --out <dir> [--published-by <actor>] [--previous-version <semver>] [--release-notes <text>] [--json]\n  sp brand-pack verify <brand-dir> [--brand-id <id>] [--version <semver>] [--manifest-sha256 <hex>] [--json]");
     process.exit(command ? 1 : 0);
   }
 } catch (e) {

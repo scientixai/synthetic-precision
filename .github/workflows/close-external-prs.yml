@@ -1,0 +1,95 @@
+name: Close external pull requests
+
+on:
+  pull_request_target:
+    types: [opened, reopened]
+
+permissions:
+  pull-requests: write
+
+concurrency:
+  group: close-external-prs-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  close-external:
+    if: github.repository == 'scientixai/synthetic-precision'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    steps:
+      # This workflow uses only event metadata and the GitHub API.
+      # It does not check out or execute code from the pull request.
+      - name: Close pull requests from non-maintainers
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const repo = context.repo;
+            const author = pr.user;
+            const login = (author && author.login ? author.login : "").toLowerCase();
+
+            const allowedAssociations = ["OWNER", "MEMBER", "COLLABORATOR"];
+            // GitHub can report a private organization member as CONTRIBUTOR.
+            // Match known maintainers and trusted bots by their immutable account IDs.
+            const trustedAccounts = [
+              { login: "bo-lora", id: 219624639, type: "User" },
+              { login: "webmaster-gilfoyle[bot]", id: 342526422, type: "Bot" },
+              { login: "phoebe-buffay-vd[bot]", id: 342596691, type: "Bot" }
+            ];
+
+            let allowed = allowedAssociations.includes(pr.author_association);
+            if (!allowed && author) {
+              allowed = trustedAccounts.some((account) =>
+                account.login === login && account.id === author.id && account.type === author.type
+              );
+            }
+
+            if (!allowed && author && author.type === "User") {
+              try {
+                const { data } = await github.rest.repos.getCollaboratorPermissionLevel({
+                  ...repo,
+                  username: author.login
+                });
+                allowed = data.permission === "admin" || data.permission === "write";
+              } catch (error) {
+                if (error.status !== 404) throw error;
+              }
+            }
+
+            if (allowed) {
+              core.info("The pull request author is a maintainer or a trusted automation account.");
+              return;
+            }
+
+            const { data: current } = await github.rest.pulls.get({
+              ...repo,
+              pull_number: pr.number
+            });
+            if (current.state !== "open") return;
+
+            const base = context.serverUrl + "/" + repo.owner + "/" + repo.repo;
+            const body = [
+              "Thank you for your interest in Synthetic Precision.",
+              "",
+              "Maintainers at Scientix.ai Inc. introduce all changes to this repository. This pull request is being closed because the project does not accept pull requests from non-maintainers.",
+              "",
+              "You are welcome to report bugs, share minimal reproductions, or provide testing and design feedback in [Issues](" + base + "/issues). Please read [CONTRIBUTING.md](" + base + "/blob/main/CONTRIBUTING.md) for details.",
+              "",
+              "You may continue to use, audit, and fork Synthetic Precision under the Apache License 2.0."
+            ].join("\n");
+
+            try {
+              await github.rest.issues.createComment({
+                ...repo,
+                issue_number: pr.number,
+                body
+              });
+            } finally {
+              await github.rest.pulls.update({
+                ...repo,
+                pull_number: pr.number,
+                state: "closed"
+              });
+            }

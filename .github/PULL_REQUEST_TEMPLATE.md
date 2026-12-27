@@ -1,3 +1,5 @@
+<!-- Maintainer pull requests only. Synthetic Precision does not accept external pull requests. External participants report bugs and provide feedback through Issues. See CONTRIBUTING.md. -->
+
 ## What this changes
 
 <!-- Describe the change and why it is needed. Link the issue or discussion. -->

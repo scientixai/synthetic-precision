@@ -60,6 +60,26 @@ Every interface ships with its record: one JSON file per interface at `sp/record
 
 When someone supplies brand guidelines, a deck, an image, a website, a daisyUI theme, or a DESIGN.md (including one from Refero Styles), the `brand-intake` skill ([`skills/brand-intake/SKILL.md`](skills/brand-intake/SKILL.md)) turns that source into a complete SP theme and brand kit in the project: the theme manifest, its CSS, a `design.md` that cites its sources, the logo and font files, and a kitchen sink page that shows every component in that brand. A project with several brands holds one folder per brand. The guide is [`docs/brand-intake.md`](docs/brand-intake.md).
 
+## Brand Pack distribution
+
+Once a brand is settled, teams and their AI agents can share the exact same version without requiring GitHub for business users. A Brand Pack is a portable folder containing immutable version directories (`v1.0.0/`, `v1.0.1/`), a SHA-256 `manifest.json` per version, and one `CURRENT.json` pointer at the brand root.
+
+Brand Packs work across business drives (Google Drive, OneDrive or SharePoint, Dropbox), cloud object storage (S3 or Cloudflare R2, Azure Blob Storage, Google Cloud Storage), and Git (GitHub, GitLab, generic Git).
+
+Package and verify packs deterministically with the CLI (never hand-hashing in an LLM):
+
+```sh
+npx synthetic-precision brand-pack pack ./my-brand-source \
+  --brand-id acme-lab \
+  --version 1.0.0 \
+  --out ./acme-lab-pack \
+  --published-by "brand-owner@example.com"
+
+npx synthetic-precision brand-pack verify ./acme-lab-pack --brand-id acme-lab
+```
+
+The specification is [`docs/brand-pack-spec.md`](docs/brand-pack-spec.md), the schemas are in [`schemas/`](schemas/), and the agent sync workflow is [`skills/brand-pack-sync/SKILL.md`](skills/brand-pack-sync/SKILL.md).
+
 ## Designer and brand manager workflow
 
 An agent pointed at Synthetic Precision works as a designer and a brand manager, with three layers:
@@ -79,6 +99,7 @@ Synthetic Precision works alongside two independent projects and credits them: R
 | Document | What it covers |
 | --- | --- |
 | [`docs/engine-contract.md`](docs/engine-contract.md) | The engine and the consumer contract |
+| [`docs/brand-pack-spec.md`](docs/brand-pack-spec.md) | Portable Brand Pack distribution across business drives, object storage, and Git |
 | [`docs/platform-agnostic-operation.md`](docs/platform-agnostic-operation.md) | Composing with an AI client, authoring and releasing a theme |
 | [`docs/catalog-contract.md`](docs/catalog-contract.md) | The component catalog and the composition handshake |
 | [`docs/default-theme.md`](docs/default-theme.md) | The `default` theme |
@@ -101,7 +122,7 @@ The verification commands are listed in [`docs/engine-contract.md`](docs/engine-
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Every commit needs a Developer Certificate of Origin sign-off (`git commit -s`). Routine changes go straight to a pull request; propose structural changes first in an issue or in GitHub Discussions.
+Maintainers at Scientix.ai Inc. introduce all changes to Synthetic Precision. External pull requests are closed automatically. Participate by reporting bugs, sharing minimal reproductions, or providing feedback through [GitHub Issues](https://github.com/scientixai/synthetic-precision/issues). Read [CONTRIBUTING.md](CONTRIBUTING.md) for details. Every maintainer commit needs a Developer Certificate of Origin sign-off (`git commit -s`).
 
 - Conduct: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
 - Security: report vulnerabilities privately, as [SECURITY.md](SECURITY.md) describes
