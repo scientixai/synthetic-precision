@@ -457,6 +457,16 @@ try {
     assert.match(rSym.stderr, /invalid_path/);
   });
 
+  await test("CLI help prints Brand Pack usage to stdout and exits successfully", async () => {
+    const { spawnSync } = await import("node:child_process");
+    for (const args of [["brand-pack", "--help"], ["brand-pack", "pack", "--help"], ["brand-pack", "verify", "--help"]]) {
+      const r = spawnSync(process.execPath, [join(ROOT, "bin/sp.mjs"), ...args], { encoding: "utf8" });
+      assert.equal(r.status, 0, args.join(" "));
+      assert.match(r.stdout, /Usage: sp brand-pack/);
+      assert.equal(r.stderr, "");
+    }
+  });
+
   await test("skill is discoverable and documentation follows copy rules", () => {
     const skill = getSkill(ROOT, "brand-pack-sync");
     assert.equal(skill.meta.name, "brand-pack-sync");

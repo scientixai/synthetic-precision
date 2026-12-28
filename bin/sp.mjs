@@ -134,7 +134,16 @@ try {
     console.log(JSON.stringify(exportDtcg({ themeId: id, manifest, generated, mode: flags.mode }), null, 2));
   } else if (command === "brand-pack") {
     const sub = args[0];
-    if (sub === "pack") {
+    if (flags.help || sub === "help") {
+      const packUsage = "sp brand-pack pack <source-dir> --brand-id <id> --version <semver> --out <dir> [--published-by <actor>] [--previous-version <semver>] [--release-notes <text>] [--json]";
+      const verifyUsage = "sp brand-pack verify <brand-dir> [--brand-id <id>] [--version <semver>] [--manifest-sha256 <hex>] [--json]";
+      if (sub === "pack") console.log("Usage: " + packUsage);
+      else if (sub === "verify") console.log("Usage: " + verifyUsage);
+      else {
+        console.log("Usage: " + packUsage);
+        console.log("       " + verifyUsage);
+      }
+    } else if (sub === "pack") {
       if (!args[1]) die("Usage: sp brand-pack pack <source-dir> --brand-id <id> --version <semver> --out <dir> [--published-by <actor>] [--previous-version <semver>] [--release-notes <text>] [--json]");
       const out = await packBrandPack({
         sourceDir: args[1],

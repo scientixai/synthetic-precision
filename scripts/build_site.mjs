@@ -10,7 +10,7 @@
      lib/init.mjs                 the shipped themes and what init writes
                                   (planInit on an empty folder, dry run)
      themes/<id>.theme.json       built-in theme versions
-     *.schema.json, themes/theme.schema.json
+     *.schema.json, themes/theme.schema.json, schemas/*.schema.json
                                   the schemas served at /schemas/, by $id
      docs/record.md, record.schema.json
                                   where the record lives, its rules, and
@@ -62,11 +62,11 @@ const readJsonAt = (root, rel) => JSON.parse(readFileSync(join(root, rel), "utf8
 
 /* ---------------- sources ---------------- */
 
-/* The served schemas: every *.schema.json at the root and in themes/. Each is
+/* The served schemas: every *.schema.json at the root and in themes/ and schemas/. Each is
    served at /schemas/<file name>, which must equal its $id. */
 export function schemaSources(root = ROOT) {
   const out = [];
-  for (const dir of ["", "themes"]) {
+  for (const dir of ["", "themes", "schemas"]) {
     for (const f of readdirSync(join(root, dir)).filter((n) => n.endsWith(".schema.json")).sort()) {
       const rel = dir ? dir + "/" + f : f;
       out.push({ src: rel, file: f, id: readJsonAt(root, rel).$id });
@@ -233,6 +233,21 @@ function brandSkillMd() {
   ].join("\n");
 }
 
+function brandPackMd(f) {
+  return [
+    "## Brand Pack distribution",
+    "",
+    "A Brand Pack shares one settled brand with a team and its agents through business file storage, cloud object storage, or Git. Each version is immutable and has a manifest of SHA-256 hashes. " + code("CURRENT.json") + " names the active version.",
+    "",
+    "- Pack: " + code("sp brand-pack pack <source-dir> --brand-id <id> --version <semver> --out <dir>") + ". The source directory contains " + code("tokens/theme.json") + ", " + code("css/theme.css") + ", and " + code("guidelines/design.md") + ", with optional assets and license notices.",
+    "- Verify: " + code("sp brand-pack verify <brand-dir> [--brand-id <id>] [--version <semver>]") + ". Verify every pack before applying it, and stop if verification fails.",
+    "- Without a global install, run " + code("npx " + f.name + " brand-pack --help") + ".",
+    "- Skill: [brand-pack-sync](" + f.origin + "/docs/brand-pack-sync.md) (" + code("skills/brand-pack-sync/SKILL.md") + ") tells an agent how to publish, consume, and roll back a Brand Pack. Publishing or rolling back requires the brand owner's approval.",
+    "- Specification: [brand-pack-spec.md](" + f.origin + "/docs/brand-pack-spec.md)",
+    "- Schemas: [brand-pack-current.schema.json](" + f.origin + "/schemas/brand-pack-current.schema.json), [brand-pack-manifest.schema.json](" + f.origin + "/schemas/brand-pack-manifest.schema.json)",
+  ].join("\n");
+}
+
 function frameworksMd(f) {
   return [
     "## Frameworks",
@@ -327,6 +342,8 @@ export function buildLlms(f) {
     frameworksMd(f),
     "",
     brandSkillMd(),
+    "",
+    brandPackMd(f),
     "",
     "## Themes",
     "",
@@ -432,6 +449,8 @@ export function buildAgents(f) {
     "- Built-in themes: " + f.builtInOrder.map(code).join(" and ") + ".",
     "",
     brandSkillMd(),
+    "",
+    brandPackMd(f),
     "",
     "## Themes and kitchen sinks",
     "",
@@ -592,6 +611,18 @@ approval: the theme is a draft until a named person approves it; do not write an
 build_with_it: read sp/themes/<id>/design.md first; get_component, list_page_blueprints, get_page_blueprint, validate_composition, inspect_page; render both modes
 docs: /docs/brand-intake.md`;
 
+  const brandPack = [
+    "does: Brand Pack shares one settled brand with a team and its agents through business file storage, cloud object storage, or Git",
+    "layout: immutable v<version>/ folders with a SHA-256 manifest.json; CURRENT.json names the active version",
+    "pack: sp brand-pack pack <source-dir> --brand-id <id> --version <semver> --out <dir>",
+    "verify: sp brand-pack verify <brand-dir> [--brand-id <id>] [--version <semver>]",
+    "help: npx " + f.name + " brand-pack --help",
+    "rule: verify before applying; stop if verification fails; publishing and rollback require the brand owner's approval",
+    "skill: brand-pack-sync (skills/brand-pack-sync/SKILL.md), /docs/brand-pack-sync.md",
+    "docs: /docs/brand-pack-spec.md",
+    "schemas: /schemas/brand-pack-current.schema.json, /schemas/brand-pack-manifest.schema.json",
+  ].join("\n");
+
   const instructions = `01 install
    run: ${f.install}
    writes: sp/synthetic-precision.css, sp/AGENTS.md; registers the MCP server in .mcp.json when absent
@@ -665,7 +696,6 @@ default: ${df.index}; modes = light, dark (both built in)
   kitchen_sink: ${ksPath("default")}?mode=light|dark|system
 stock_examples: ${f.stock.length} daisyUI themes imported through \`sp import-daisyui\` and built by brand intake, in light/dark pairs
   import: sp import-daisyui <theme.css> --id <id> --name <name> writes a BrandBrief; sp kit builds the theme and its kitchen sink
-  brand_pack: sp brand-pack pack <src> --brand-id <id> --version <semver> --out <dir>; sp brand-pack verify <dir> [--brand-id <id>] [--version <semver>]
   any_daisyui_theme: bring in any other daisyUI theme the same way
   mode_param: add ?mode=light, ?mode=dark or ?mode=system to any kitchen sink URL
   columns: theme | pair | source mode | generated mode | kitchen sink
@@ -724,6 +754,7 @@ reports: security and conduct reports to ${f.site.contact}`;
       <section class="mv-block"><h2>[check_example]</h2><pre>${esc(checkExample)}</pre></section>
       <section class="mv-block"><pre>${escPre(themes)}</pre></section>
     </div>
+    <section class="mv-block mv-span2" id="brand_pack"><h2>[brand_pack]</h2><pre>${escPre(brandPack)}</pre><p style="text-wrap:pretty;margin-top:10px"><a class="link" href="docs/brand-pack-spec.md">Brand Pack specification</a> | <a class="link" href="docs/brand-pack-sync.md">brand-pack-sync skill</a> | <a class="link" href="schemas/brand-pack-current.schema.json">Current pointer schema</a> | <a class="link" href="schemas/brand-pack-manifest.schema.json">Manifest schema</a></p></section>
     <section class="mv-block mv-span2" id="frameworks"><pre>${esc(frameworks)}</pre></section>
     <section class="mv-block mv-span2"><h2>[endpoints]</h2><pre>${escPre(endpointRows(f))}</pre></section>
     <section class="mv-block mv-span2"><h2>[contribute]</h2><pre>${escPre(contribute)}</pre></section>
@@ -882,6 +913,8 @@ export async function assemble(outDir, generated, root = ROOT) {
   for (const e of readdirSync(join(root, "site/static"))) copy("site/static/" + e, e);
   for (const s of f.schemas) copy(s.src, "schemas/" + s.file);
   for (const d of f.docs) copy(d.src, d.path);
+  /* The Brand Pack specification links to these skills by their repository paths. */
+  for (const id of ["brand-pack-sync", "brand-governance"]) copy("skills/" + id + "/SKILL.md", "skills/" + id + "/SKILL.md");
   copy("catalog.json", "catalog.json");
   for (const id of f.builtInOrder) copy("themes/" + id + ".theme.json", "themes/" + id + ".theme.json");
   copy(f.site.brandAssets, f.site.brandAssets);

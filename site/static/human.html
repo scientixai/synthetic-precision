@@ -107,6 +107,9 @@
   .hp-sov-grid { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 32px; }
   .hp-sov { border: 1px solid var(--color-base-300); padding: 20px; }
   @media (max-width: 1023px) { .hp-sov-grid { grid-template-columns: minmax(0, 1fr); } }
+  #brand-pack p { text-wrap: pretty; }
+  #brand-pack h2, #brand-pack h3, #brand-pack .hp-lead, #brand-pack .hp-sov, #brand-pack .hp-sov p { text-wrap: balance; }
+  #brand-pack code { overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -196,6 +199,19 @@
           <p class="text-sm hp-muted mt-3">Replace the last part with your own brand source. It is the same prompt as the Your brand card below.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="hp-section" id="brand-pack" aria-labelledby="brand-pack-title">
+    <div class="hp-wrap">
+      <h2 id="brand-pack-title" class="hp-display hp-h2">Share one approved brand with your whole team</h2>
+      <p class="hp-lead mt-4 hp-muted">A Brand Pack keeps your settled brand in storage your team already uses: a business drive, cloud object storage, or Git. Every person and agent can verify that they have the same version.</p>
+      <div class="hp-sov-grid">
+        <div class="hp-sov"><h3 class="hp-h3">Package the brand</h3><p class="mt-2 hp-muted">Create an immutable version with <code class="hp-mono">sp brand-pack pack</code>. Each version records a SHA-256 hash for every file.</p></div>
+        <div class="hp-sov"><h3 class="hp-h3">Verify before use</h3><p class="mt-2 hp-muted">Run <code class="hp-mono">sp brand-pack verify</code> to check the downloaded files. If anything is missing or altered, verification fails.</p></div>
+        <div class="hp-sov"><h3 class="hp-h3">Let your agent sync it</h3><p class="mt-2 hp-muted">The <a class="link" href="docs/brand-pack-sync.md">brand-pack-sync skill</a> covers publishing, consuming, and rolling back a Brand Pack.</p></div>
+      </div>
+      <p class="mt-4 hp-muted">Read the <a class="link" href="docs/brand-pack-spec.md">Brand Pack specification</a>, the <a class="link" href="schemas/brand-pack-current.schema.json">current pointer schema</a>, and the <a class="link" href="schemas/brand-pack-manifest.schema.json">manifest schema</a>.</p>
     </div>
   </section>
 
@@ -316,7 +332,7 @@
 
   <section class="hp-section" aria-label="Facts">
     <div class="hp-wrap hp-facts">
-      <div class="hp-fact"><p class="hp-eyebrow">Version</p><p class="mt-1">1.1.1</p></div>
+      <div class="hp-fact"><p class="hp-eyebrow">Version</p><p class="mt-1">1.2.0</p></div>
       <div class="hp-fact"><p class="hp-eyebrow">License</p><p class="mt-1">Apache-2.0</p></div>
       <div class="hp-fact"><p class="hp-eyebrow">Works with</p><p class="mt-1">Any AI agent</p><p class="mt-1 text-sm hp-muted">Works with any framework daisyUI supports: React, Svelte, Vue, Angular, Next.js and more. <a class="link" href="index.html#frameworks">See the framework guides</a>.</p></div>
       <div class="hp-fact"><p class="hp-eyebrow">Made by</p><p class="mt-1">Scientix.ai Inc.</p></div>

@@ -131,7 +131,9 @@
     "theme.schema.json": "the theme manifest",
     "catalog.schema.json": "the component catalog",
     "composition.schema.json": "the CompositionPlan",
-    "record.schema.json": "the per-interface record"
+    "record.schema.json": "the per-interface record",
+    "brand-pack-current.schema.json": "the Brand Pack current pointer",
+    "brand-pack-manifest.schema.json": "the Brand Pack version manifest"
   },
   "docs": [
     {
@@ -154,6 +156,20 @@
       "label": "brand-intake.md",
       "desc": "from a brand source to a theme",
       "short": "brand source to theme"
+    },
+    {
+      "src": "docs/brand-pack-spec.md",
+      "path": "docs/brand-pack-spec.md",
+      "label": "brand-pack-spec.md",
+      "desc": "sharing settled brands as versioned Brand Packs",
+      "short": "Brand Pack distribution"
+    },
+    {
+      "src": "skills/brand-pack-sync/SKILL.md",
+      "path": "docs/brand-pack-sync.md",
+      "label": "brand-pack-sync.md",
+      "desc": "the brand-pack-sync skill for publishing, verifying, consuming, and rolling back Brand Packs",
+      "short": "brand-pack-sync skill"
     },
     {
       "src": "docs/catalog-contract.md",
