@@ -30,8 +30,8 @@ check("site/generated/ matches the generator output (run npm run build:site)", s
 
 /* ---------- schemas ---------- */
 const schemas = schemaSources();
-check("five schemas are served: theme, catalog, composition, brand-brief, record",
-  JSON.stringify(schemas.map((s) => s.file).sort()) === JSON.stringify(["brand-brief.schema.json", "catalog.schema.json", "composition.schema.json", "record.schema.json", "theme.schema.json"]), schemas.map((s) => s.src).join(", "));
+check("seven schemas are served: theme, catalog, composition, brand-brief, record, and the two Brand Pack schemas",
+  JSON.stringify(schemas.map((s) => s.file).sort()) === JSON.stringify(["brand-brief.schema.json", "brand-pack-current.schema.json", "brand-pack-manifest.schema.json", "catalog.schema.json", "composition.schema.json", "record.schema.json", "theme.schema.json"]), schemas.map((s) => s.src).join(", "));
 for (const s of schemas) check("schema " + s.src + " $id equals the URL it is served at (/schemas/" + s.file + ")", s.id === ORIGIN + "/schemas/" + s.file, s.id);
 check("no two schemas share a served file name", new Set(schemas.map((s) => s.file)).size === schemas.length);
 
@@ -74,6 +74,7 @@ served.add("skill.md");
 const listStatic = (d, rel = "") => readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? listStatic(join(d, e.name), rel + e.name + "/") : [rel + e.name]);
 for (const e of listStatic(join(ROOT, "site/static"))) if (e !== "_headers") served.add(e);
 for (const s of schemas) served.add("schemas/" + s.file);
+for (const id of ["brand-pack-sync", "brand-governance"]) served.add("skills/" + id + "/SKILL.md");
 for (const d of f.docs) { served.add(d.path); check("served doc source exists: " + d.src, existsSync(join(ROOT, d.src))); }
 served.add("catalog.json");
 for (const id of f.builtInOrder) served.add("themes/" + id + ".theme.json");
@@ -153,6 +154,10 @@ rule("the only email address is " + f.site.contact, (t) => [...t.matchAll(/[A-Za
 check("contact and publisher appear on the agents page and the human page", ["index.html", "human.html"].every((r) => texts[r].includes(f.site.contact) && texts[r].includes("Scientix.ai Inc.")));
 check("the brand-intake skill is featured on the agents page", /id="brand_skill"/.test(files["index.html"]) && files["index.html"].includes("skill: brand-intake"));
 check("the brand-intake skill is featured on the human page", /id="brand-skill"/.test(human) && human.includes("brand-intake skill"));
+for (const rel of ["llms.txt", "agents.md", "index.html", "views/llms.html", "views/agents.html", "human.html"]) {
+  const t = rel === "human.html" ? human : files[rel].replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+  check(rel + " describes Brand Pack distribution", /Brand Pack/.test(t) && ["brand-pack pack", "brand-pack verify", "brand-pack-sync", "brand-pack-spec.md", "brand-pack-current.schema.json", "brand-pack-manifest.schema.json"].every((w) => t.includes(w)));
+}
 check("llms.txt and agents.md carry the brand-intake section", ["llms.txt", "agents.md"].every((r) => files[r].includes("## Brand skill: brand-intake")));
 
 /* ---------- design rules ---------- */

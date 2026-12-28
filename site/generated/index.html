@@ -130,7 +130,7 @@ daisyui: 5.7.16
 theme.synthetic-precision: 1
 theme.default: 1
 package: synthetic-precision (npm)
-public_version: 1.1.1
+public_version: 1.2.0
 
 [read_order]
 1: this page
@@ -254,7 +254,6 @@ default: daisyUI stock light and dark; for a human with no brand yet; modes = li
   kitchen_sink: kitchen-sink/default/kitchen-sink.html?mode=light|dark|system
 stock_examples: 8 daisyUI themes imported through `sp import-daisyui` and built by brand intake, in light/dark pairs
   import: sp import-daisyui &lt;theme.css&gt; --id &lt;id&gt; --name &lt;name&gt; writes a BrandBrief; sp kit builds the theme and its kitchen sink
-  brand_pack: sp brand-pack pack &lt;src&gt; --brand-id &lt;id&gt; --version &lt;semver&gt; --out &lt;dir&gt;; sp brand-pack verify &lt;dir&gt; [--brand-id &lt;id&gt;] [--version &lt;semver&gt;]
   any_daisyui_theme: bring in any other daisyUI theme the same way
   mode_param: add ?mode=light, ?mode=dark or ?mode=system to any kitchen sink URL
   columns: theme | pair | source mode | generated mode | kitchen sink
@@ -279,6 +278,15 @@ transport: MCP over stdio, local, zero runtime dependencies
 registered_by: init
 tools_check: validate_composition, check_compliance, inspect_page</pre></section>
     </div>
+    <section class="mv-block mv-span2" id="brand_pack"><h2>[brand_pack]</h2><pre>does: Brand Pack shares one settled brand with a team and its agents through business file storage, cloud object storage, or Git
+layout: immutable v&lt;version&gt;/ folders with a SHA-256 manifest.json; CURRENT.json names the active version
+pack: sp brand-pack pack &lt;source-dir&gt; --brand-id &lt;id&gt; --version &lt;semver&gt; --out &lt;dir&gt;
+verify: sp brand-pack verify &lt;brand-dir&gt; [--brand-id &lt;id&gt;] [--version &lt;semver&gt;]
+help: npx synthetic-precision brand-pack --help
+rule: verify before applying; stop if verification fails; publishing and rollback require the brand owner's approval
+skill: brand-pack-sync (skills/brand-pack-sync/SKILL.md), /docs/brand-pack-sync.md
+docs: /docs/brand-pack-spec.md
+schemas: /schemas/brand-pack-current.schema.json, /schemas/brand-pack-manifest.schema.json</pre><p style="text-wrap:pretty;margin-top:10px"><a class="link" href="docs/brand-pack-spec.md">Brand Pack specification</a> | <a class="link" href="docs/brand-pack-sync.md">brand-pack-sync skill</a> | <a class="link" href="schemas/brand-pack-current.schema.json">Current pointer schema</a> | <a class="link" href="schemas/brand-pack-manifest.schema.json">Manifest schema</a></p></section>
     <section class="mv-block mv-span2" id="frameworks"><pre>[frameworks]
 basis: Synthetic Precision is built on daisyUI, so any framework daisyUI supports works with SP
 example: your human says &quot;build this with Svelte and use Synthetic Precision&quot;
@@ -319,12 +327,16 @@ rule: a daisyUI resource never overrides a theme law
 /schemas/catalog.schema.json                        component catalog
 /schemas/composition.schema.json                    CompositionPlan
 /schemas/record.schema.json                         per-interface record
+/schemas/brand-pack-current.schema.json             Brand Pack current pointer
+/schemas/brand-pack-manifest.schema.json            Brand Pack version manifest
 /catalog.json                                       72 entries
 /themes/synthetic-precision.theme.json              theme manifest
 /themes/default.theme.json                          theme manifest
 /docs/engine-contract.md                            engine, consumer contract
 /docs/platform-agnostic-operation.md                composing with an AI client
 /docs/brand-intake.md                               brand source to theme
+/docs/brand-pack-spec.md                            Brand Pack distribution
+/docs/brand-pack-sync.md                            brand-pack-sync skill
 /docs/catalog-contract.md                           catalog contract
 /docs/default-theme.md                              default theme
 /docs/synthetic-precision-theme.md                  synthetic-precision theme
@@ -370,7 +382,7 @@ workflow: SKILL.md, designer and brand manager workflow; get_setup designWorkflo
 &gt;
 &gt; Framework-agnostic, built on daisyUI markup (plain HTML or any framework&#x27;s templates). License: Apache-2.0. A Scientix.ai Inc. product.
 &gt;
-&gt; Version: 1.1.1 (engine v2.0.0). npm package: synthetic-precision.
+&gt; Version: 1.2.0 (engine v2.0.0). npm package: synthetic-precision.
 &gt;
 
 ## Start here
@@ -461,6 +473,17 @@ It also refreshes `DESIGN.md` at the project root so every brand in the project 
 
 **Build with it.** Before building anything in the brand, read `sp/themes/&lt;id&gt;/design.md`. Use `get_component` for markup, `list_page_blueprints` and `get_page_blueprint` for page structure, `validate_composition` for a plan, and `inspect_page` before you call a page done. Render both modes.
 
+## Brand Pack distribution
+
+A Brand Pack shares one settled brand with a team and its agents through business file storage, cloud object storage, or Git. Each version is immutable and has a manifest of SHA-256 hashes. `CURRENT.json` names the active version.
+
+- Pack: `sp brand-pack pack &lt;source-dir&gt; --brand-id &lt;id&gt; --version &lt;semver&gt; --out &lt;dir&gt;`. The source directory contains `tokens/theme.json`, `css/theme.css`, and `guidelines/design.md`, with optional assets and license notices.
+- Verify: `sp brand-pack verify &lt;brand-dir&gt; [--brand-id &lt;id&gt;] [--version &lt;semver&gt;]`. Verify every pack before applying it, and stop if verification fails.
+- Without a global install, run `npx synthetic-precision brand-pack --help`.
+- Skill: [brand-pack-sync](https://syntheticprecision.design/docs/brand-pack-sync.md) (`skills/brand-pack-sync/SKILL.md`) tells an agent how to publish, consume, and roll back a Brand Pack. Publishing or rolling back requires the brand owner&#x27;s approval.
+- Specification: [brand-pack-spec.md](https://syntheticprecision.design/docs/brand-pack-spec.md)
+- Schemas: [brand-pack-current.schema.json](https://syntheticprecision.design/schemas/brand-pack-current.schema.json), [brand-pack-manifest.schema.json](https://syntheticprecision.design/schemas/brand-pack-manifest.schema.json)
+
 ## Themes
 
 - `synthetic-precision`: the product&#x27;s own brand theme, light and dark modes (both built in). Kitchen sink: `kitchen-sink/synthetic-precision/kitchen-sink.html`.
@@ -489,12 +512,16 @@ Stock daisyUI examples, imported through brand intake (relative to this site):
 - [catalog.schema.json](https://syntheticprecision.design/schemas/catalog.schema.json): the component catalog
 - [composition.schema.json](https://syntheticprecision.design/schemas/composition.schema.json): the CompositionPlan
 - [record.schema.json](https://syntheticprecision.design/schemas/record.schema.json): the per-interface record
+- [brand-pack-current.schema.json](https://syntheticprecision.design/schemas/brand-pack-current.schema.json): the Brand Pack current pointer
+- [brand-pack-manifest.schema.json](https://syntheticprecision.design/schemas/brand-pack-manifest.schema.json): the Brand Pack version manifest
 
 ## Docs (plain Markdown at stable URLs)
 
 - [engine-contract.md](https://syntheticprecision.design/docs/engine-contract.md): the engine and the consumer contract
 - [platform-agnostic-operation.md](https://syntheticprecision.design/docs/platform-agnostic-operation.md): composing with an AI client, authoring and releasing a theme
 - [brand-intake.md](https://syntheticprecision.design/docs/brand-intake.md): from a brand source to a theme
+- [brand-pack-spec.md](https://syntheticprecision.design/docs/brand-pack-spec.md): sharing settled brands as versioned Brand Packs
+- [brand-pack-sync.md](https://syntheticprecision.design/docs/brand-pack-sync.md): the brand-pack-sync skill for publishing, verifying, consuming, and rolling back Brand Packs
 - [catalog-contract.md](https://syntheticprecision.design/docs/catalog-contract.md): the catalog contract
 - [default-theme.md](https://syntheticprecision.design/docs/default-theme.md): the default theme
 - [synthetic-precision-theme.md](https://syntheticprecision.design/docs/synthetic-precision-theme.md): the Synthetic Precision brand theme
@@ -541,7 +568,7 @@ Stock daisyUI examples, imported through brand intake (relative to this site):
 - Security: report vulnerabilities privately, as described in [SECURITY.md](https://github.com/scientixai/synthetic-precision/blob/main/SECURITY.md). Security and conduct reports go to hello@syntheticprecision.design.</pre></section>
   </div>
 </main>
-<footer class="mv-foot mv-dim"><pre>end_of_manifest | version=1.1.1 | engine=v2.0.0 | license=Apache-2.0 | publisher=Scientix.ai Inc. | repo=github.com/scientixai/synthetic-precision | contact=hello@syntheticprecision.design</pre></footer>
+<footer class="mv-foot mv-dim"><pre>end_of_manifest | version=1.2.0 | engine=v2.0.0 | license=Apache-2.0 | publisher=Scientix.ai Inc. | repo=github.com/scientixai/synthetic-precision | contact=hello@syntheticprecision.design</pre></footer>
 </div>
 
 <script>

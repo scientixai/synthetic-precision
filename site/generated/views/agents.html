@@ -33,7 +33,7 @@
   <div class="mockup-browser-toolbar"><div class="input">syntheticprecision.design/agents</div></div>
   <pre class="border-t border-base-300"># Synthetic Precision: instructions for agents
 
-Written for an AI agent that a person pointed at syntheticprecision.design. Version 1.1.1 (engine v2.0.0). A Scientix.ai Inc. product.
+Written for an AI agent that a person pointed at syntheticprecision.design. Version 1.2.0 (engine v2.0.0). A Scientix.ai Inc. product.
 
 ## What Synthetic Precision is
 
@@ -117,6 +117,17 @@ It also refreshes `DESIGN.md` at the project root so every brand in the project 
 **Approval.** The theme is a draft until a named person approves it. Do not write an approval into `design.md` yourself.
 
 **Build with it.** Before building anything in the brand, read `sp/themes/&lt;id&gt;/design.md`. Use `get_component` for markup, `list_page_blueprints` and `get_page_blueprint` for page structure, `validate_composition` for a plan, and `inspect_page` before you call a page done. Render both modes.
+
+## Brand Pack distribution
+
+A Brand Pack shares one settled brand with a team and its agents through business file storage, cloud object storage, or Git. Each version is immutable and has a manifest of SHA-256 hashes. `CURRENT.json` names the active version.
+
+- Pack: `sp brand-pack pack &lt;source-dir&gt; --brand-id &lt;id&gt; --version &lt;semver&gt; --out &lt;dir&gt;`. The source directory contains `tokens/theme.json`, `css/theme.css`, and `guidelines/design.md`, with optional assets and license notices.
+- Verify: `sp brand-pack verify &lt;brand-dir&gt; [--brand-id &lt;id&gt;] [--version &lt;semver&gt;]`. Verify every pack before applying it, and stop if verification fails.
+- Without a global install, run `npx synthetic-precision brand-pack --help`.
+- Skill: [brand-pack-sync](https://syntheticprecision.design/docs/brand-pack-sync.md) (`skills/brand-pack-sync/SKILL.md`) tells an agent how to publish, consume, and roll back a Brand Pack. Publishing or rolling back requires the brand owner's approval.
+- Specification: [brand-pack-spec.md](https://syntheticprecision.design/docs/brand-pack-spec.md)
+- Schemas: [brand-pack-current.schema.json](https://syntheticprecision.design/schemas/brand-pack-current.schema.json), [brand-pack-manifest.schema.json](https://syntheticprecision.design/schemas/brand-pack-manifest.schema.json)
 
 ## Themes and kitchen sinks
 

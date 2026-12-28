@@ -1,6 +1,6 @@
 # Brand Pack distribution specification
 
-**Status:** Proposed (ADR-0018)
+**Status:** Released in Synthetic Precision 1.2.0
 **Schema version:** 1
 **Schemas:** [brand-pack-current.schema.json](../schemas/brand-pack-current.schema.json), [brand-pack-manifest.schema.json](../schemas/brand-pack-manifest.schema.json)
 **Agent procedure:** [brand-pack-sync](../skills/brand-pack-sync/SKILL.md)

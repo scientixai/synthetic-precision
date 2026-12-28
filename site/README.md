@@ -22,7 +22,7 @@ Never edit `generated/` by hand. `npm run test:site` fails when it is stale.
 - `lib/init.mjs`: the shipped themes and what `npx synthetic-precision init` writes, from a dry run on an empty folder, including which theme copies fonts.
 - `themes/<id>.theme.json`: the built-in theme versions.
 - `catalog.json`: the catalog counts.
-- Every `*.schema.json` at the root and in `themes/`: served at `/schemas/<file>`, which must equal the schema's `$id`.
+- Every `*.schema.json` at the root and in `themes/` and `schemas/`: served at `/schemas/<file>`, which must equal the schema's `$id`.
 - `docs/record.md` and `record.schema.json`: where the per-interface record lives, the rules for writing it, and its required fields.
 - `mcp/server.mjs`, run over stdio: the versions envelope, the tool list, `get_setup`, and a real `check_compliance` finding for the example.
 
