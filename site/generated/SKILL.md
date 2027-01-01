@@ -8,7 +8,7 @@ maintainer: Scientix.ai Inc.
 
 Maintained by Scientix.ai Inc. This guide sets up the current AI assistant with Synthetic Precision (SP), a machine-first brand-expression engine. Its MCP server, `synthetic-precision-mcp`, runs locally over stdio from the npm package `synthetic-precision`. Then it hands the user's request to the matching SP skill. It holds no brand workflow: the skills and the server own that.
 
-Version 1.2.0 (engine v2.0.0).
+Version 1.2.1 (engine v2.0.0).
 
 Keep the user's original request throughout. Do not ask them to restate a goal they have already given.
 

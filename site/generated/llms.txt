@@ -4,7 +4,7 @@
 >
 > Framework-agnostic, built on daisyUI markup (plain HTML or any framework's templates). License: Apache-2.0. A Scientix.ai Inc. product.
 >
-> Version: 1.2.0 (engine v2.0.0). npm package: synthetic-precision.
+> Version: 1.2.1 (engine v2.0.0). npm package: synthetic-precision.
 >
 
 ## Start here
@@ -139,7 +139,7 @@ Stock daisyUI examples, imported through brand intake (relative to this site):
 
 ## Docs (plain Markdown at stable URLs)
 
-- [engine-contract.md](https://syntheticprecision.design/docs/engine-contract.md): the engine and the consumer contract
+- [engine-contract.md](https://syntheticprecision.design/docs/engine-contract.md): the engine and the consumer contract, including the no widows or orphans wrapping rule
 - [platform-agnostic-operation.md](https://syntheticprecision.design/docs/platform-agnostic-operation.md): composing with an AI client, authoring and releasing a theme
 - [brand-intake.md](https://syntheticprecision.design/docs/brand-intake.md): from a brand source to a theme
 - [brand-pack-spec.md](https://syntheticprecision.design/docs/brand-pack-spec.md): sharing settled brands as versioned Brand Packs

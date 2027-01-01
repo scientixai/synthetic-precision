@@ -84,6 +84,26 @@ Theme truth lives in one place. `themes/<id>.theme.json` is the single source;
 `npm run generate -- --check` fails on any byte of drift. When documentation
 and a generated artifact disagree, the generated artifact wins.
 
+## Typography: no widows or orphans
+
+Added in Synthetic Precision 1.2.1.
+
+The engine base layer sets text wrapping so that no single word sits alone
+on the last line of a wrapped heading, subhead, table cell, card, or callout.
+Every page that links the engine stylesheet gets this without doing anything.
+
+- `text-wrap: balance` on `h1` to `h6`, card titles (`.card-title`),
+  alerts and callouts (`.alert`, `.callout`), hero and lead subheads
+  (`.hero p`, `.hero-content p`, `.lead`, `.ks-lead`, `.subhead`), and
+  stat labels (`.stat-title`, `.stat-desc`).
+- `text-wrap: pretty` on running text: `p`, `li`, `td`, `th`, `dd`,
+  `figcaption`, and `blockquote`.
+
+The selectors use `:where()`, so they have zero specificity and sit in the
+base cascade layer. Any theme or page rule can override them, and Tailwind
+utilities such as `text-wrap` and `text-nowrap` still win. A theme that
+wants different wrapping sets `text-wrap` on its own selectors.
+
 ## Brand intake
 
 A new theme does not have to be written by hand. Give an AI client a brand
