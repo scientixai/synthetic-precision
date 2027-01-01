@@ -140,7 +140,7 @@
       "src": "docs/engine-contract.md",
       "path": "docs/engine-contract.md",
       "label": "engine-contract.md",
-      "desc": "the engine and the consumer contract",
+      "desc": "the engine and the consumer contract, including the no widows or orphans wrapping rule",
       "short": "engine, consumer contract"
     },
     {

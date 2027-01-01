@@ -8,6 +8,24 @@
 @layer base {
   html { font-family: var(--font-sans); }
 
+  /* Typography law (Bo Lora, 2026-12-23): no widows or orphans. No single
+     word sits alone on the last line of a wrapped heading, subhead, table
+     cell, card, or callout. Headings, card titles, alert and callout text,
+     hero and lead subheads, and stat labels balance their lines. Running
+     text (paragraphs, list items, table cells, definitions, captions, and
+     quotes) uses pretty wrapping, which avoids a lone last word.
+     Every selector is wrapped in :where(), so the rule has zero
+     specificity and any theme or page rule can override it. The balance
+     group comes after the pretty group, so a hero or lead paragraph that
+     matches both is balanced. text-wrap is inherited, so text inside an
+     alert or callout follows its container unless it sets its own. */
+  :where(p, li, td, th, dd, figcaption, blockquote) {
+    text-wrap: pretty;
+  }
+  :where(h1, h2, h3, h4, h5, h6, .card-title, .alert, .callout, .hero p, .hero-content p, .lead, .ks-lead, .subhead, .stat-title, .stat-desc) {
+    text-wrap: balance;
+  }
+
   /* Native select fallback (engine law, brand-neutral, tokens only).
      daisyUI draws the select arrow only on .select. A bare single-line
      <select> otherwise falls back to the browser's own arrow, which the
