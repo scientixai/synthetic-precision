@@ -110,6 +110,15 @@
   #brand-pack p { text-wrap: pretty; }
   #brand-pack h2, #brand-pack h3, #brand-pack .hp-lead, #brand-pack .hp-sov, #brand-pack .hp-sov p { text-wrap: balance; }
   #brand-pack code { overflow-wrap: anywhere; }
+  [data-github-link] { white-space: nowrap; }
+  @media (min-width: 640px) {
+    header .navbar-start { flex: 1 1 auto; width: auto; }
+    header .navbar-end { width: auto; margin-left: 12px; }
+  }
+  @media (max-width: 639px) {
+    header .navbar { justify-content: space-between; }
+    header .navbar-start { width: auto; }
+  }
 </style>
 </head>
 <body>
@@ -122,6 +131,7 @@
         <img src="assets/brand/synthetic-precision/lockup-light.svg" alt="Synthetic Precision" width="170" height="40" class="lp-logo-light h-8 w-auto hidden">
       </a>
     </div>
+    <a class="btn btn-outline sm:px-3 px-2 shrink-0" href="https://github.com/scientixai/synthetic-precision" aria-label="Synthetic Precision on GitHub" data-github-link><span>GitHub</span> <span class="badge badge-sm badge-ghost tabular-nums" data-github-stars hidden></span></a>
     <div class="navbar-end gap-3">
       <div class="join" role="group" aria-label="Color mode">
         <button type="button" class="btn btn-sm join-item" data-mode-btn="dark" aria-pressed="true">Dark</button>
@@ -443,5 +453,6 @@
     document.getElementById('kitchen-sink').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 </script>
+<script src="github-stars.js" defer></script>
 </body>
 </html>
