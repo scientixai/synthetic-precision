@@ -169,6 +169,52 @@ check("one primary action on the agents page", primaries(files["index.html"]) ==
 rule("no corner bracket marks on the pages, so no highlighted card carries them", (t) => /class="[^"]*(?:bracket|corner)/i.test(t));
 check("the highlighted card's accent side has square corners", /\.hp-action\s*\{\s*border-top-left-radius:\s*0;\s*border-bottom-left-radius:\s*0;\s*\}/.test(human));
 
+/* ---------- GitHub header link ---------- */
+{
+  const vm = await import("node:vm");
+  const source = existsSync(join(ROOT, "site/static/github-stars.js")) ? read("site/static/github-stars.js") : "";
+  for (const rel of ["index.html", "human.html"]) {
+    const header = (texts[rel].match(/<header[^>]*>[\s\S]*?<\/header>/) ?? [""])[0];
+    check(rel + " header links to GitHub and starts without a star count",
+      /<a class="btn btn-outline[^"]*" href="https:\/\/github\.com\/scientixai\/synthetic-precision" aria-label="Synthetic Precision on GitHub" data-github-link><span>GitHub<\/span> <span class="badge badge-sm badge-ghost tabular-nums" data-github-stars hidden><\/span><\/a>/.test(header)
+      && texts[rel].includes('<script src="github-stars.js" defer></script>'));
+  }
+  const run = async ({ status = 200, data = { stargazers_count: 0 }, fail = false, cache = new Map(), storageFail = false } = {}) => {
+    const badge = { textContent: "", hidden: true };
+    const attrs = { "aria-label": "Synthetic Precision on GitHub" };
+    const link = { querySelector: () => badge, setAttribute: (k, v) => { attrs[k] = v; } };
+    let calls = 0;
+    const localStorage = {
+      getItem: (k) => { if (storageFail) throw new Error("storage disabled"); return cache.get(k) ?? null; },
+      setItem: (k, v) => { if (storageFail) throw new Error("storage disabled"); cache.set(k, v); },
+    };
+    vm.runInNewContext(source, {
+      document: { querySelectorAll: () => [link] }, localStorage, AbortController, Intl, Date, setTimeout, clearTimeout,
+      fetch: async () => { calls++; if (fail) throw new Error("network failure"); return { ok: status >= 200 && status < 300, json: async () => data }; },
+    });
+    await new Promise((resolve) => setImmediate(resolve));
+    return { badge, attrs, calls, cache };
+  };
+  const cache = new Map();
+  const success = await run({ cache });
+  check("GitHub star count renders a successful count, including an actual zero", !success.badge.hidden && success.badge.textContent === "0 stars" && success.attrs["aria-label"] === "Synthetic Precision on GitHub, 0 stars");
+  const cached = await run({ cache });
+  check("GitHub star count reuses the cached value", cached.calls === 0 && cached.badge.textContent === "0 stars");
+  const one = await run({ data: { stargazers_count: 1 }, storageFail: true });
+  check("GitHub star count works without browser storage and uses singular text", one.badge.textContent === "1 star");
+  for (const [label, options] of [
+    ["rate limit", { status: 403, data: { message: "rate limit" } }],
+    ["too many requests", { status: 429 }],
+    ["invalid data", { data: { stargazers_count: "3" } }],
+    ["network failure", { fail: true }],
+  ]) {
+    const failedCache = new Map();
+    const failed = await run({ ...options, cache: failedCache });
+    const retry = await run({ ...options, cache: failedCache });
+    check("GitHub link stays plain on " + label, failed.badge.hidden && failed.badge.textContent === "" && failed.attrs["aria-label"] === "Synthetic Precision on GitHub" && retry.calls === 0);
+  }
+}
+
 /* ---------- boundaries ---------- */
 const siteSources = [read("scripts/build_site.mjs"), read("site/site.json"), read("site/templates/agents-page.html"), human];
 check("the site build reads nothing under spec/", siteSources.every((t) => !/["'\s(]spec\//.test(t)));
